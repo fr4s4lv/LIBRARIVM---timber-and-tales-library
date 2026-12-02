@@ -11,9 +11,10 @@ interface Props {
   onOpen: (b: BookMeta) => void;
   onToggleFavorite: (b: BookMeta) => void;
   onDelete: (b: BookMeta) => void;
+  onCollection: (b: BookMeta) => void;
 }
 
-export function Shelves({ books, perShelf, minRows, editing, onOpen, onToggleFavorite, onDelete }: Props) {
+export function Shelves({ books, perShelf, minRows, editing, onOpen, onToggleFavorite, onDelete, onCollection }: Props) {
   const rows = toShelfRows(books, perShelf, minRows);
   return (
     <div className="pb-6">
@@ -28,6 +29,7 @@ export function Shelves({ books, perShelf, minRows, editing, onOpen, onToggleFav
                 onOpen={onOpen}
                 onToggleFavorite={onToggleFavorite}
                 onDelete={onDelete}
+                onCollection={onCollection}
               />
             ))}
             {row.length === 0 ? <div aria-hidden className="invisible" style={{ aspectRatio: "1 / 1.5" }} /> : null}

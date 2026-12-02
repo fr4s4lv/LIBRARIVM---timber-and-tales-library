@@ -1,9 +1,10 @@
 import { useNavigate } from "@tanstack/react-router";
-import { ArrowDownUp, Check, Paintbrush, Pencil, Plus, Search, X } from "lucide-react";
+import { ArrowDownUp, Check, Library, Paintbrush, Pencil, Plus, Search, Settings, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { toast } from "sonner";
 import { Bookcase } from "@/components/bookcase/Bookcase";
 import { Shelves } from "@/components/bookcase/Shelves";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,29 +16,39 @@ import {
 import { useDeviceClass } from "@/hooks/use-device-class";
 import { finishCssVars, getFinish, getVariant } from "@/lib/bookcase/catalog";
 import { ACCEPT_ATTR, SUPPORTED_LABELS } from "@/lib/library/formats";
+import { removeBookFromAllCollections, useCollections } from "@/lib/library/collections";
+import { useT } from "@/lib/i18n";
 import { removeBook, updateBook, useLibrary } from "@/lib/library/store";
 import type { BookMeta } from "@/lib/library/types";
 import { useSettings } from "@/lib/settings";
 import { StylePanel } from "./StylePanel";
+import { CollectionsPanel, type LibraryFilter } from "./CollectionsPanel";
+import { CollectionPicker } from "./CollectionPicker";
+import { OptionsPanel } from "./OptionsPanel";
 
-type Filter = "all" | "favorites" | "reading";
 type Sort = "recent" | "title" | "author" | "added";
 
 export function LibraryScreen() {
   const navigate = useNavigate();
   const settings = useSettings();
+  const t = useT();
+  const collections = useCollections();
   const { books, ready } = useLibrary();
   const device = useDeviceClass();
   const perShelf = settings.booksPerShelf[device];
   const variant = getVariant(settings.style, settings.variant[settings.style]);
   const finish = getFinish(settings.style, settings.finish[settings.style]);
 
-  const [filter, setFilter] = useState<Filter>("all");
+  const [filter, setFilter] = useState<LibraryFilter>("all");
   const [sort, setSort] = useState<Sort>("recent");
   const [query, setQuery] = useState("");
   const [searching, setSearching] = useState(false);
   const [editing, setEditing] = useState(false);
   const [styleOpen, setStyleOpen] = useState(false);
+  const [optionsOpen, setOptionsOpen] = useState(false);
+  const [collectionsOpen, setCollectionsOpen] = useState(false);
+  const [collectionBook, setCollectionBook] = useState<BookMeta | null>(null);
+  const activeCollection = collections.find((c) => filter === `col:${c.id}`);
   const [dragging, setDragging] = useState(false);
   const [minRows, setMinRows] = useState(4);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -63,6 +74,7 @@ export function LibraryScreen() {
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     let list = books.filter((b) => {
+      if (activeCollection && !activeCollection.bookIds.includes(b.id)) return false;
       if (filter === "favorites" && !b.favorite) return false;
       if (filter === "reading" && !((b.progress?.fraction ?? 0) > 0 && (b.progress?.fraction ?? 0) < 0.995))
         return false;
@@ -76,7 +88,7 @@ export function LibraryScreen() {
       return (b.lastOpenedAt ?? b.addedAt) - (a.lastOpenedAt ?? a.addedAt);
     });
     return list;
-  }, [books, filter, sort, query]);
+  }, [books, filter, sort, query, activeCollection]);
 
   const runImport = useCallback(async (files: File[]) => {
     if (!files.length) return;
@@ -105,6 +117,7 @@ export function LibraryScreen() {
   const deleteBook = (b: BookMeta) => {
     if (window.confirm(`Eliminare «${b.title}» dalla libreria? Il file verrà rimosso da questo dispositivo.`)) {
       void removeBook(b.id);
+      removeBookFromAllCollections(b.id);
       toast(`«${b.title}» eliminato`);
     }
   };
@@ -162,6 +175,17 @@ export function LibraryScreen() {
               <h1 className="flex-1 truncate font-display text-[1.65rem] font-semibold tracking-wide">
                 Librarium
               </h1>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="toolbar-btn flex-none"
+                onClick={() => setCollectionsOpen(true)}
+                aria-label={t("collections.title")}
+                title={t("collections.title")}
+              >
+                <Library className="size-4" />
+              </Button>
               <button type="button" className="toolbar-btn" onClick={() => setSearching(true)} aria-label="Cerca">
                 <Search className="size-4" />
               </button>
@@ -174,6 +198,17 @@ export function LibraryScreen() {
                 <Paintbrush className="size-4" />
                 <span className="hidden sm:inline">Stile</span>
               </button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="toolbar-btn flex-none"
+                onClick={() => setOptionsOpen(true)}
+                aria-label={t("library.options")}
+                title={t("library.options")}
+              >
+                <Settings className="size-4" />
+              </Button>
               {books.length > 0 ? (
                 <button
                   type="button"
@@ -206,7 +241,7 @@ export function LibraryScreen() {
                   ["all", "Tutti"],
                   ["reading", "In lettura"],
                   ["favorites", "Preferiti"],
-                ] as [Filter, string][]
+                ] as [LibraryFilter, string][]
               ).map(([id, label]) => (
                 <button
                   key={id}
@@ -236,6 +271,18 @@ export function LibraryScreen() {
             </DropdownMenu>
           </div>
         ) : null}
+        {activeCollection ? (
+          <div className="flex min-w-0 items-center gap-2 px-3 pb-2 sm:px-5">
+            <Library className="size-4 flex-none" />
+            <p className="min-w-0 flex-1 truncate text-sm font-semibold">
+              {t("collections.showing", { name: activeCollection.name })}
+            </p>
+            <Button type="button" variant="ghost" size="icon" className="toolbar-btn flex-none"
+              onClick={() => setFilter("all")} aria-label={t("collections.clear")} title={t("collections.clear")}>
+              <X className="size-4" />
+            </Button>
+          </div>
+        ) : null}
       </header>
 
       <Bookcase ref={interiorRef} style={settings.style} variant={variant} finish={finish}>
@@ -247,6 +294,7 @@ export function LibraryScreen() {
           onOpen={openBook}
           onToggleFavorite={toggleFavorite}
           onDelete={deleteBook}
+          onCollection={setCollectionBook}
         />
       </Bookcase>
 
@@ -280,7 +328,7 @@ export function LibraryScreen() {
       {noMatches ? (
         <div className="pointer-events-none absolute inset-x-0 top-40 z-30 grid place-items-center px-6">
           <div className="plaque px-5 py-3 text-center text-sm font-semibold">
-            {query ? `Nessun libro per «${query}»` : filter === "favorites" ? "Nessun preferito" : "Nessun libro in lettura"}
+            {query ? `Nessun libro per «${query}»` : activeCollection ? t("library.emptyCollection") : filter === "favorites" ? "Nessun preferito" : "Nessun libro in lettura"}
           </div>
         </div>
       ) : null}
@@ -304,6 +352,10 @@ export function LibraryScreen() {
         }}
       />
       <StylePanel open={styleOpen} onOpenChange={setStyleOpen} device={device} />
+      <OptionsPanel open={optionsOpen} onOpenChange={setOptionsOpen} />
+      <CollectionsPanel open={collectionsOpen} onOpenChange={setCollectionsOpen} books={books}
+        filter={filter} onSelect={setFilter} />
+      <CollectionPicker book={collectionBook} onOpenChange={(open) => { if (!open) setCollectionBook(null); }} />
     </div>
   );
 }

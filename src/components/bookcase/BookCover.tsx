@@ -1,5 +1,7 @@
-import { Heart, Trash2, X } from "lucide-react";
+import { Heart, Library, Trash2, X } from "lucide-react";
 import type { CSSProperties } from "react";
+import { Button } from "@/components/ui/button";
+import { useT } from "@/lib/i18n";
 import {
   ContextMenu,
   ContextMenuContent,
@@ -37,9 +39,11 @@ interface Props {
   onOpen: (book: BookMeta) => void;
   onToggleFavorite: (book: BookMeta) => void;
   onDelete: (book: BookMeta) => void;
+  onCollection: (book: BookMeta) => void;
 }
 
-export function BookCover({ book, editing, onOpen, onToggleFavorite, onDelete }: Props) {
+export function BookCover({ book, editing, onOpen, onToggleFavorite, onDelete, onCollection }: Props) {
+  const t = useT();
   const url = useCoverUrl(book.id, book.hasCover);
   const ratio = Math.min(1.62, Math.max(1.25, book.coverRatio ?? 1.5));
   const pct = Math.round((book.progress?.fraction ?? 0) * 100);
@@ -70,6 +74,17 @@ export function BookCover({ book, editing, onOpen, onToggleFavorite, onDelete }:
           ) : null}
           {editing ? (
             <>
+              <Button
+                type="button"
+                variant="secondary"
+                size="icon"
+                onClick={() => onCollection(book)}
+                aria-label={`${t("collections.pickerTitle")}: ${book.title}`}
+                title={t("collections.pickerTitle")}
+                className="absolute right-1 bottom-2 z-10 size-8 rounded-full bg-card text-primary shadow-md"
+              >
+                <Library className="size-4" />
+              </Button>
               <button
                 type="button"
                 onClick={() => onDelete(book)}
@@ -99,6 +114,9 @@ export function BookCover({ book, editing, onOpen, onToggleFavorite, onDelete }:
         </div>
         <ContextMenuSeparator />
         <ContextMenuItem onSelect={() => onOpen(book)}>Leggi</ContextMenuItem>
+        <ContextMenuItem onSelect={() => onCollection(book)}>
+          <Library className="size-4" /> {t("book.addToCollection")}
+        </ContextMenuItem>
         <ContextMenuItem onSelect={() => onToggleFavorite(book)}>
           <Heart className="size-4" /> {book.favorite ? "Togli dai preferiti" : "Aggiungi ai preferiti"}
         </ContextMenuItem>

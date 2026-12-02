@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- LibraryScreen coordinates the options, collections and per-book collection picker panels; pass collection actions through Shelves to BookCover so filtering and membership share the device-local collection store.

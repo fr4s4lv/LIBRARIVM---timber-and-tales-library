@@ -1,112 +1,92 @@
-import { forwardRef, type CSSProperties, type ReactNode } from "react";
+import {
+  forwardRef,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useEffect,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import type { Finish, ShelfStyle, Variant } from "@/lib/bookcase/catalog";
 import { finishCssVars } from "@/lib/bookcase/catalog";
+import { GothicArcade, traceryKind } from "./GothicTracery";
 import { IonicCapital } from "./IonicCapital";
+import { Inscription } from "./Inscription";
+import {
+  AntiqueExtraCrown,
+  AntiqueExtraSide,
+  AntiqueRustBase,
+  isAntiqueExtra,
+} from "./AntiqueVariants";
+import { GrandColumn, GrandCrown, isGrand } from "./GrandOrders";
+import { ModernExtraParts, isModernExtra } from "./ModernVariants";
+import { isOrnate, OrnateColumn, OrnateCrown } from "./OrnateOrders";
+import type { PhotoSet } from "@/lib/bookcase/photo-woods";
+import { BaroqueBase, BaroqueColumn, BaroqueCrown } from "./BaroqueOrder";
+import {
+  pickFormat,
+  usableFormats,
+  windowShape,
+  type WholeFormat,
+} from "@/lib/bookcase/photo-whole";
+import { PhotoBase, PhotoColumn, PhotoCrown, photoVars } from "./PhotoIonic";
 
 interface Props {
+  /** two bookcases side by side (Realistico, wide windows): the books per row of both */
+  double?: boolean;
+  /** books per row of each bookcase, when double */
+  perBay?: number;
+  /** Realistico photographed whole: the two-bay photo may be used (computers: the option) */
+  allowDouble?: boolean;
+  /** the photographed bookcase stretched a little to fill the window (at most 12% on one side) */
+  fit?: boolean;
   style: ShelfStyle;
   variant: Variant;
   finish: Finish;
   title?: string;
   children: ReactNode;
+  /** the commands are hidden: a touch on the architrave (or the top edge) brings them back */
+  onCrownTap?: (() => void) | undefined;
+  /** also the top edge (thin architraves), while the commands are hidden */
+  revealStrip?: boolean | undefined;
 }
-
-type Side = "left" | "right";
 
 const band = (hl: number, sh: number) => ({ "--hl": hl, "--sh": sh }) as CSSProperties;
 
-function Frieze({ title, size = "classic" }: { title: string; size?: "classic" | "antique" }) {
-  return size === "classic" ? (
-    <div className="crown-frieze crown-band mx-[5px] h-[24px] truncate px-2 text-[10px] sm:mx-[10px] sm:h-[42px] sm:text-[18px]">
-      {title}
-    </div>
-  ) : (
-    <div className="crown-frieze crown-band mx-[5px] h-[22px] truncate px-2 text-[10px] sm:mx-[10px] sm:h-[38px] sm:text-[17px]">
-      {title}
-    </div>
-  );
-}
-
 function ClassicCrown({ variant, title }: { variant: Variant; title: string }) {
-  const v = variant.id;
   return (
     <>
-      {v === "rinascimentale" ? <div className="lunette wood-h-fill" /> : null}
-      {v === "barocco" ? (
-        <div className="baroque-crest" aria-hidden>
-          <span className="bq-left" />
-          <span className="bq-cartouche" />
-          <span className="bq-right" />
-        </div>
-      ) : null}
-      {v === "liberty" ? (
-        <div className="liberty-arch" aria-hidden>
-          <span className="liberty-flower" />
-        </div>
-      ) : null}
       <div className="crown crown-shadow">
         <div className="crown-band h-[5px] sm:h-[8px]" style={band(0.35, 0.15)} />
         <div className="crown-line" />
-        {v === "liberty" ? (
-          <>
-            <div className="crown-band h-[7px] sm:h-[11px]" style={band(0.2, 0.35)} />
-            <div className="crown-line mx-[3px] sm:mx-[6px]" />
-          </>
-        ) : (
-          <>
-            <div className="crown-band h-[9px] sm:h-[15px]" style={band(0.15, 0.4)} />
-            {v === "barocco" ? (
-              <div className="egg-dart mx-[3px] h-[10px] sm:mx-[6px] sm:h-[16px]" />
-            ) : (
-              <div className="crown-dentils mx-[3px] h-[8px] sm:mx-[6px] sm:h-[13px]" />
-            )}
-            {v === "rinascimentale" ? <div className="egg-dart mx-[3px] h-[7px] sm:mx-[6px] sm:h-[11px]" /> : null}
-            <div className="crown-line mx-[3px] sm:mx-[6px]" />
-          </>
-        )}
-        <Frieze title={title} />
-        <div className="crown-line mx-[5px] sm:mx-[10px]" />
-        <div className="crown-band mx-[6px] h-[4px] sm:mx-[12px] sm:h-[6px]" style={band(0.25, 0.2)} />
-        <div className="crown-band mx-[7px] h-[5px] sm:mx-[14px] sm:h-[7px]" style={band(0.2, 0.3)} />
-        <div className="crown-band mx-[8px] h-[6px] sm:mx-[16px] sm:h-[9px]" style={band(0.15, 0.45)} />
+        <div className="crown-band cornice-edge h-[9px] sm:h-[15px]" style={band(0.15, 0.4)} />
+        {/* below the cornice: frieze and architrave, as wide as the capitals (they rest on them) */}
+        <div className="arch-block">
+          <div className="crown-dentils h-[8px] sm:h-[13px]" />
+          <div className="crown-line" />
+          <div className="crown-frieze crown-band h-[24px] text-[10px] sm:h-[42px] sm:text-[18px]">
+            <Inscription text={title} />
+          </div>
+          <div className="crown-line" />
+          <div className="crown-band h-[4px] sm:h-[6px]" style={band(0.25, 0.2)} />
+          <div className="crown-band h-[5px] sm:h-[7px]" style={band(0.2, 0.3)} />
+          <div className="crown-band h-[6px] sm:h-[9px]" style={band(0.15, 0.45)} />
+        </div>
       </div>
     </>
   );
 }
 
-function ColumnBase() {
+function ClassicColumn({ texture }: { texture?: string | undefined }) {
   return (
-    <>
+    <div className="col">
+      <IonicCapital texture={texture} />
+      <div className="col-ring -mt-[2px] h-[4px] w-[84%] sm:h-[6px]" />
+      <div className="col-classic-shaft" />
       <div className="col-ring h-[5px] w-[86%] sm:h-[8px]" />
       <div className="col-block h-[3px] w-[78%] sm:h-[4px]" />
       <div className="col-ring h-[7px] w-full sm:h-[11px]" />
       <div className="col-block h-[9px] w-[114%] sm:h-[13px]" />
-    </>
-  );
-}
-
-function ClassicColumn({ variant, texture, side }: { variant: Variant; texture?: string | undefined; side: Side }) {
-  if (variant.id === "liberty") {
-    return (
-      <div className="col" data-side={side}>
-        <div className="liberty-bracket" />
-        <div className="liberty-tulip" />
-        <div className="col-ring -mt-[1px] h-[4px] w-[60%] sm:h-[6px]" />
-        <div className="col-liberty" />
-        <div className="col-ring h-[5px] w-[64%] sm:h-[8px]" />
-        <div className="liberty-tulip w-[70%] rotate-180" />
-        <div className="col-block h-[7px] w-[96%] sm:h-[10px]" />
-      </div>
-    );
-  }
-  const shaft =
-    variant.id === "barocco" ? "col-solomonic" : variant.id === "rinascimentale" ? "col-candelabra" : "col-classic-shaft";
-  return (
-    <div className="col" data-side={side}>
-      <IonicCapital texture={texture} />
-      <div className="col-ring -mt-[2px] h-[4px] w-[84%] sm:h-[6px]" />
-      <div className={shaft} />
-      <ColumnBase />
     </div>
   );
 }
@@ -114,7 +94,6 @@ function ClassicColumn({ variant, texture, side }: { variant: Variant; texture?:
 function AntiqueCrown({ variant, title }: { variant: Variant; title: string }) {
   return (
     <>
-      {variant.id === "tortile" ? <div className="arch-crest" /> : null}
       <div className="crown crown-shadow">
         <div className="crown-band h-[6px] sm:h-[10px]" style={band(0.35, 0.15)} />
         <div className="crown-line" />
@@ -124,10 +103,15 @@ function AntiqueCrown({ variant, title }: { variant: Variant; title: string }) {
         {variant.id === "biblioteca" ? (
           <div className="frieze-rosettes mx-[5px] h-[22px] sm:mx-[10px] sm:h-[38px]" />
         ) : (
-          <Frieze title={title} size="antique" />
+          <div className="crown-frieze crown-band mx-[5px] h-[22px] text-[10px] sm:mx-[10px] sm:h-[38px] sm:text-[17px]">
+            <Inscription text={title} />
+          </div>
         )}
         <div className="crown-line mx-[5px] sm:mx-[10px]" />
-        <div className="crown-band mx-[6px] h-[6px] sm:mx-[12px] sm:h-[9px]" style={band(0.2, 0.45)} />
+        <div
+          className="crown-band mx-[6px] h-[6px] sm:mx-[12px] sm:h-[9px]"
+          style={band(0.2, 0.45)}
+        />
       </div>
     </>
   );
@@ -169,6 +153,18 @@ function AntiqueBase() {
   );
 }
 
+/** the variants drawn as classical orders (once the "Classico" style) */
+const CLASSICAL = new Set([
+  "ionico",
+  "ionico-dorato",
+  "corinzio",
+  "barocco",
+  "rinascimentale",
+  "dorato",
+  "impero",
+  "liberty",
+]);
+
 function ClassicBase() {
   return (
     <div className="relative z-[8] flex-none">
@@ -179,23 +175,248 @@ function ClassicBase() {
   );
 }
 
-function LibertyBase() {
-  return (
-    <div className="relative z-[8] flex-none">
-      <div className="crown-line" />
-      <div className="col-block h-[8px] sm:h-[12px]" />
-      <div className="liberty-apron" />
-    </div>
-  );
+/** The photographed models scaled to the room they have: as wide as the screen, unless cornice and
+ *  base would take more than 40% of the height (landscape, computers): then narrower, centred.
+ *  Measured here rather than in CSS (container units were not applied by Safari on the iPad). */
+function usePhotoFit(photo: Finish["photo"], joinedWidth?: number) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState<{ w: number; h: number }>();
+  const fitWidth = joinedWidth ?? photo?.fitWidth;
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const box = el?.parentElement;
+    if (!fitWidth || !el || !box) return;
+    // width: the whole row; height: the bookcase itself (it takes the room left by the toolbar)
+    const measure = () => setSize({ w: box.clientWidth, h: el.clientHeight });
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(box);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [fitWidth]);
+  if (!photo || !fitWidth || !size || !size.w) return { ref, u: undefined, width: 0, wide: false };
+  const g = photo.geometry;
+  const frame = g[0] + g[5];
+  const u = Math.min(size.w / fitWidth, (0.4 * size.h) / frame);
+  // Ionic and Corinthian take the whole row: the frame keeps the scale set by the height, the
+  // plain middle of cornice, base and back widens (see photo-bands); capitals and columns stay
+  const natural = Math.floor(u * fitWidth);
+  if (!joinedWidth && photo.wide && size.w > natural + 1)
+    return { ref, u, width: Math.floor(size.w), wide: true };
+  return { ref, u, width: natural, wide: false };
 }
 
-const frameSide = "mod-frame relative z-[6] flex-none";
+function useWindowShape() {
+  const [shape, setShape] = useState(windowShape);
+  useEffect(() => {
+    const on = () => setShape(windowShape());
+    window.addEventListener("resize", on);
+    return () => window.removeEventListener("resize", on);
+  }, []);
+  return shape;
+}
 
-export const Bookcase = forwardRef<HTMLDivElement, Props>(function Bookcase(
-  { style, variant, finish, title = "Librarium", children },
+/** A bookcase photographed whole: the format that fills the room best, scaled as a whole; the
+ *  interior scrolls behind the frame (see photo-whole). */
+const WholeBookcase = forwardRef<
+  HTMLDivElement,
+  {
+    formats: WholeFormat[];
+    finish: Finish;
+    variant: Variant;
+    allowDouble: boolean;
+    fit?: boolean | undefined;
+    perBay?: number | undefined;
+    onCrownTap?: (() => void) | undefined;
+    children?: ReactNode;
+  }
+>(function WholeBookcase(
+  { formats, finish, variant, allowDouble, fit, perBay, onCrownTap, children },
   interiorRef,
 ) {
-  const vars = finishCssVars(finish) as CSSProperties;
+  const ref = useRef<HTMLDivElement>(null);
+  const [room, setRoom] = useState<{ w: number; h: number }>();
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => setRoom({ w: el.clientWidth, h: el.clientHeight });
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  // always the same elements (the library watches the interior): before the room is measured,
+  // the first format at size zero
+  const f =
+    (room && room.w && room.h ? pickFormat(formats, room.w, room.h, allowDouble) : undefined) ??
+    formats[0]!;
+  const u = room && room.w && room.h ? Math.min(room.w / f.W, room.h / f.H) : 0;
+  // fitted: the free side stretched up to 12%, the books with it (the page lays them out unstretched)
+  const stretch =
+    fit && u > 0 && room
+      ? ([Math.min(1.12, room.w / (f.W * u)), Math.min(1.12, room.h / (f.H * u))] as const)
+      : undefined;
+  const b1 = f.bays[0]!;
+  const b2 = f.bays[1];
+  // the shelves: equally spaced, as many as give the chosen books a compartment of their size
+  // (the covers as wide as the bay allows, a little room above them)
+  const inW = (f.x1 - f.x0) * u;
+  const pad = inW >= 600 ? 56 : 28;
+  const gap = inW >= 600 ? 22 : 14;
+  const per = Math.max(1, perBay ?? 3);
+  const bayPx = (b1[1] - b1[0]) * u - (b2 ? pad / 2 : pad);
+  const coverH = (Math.max(20, bayPx - gap * (per - 1)) / per) * 1.5;
+  const want = coverH / 0.84 + f.stand * u;
+  const hPx = f.h * u;
+  // at least two shelves: with few, large books the covers stop at the compartment's height
+  let n = u > 0 ? Math.max(2, Math.round(hPx / want)) : 2;
+  if (n > 2 && hPx / n < want * 0.8) n -= 1;
+  const p = f.h / n;
+  const vars = {
+    ...(finishCssVars(finish) as CSSProperties),
+    ...(u > 0 && {
+      "--u": `${u}px`,
+      "--pb-alto": `url(${f.top_})`,
+      "--pb-back": `url(${f.back})`,
+      "--pb-shelf": `url(${f.shelf})`,
+      "--pb-backh": f.backH,
+      "--pb-sh": f.sh,
+      "--pb-stand": f.stand,
+      "--pb-h": f.h,
+      "--pb-p": p,
+      "--pb-s0": p,
+      "--pb-th": f.stand,
+      "--pb-w": b1[1] - b1[0],
+      "--pb-gap": b2 ? b2[0] - b1[1] : 0,
+    }),
+  } as CSSProperties;
+  // with two bays, half of the books in each, the middle column in between
+  const sel = ".bookcase[data-whole][data-bands]";
+  let css = "";
+  if (b2 && perBay) {
+    const col = (w: number) => `repeat(${perBay}, minmax(0, ${w}fr))`;
+    css += `\n${sel} .bc-books { grid-template-columns: ${col(b1[1] - b1[0])} calc(${b2[0] - b1[1]} * var(--u) + 2 * var(--row-pad, 14px) - 2 * var(--book-gap, 14px)) ${col(b2[1] - b2[0])}; }
+${sel} .bc-books > :nth-child(${perBay + 1}) { grid-column-start: ${perBay + 2}; }`;
+  }
+  return (
+    <div
+      ref={ref}
+      className="bookcase bc-photo"
+      data-style="fotorealistico"
+      data-variant={variant.id}
+      data-tone={finish.tone}
+      data-bands
+      data-whole
+      data-bays={f.bays.length}
+      style={vars}
+    >
+      {u > 0 && css ? <style>{css}</style> : null}
+      <div
+        className="bc-whole"
+        style={{
+          width: f.W * u,
+          height: f.H * u,
+          ...(stretch && { transform: `scale(${stretch[0]}, ${stretch[1]})` }),
+        }}
+      >
+        <div
+          className="bc-whole-in"
+          style={{
+            left: f.x0 * u,
+            top: f.top * u,
+            width: (f.x1 - f.x0) * u,
+            height: (f.deck - f.top) * u,
+          }}
+        >
+          <div ref={interiorRef} className="bc-interior absolute inset-0">
+            {children}
+          </div>
+        </div>
+        <div
+          className="bc-whole-frame"
+          aria-hidden
+          style={{ backgroundImage: `url(${f.frame})` }}
+        />
+        {onCrownTap ? (
+          <button
+            type="button"
+            className="bc-whole-crown"
+            style={{ height: f.top * u }}
+            onClick={onCrownTap}
+            aria-label="LIBRARIVM"
+          />
+        ) : null}
+      </div>
+    </div>
+  );
+});
+
+/** the books of a joined bookcase: half in each bay, the middle column in between */
+function twinGrid(p: PhotoSet, tw: NonNullable<PhotoSet["twin"]>, perBay: number) {
+  const g = p.geometry;
+  const left = tw.cx - (g[4] + g[2]);
+  const right = tw.w - (p.right?.ci ?? g[4]) - (p.right?.cw ?? g[2]) - (tw.cx + tw.cw);
+  const col = (w: number) => `repeat(${perBay}, minmax(0, ${Math.max(1, w)}fr))`;
+  return `.bookcase[data-double] .bc-books { grid-template-columns: ${col(left)} calc(${tw.cw} * var(--u) + 2 * var(--row-pad, 14px) - 2 * var(--book-gap, 14px)) ${col(right)}; }
+.bookcase[data-double] .bc-books > :nth-child(${perBay + 1}) { grid-column-start: ${perBay + 2}; }`;
+}
+
+export const Bookcase = forwardRef<HTMLDivElement, Props>(function Bookcase(
+  {
+    style,
+    variant,
+    finish,
+    title = "LIBRARIVM",
+    children,
+    onCrownTap,
+    revealStrip,
+    double,
+    perBay,
+    allowDouble = true,
+    fit: fitScreen,
+  },
+  interiorRef,
+) {
+  const tw = double && style === "fotorealistico" ? finish.photo?.twin : undefined;
+  const twin = !!tw;
+  const fit = usePhotoFit(style === "fotorealistico" ? finish.photo : undefined, tw?.w);
+  // a model photographed only with two bays is used whole only where two bays fit (a landscape
+  // window that allows them); elsewhere it keeps the pieces
+  // a format for phones held upright (9:16) only there: elsewhere it would stand narrow in the
+  // middle, and the pieces (or another format) fill better
+  const shape = useWindowShape();
+  const whole = usableFormats(finish.photo?.whole, shape, allowDouble);
+  if (style === "fotorealistico" && whole.length) {
+    return (
+      <WholeBookcase
+        ref={interiorRef}
+        formats={whole}
+        finish={finish}
+        variant={variant}
+        allowDouble={allowDouble}
+        fit={fitScreen}
+        perBay={perBay}
+        onCrownTap={onCrownTap}
+      >
+        {children}
+      </WholeBookcase>
+    );
+  }
+  const vars = {
+    ...(finishCssVars(finish) as CSSProperties),
+    ...(style === "fotorealistico" ? photoVars(finish.photo) : {}),
+    ...(fit.u !== undefined && { "--u": `${fit.u}px`, width: `${fit.width}px` }),
+    ...(tw && {
+      "--ph-crown": `url(${tw.crown})`,
+      "--ph-base": `url(${tw.base})`,
+      "--ph-column-c": `url(${tw.column})`,
+      "--ph-mx": tw.cx,
+      "--ph-mw": tw.cw,
+      "--ph-mh": tw.ch,
+    }),
+  } as CSSProperties;
   const gilt = variant.gilt ? "true" : "false";
 
   let crown: ReactNode = null;
@@ -203,11 +424,57 @@ export const Bookcase = forwardRef<HTMLDivElement, Props>(function Bookcase(
   let right: ReactNode = null;
   let base: ReactNode = null;
 
-  if (style === "classico") {
+  // "classico" is part of "antico" now: the classical orders are drawn by their variant
+  const classical = (style === "antico" || style === "classico") && CLASSICAL.has(variant.id);
+  if (style === "fotorealistico") {
+    crown = (
+      <PhotoCrown
+        title={title}
+        ink={finish.photo?.ink}
+        plain={!!finish.photo && !finish.photo.geometry[9]}
+      />
+    );
+    left = <PhotoColumn side="left" />;
+    right = <PhotoColumn side="right" />;
+    base = <PhotoBase />;
+  } else if (classical && variant.id === "barocco") {
+    crown = <BaroqueCrown title={title} texture={finish.texV} />;
+    left = <BaroqueColumn texture={finish.texV} />;
+    right = <BaroqueColumn texture={finish.texV} />;
+    base = <BaroqueBase texture={finish.texV} />;
+  } else if (classical && isGrand(variant.id)) {
+    crown = <GrandCrown kind={variant.id} title={title} texture={finish.texV} />;
+    left = <GrandColumn kind={variant.id} texture={finish.texV} />;
+    right = <GrandColumn kind={variant.id} texture={finish.texV} />;
+    base = <ClassicBase />;
+  } else if (classical && isOrnate(variant.id)) {
+    crown = <OrnateCrown kind={variant.id} title={title} />;
+    left = <OrnateColumn kind={variant.id} texture={finish.texV} />;
+    right = <OrnateColumn kind={variant.id} texture={finish.texV} />;
+    base = <ClassicBase />;
+  } else if (classical) {
     crown = <ClassicCrown variant={variant} title={title} />;
-    left = <ClassicColumn variant={variant} texture={finish.texV} side="left" />;
-    right = <ClassicColumn variant={variant} texture={finish.texV} side="right" />;
-    base = variant.id === "barocco" ? <AntiqueBase /> : variant.id === "liberty" ? <LibertyBase /> : <ClassicBase />;
+    left = <ClassicColumn texture={finish.texV} />;
+    right = <ClassicColumn texture={finish.texV} />;
+    base = <ClassicBase />;
+  } else if (style === "antico" && isAntiqueExtra(variant.id)) {
+    crown = <AntiqueExtraCrown kind={variant.id} title={title} />;
+    left = <AntiqueExtraSide kind={variant.id} />;
+    right = <AntiqueExtraSide kind={variant.id} />;
+    base =
+      variant.id === "rustico" ? (
+        <AntiqueRustBase />
+      ) : variant.id === "scanalato" || variant.id === "gotico" ? (
+        <ClassicBase />
+      ) : (
+        <AntiqueBase />
+      );
+  } else if (style === "moderno" && isModernExtra(variant.id)) {
+    const parts = ModernExtraParts({ kind: variant.id });
+    crown = parts.crown;
+    left = parts.left;
+    right = parts.right;
+    base = parts.base;
   } else if (style === "antico") {
     crown = <AntiqueCrown variant={variant} title={title} />;
     left = <AntiqueSide variant={variant} />;
@@ -215,51 +482,82 @@ export const Bookcase = forwardRef<HTMLDivElement, Props>(function Bookcase(
     base = <AntiqueBase />;
   } else if (variant.id === "cornice") {
     crown = <div className="mod-frame crown crown-shadow h-[14px] sm:h-[22px]" />;
-    left = <div className={`${frameSide} w-[12px] sm:w-[20px]`} />;
-    right = <div className={`${frameSide} w-[12px] sm:w-[20px]`} />;
+    left = <div className="mod-frame relative z-[6] w-[12px] flex-none sm:w-[20px]" />;
+    right = <div className="mod-frame relative z-[6] w-[12px] flex-none sm:w-[20px]" />;
     base = <div className="mod-frame relative z-[8] h-[18px] flex-none sm:h-[28px]" />;
   } else if (variant.id === "minimal") {
     crown = <div className="mod-frame crown h-[6px]" />;
-    left = <div className={`${frameSide} w-[5px] sm:w-[8px]`} />;
-    right = <div className={`${frameSide} w-[5px] sm:w-[8px]`} />;
+    left = <div className="mod-frame relative z-[6] w-[5px] flex-none sm:w-[8px]" />;
+    right = <div className="mod-frame relative z-[6] w-[5px] flex-none sm:w-[8px]" />;
     base = <div className="mod-frame relative z-[8] h-[8px] flex-none" />;
-  } else if (variant.id === "scandinavo") {
-    crown = <div className="mod-frame crown scandi-top crown-shadow h-[12px] sm:h-[18px]" />;
-    left = <div className={`${frameSide} w-[10px] sm:w-[16px]`} />;
-    right = <div className={`${frameSide} w-[10px] sm:w-[16px]`} />;
-    base = (
-      <div className="scandi-base">
-        <div className="mod-frame" />
-        <div className="scandi-legs">
-          <span className="mod-frame" />
-          <span className="mod-frame" />
-        </div>
-      </div>
-    );
-  } else if (variant.id === "industriale") {
-    crown = <div className="steel-bar" />;
-    left = <div className="steel-post" />;
-    right = <div className="steel-post" />;
-    base = <div className="steel-bar h-[14px] sm:h-[18px]" />;
   }
 
   return (
     <div
-      className="bookcase"
+      ref={fit.ref}
+      className={`bookcase${
+        style === "fotorealistico"
+          ? " bc-photo"
+          : classical && !isGrand(variant.id) && !isOrnate(variant.id)
+            ? " bc-ionic"
+            : ""
+      }`}
       data-style={style}
       data-variant={variant.id}
       data-tone={finish.tone}
       data-gilt={gilt}
+      data-fit={finish.photo?.fitWidth !== undefined || undefined}
+      data-double={twin || undefined}
+      data-wide={(style === "fotorealistico" && fit.wide) || undefined}
+      data-wide-crown={
+        (style === "fotorealistico" && fit.wide && !!finish.photo?.wide?.crown) || undefined
+      }
+      data-bands={(style === "fotorealistico" && !!finish.photo?.bands) || undefined}
+      data-skip-first={
+        (style === "fotorealistico" &&
+          !!finish.photo?.bands &&
+          finish.photo.bands.shelfTop <
+            (finish.photo.bands.period - finish.photo.bands.thick) * 0.85) ||
+        undefined
+      }
+      data-spiral={(style === "fotorealistico" && !!finish.photo?.spiral) || undefined}
       style={vars}
     >
-      {crown}
+      {tw && perBay && finish.photo ? <style>{twinGrid(finish.photo, tw, perBay)}</style> : null}
+      {onCrownTap ? (
+        <>
+          <div style={{ display: "contents" }} onClick={onCrownTap}>
+            {crown}
+          </div>
+          {/* also where the architrave is thin (modern styles): the top edge of the bookcase */}
+          {revealStrip ? (
+            <button
+              type="button"
+              className="bc-reveal"
+              onClick={onCrownTap}
+              aria-label="LIBRARIVM"
+            />
+          ) : null}
+        </>
+      ) : (
+        crown
+      )}
       <div className="bc-body">
         {left}
-        <div className="relative min-w-0 flex-1">
+        <div className="bc-back relative min-w-0 flex-1">
           <div ref={interiorRef} className="bc-interior absolute inset-0">
             {children}
           </div>
           <div className="bc-interior-shadow" />
+          {twin ? (
+            <div className="ph-col-mid" aria-hidden>
+              <div className="ph-mid-shaft" />
+              <div className="ph-mid-foot" />
+            </div>
+          ) : null}
+          {style === "antico" && variant.id === "gotico" ? (
+            <GothicArcade kind={traceryKind()} />
+          ) : null}
         </div>
         {right}
       </div>

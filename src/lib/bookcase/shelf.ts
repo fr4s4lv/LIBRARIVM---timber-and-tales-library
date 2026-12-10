@@ -3,7 +3,10 @@ export type DeviceClass = "phone" | "tablet";
 /** Screens whose shortest side is below this are treated as iPhone-sized. */
 export const PHONE_MAX_SHORT_SIDE = 600;
 
-export const BOOKS_PER_SHELF_RANGE: Record<DeviceClass, { min: number; max: number; default: number }> = {
+export const BOOKS_PER_SHELF_RANGE: Record<
+  DeviceClass,
+  { min: number; max: number; default: number }
+> = {
   phone: { min: 2, max: 6, default: 3 },
   tablet: { min: 3, max: 12, default: 6 },
 };

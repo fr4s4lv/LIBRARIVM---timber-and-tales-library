@@ -1,6 +1,13 @@
 import { Bookmark as BookmarkIcon, Trash2 } from "lucide-react";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { localeOf, useT } from "@/lib/i18n";
 import type { Bookmark } from "@/lib/library/types";
 import { cn } from "@/lib/utils";
 import type { TocEntry } from "./types";
@@ -52,7 +59,12 @@ function TocList({
               ) : null}
             </button>
             {it.subitems?.length ? (
-              <TocList items={it.subitems} depth={depth + 1} current={current} onSelect={onSelect} />
+              <TocList
+                items={it.subitems}
+                depth={depth + 1}
+                current={current}
+                onSelect={onSelect}
+              />
             ) : null}
           </li>
         );
@@ -62,12 +74,15 @@ function TocList({
 }
 
 export function TocPanel(p: Props) {
+  const { t, language } = useT();
   return (
     <Sheet open={p.open} onOpenChange={p.onOpenChange}>
       <SheetContent side="left" className="flex w-[88vw] flex-col gap-0 p-0 sm:max-w-sm">
-        <SheetHeader className="border-b px-5 pt-5 pb-3 text-left">
-          <SheetTitle className="line-clamp-2 pr-6 font-display text-xl leading-tight">{p.title}</SheetTitle>
-          <SheetDescription className="sr-only">Indice e segnalibri del libro</SheetDescription>
+        <SheetHeader className="border-b px-5 pb-3 pt-[calc(env(safe-area-inset-top)+1.25rem)] text-left">
+          <SheetTitle className="line-clamp-2 pr-10 font-display text-xl leading-tight">
+            {p.title}
+          </SheetTitle>
+          <SheetDescription className="sr-only">{t("toc.desc")}</SheetDescription>
         </SheetHeader>
         <Tabs
           value={p.tab}
@@ -75,24 +90,39 @@ export function TocPanel(p: Props) {
           className="flex min-h-0 flex-1 flex-col"
         >
           <TabsList className="mx-5 mt-3 grid grid-cols-2">
-            <TabsTrigger value="toc">Indice</TabsTrigger>
-            <TabsTrigger value="bookmarks">Segnalibri ({p.bookmarks.length})</TabsTrigger>
+            <TabsTrigger value="toc">{t("toc.tabToc")}</TabsTrigger>
+            <TabsTrigger value="bookmarks">
+              {t("toc.tabBookmarks", { n: p.bookmarks.length })}
+            </TabsTrigger>
           </TabsList>
-          <TabsContent value="toc" className="min-h-0 flex-1 overflow-y-auto px-3 pb-8">
+          <TabsContent
+            value="toc"
+            className="min-h-0 flex-1 overflow-y-auto px-3 pb-[calc(env(safe-area-inset-bottom)+2rem)]"
+          >
             {p.toc.length ? (
               <TocList items={p.toc} depth={0} current={p.current} onSelect={p.onSelect} />
             ) : (
-              <p className="px-3 py-8 text-center text-sm text-muted-foreground">Questo libro non ha un indice.</p>
+              <p className="px-3 py-8 text-center text-sm text-muted-foreground">{t("toc.none")}</p>
             )}
           </TabsContent>
-          <TabsContent value="bookmarks" className="min-h-0 flex-1 overflow-y-auto px-3 pb-8">
+          <TabsContent
+            value="bookmarks"
+            className="min-h-0 flex-1 overflow-y-auto px-3 pb-[calc(env(safe-area-inset-bottom)+2rem)]"
+          >
             {p.bookmarks.length ? (
               <ul className="space-y-1">
                 {[...p.bookmarks]
                   .sort((a, b) => a.fraction - b.fraction)
                   .map((b) => (
-                    <li key={b.id} className="group flex items-start gap-2 rounded-md hover:bg-muted">
-                      <button type="button" onClick={() => p.onSelectBookmark(b)} className="flex flex-1 gap-3 py-2.5 pl-2 text-left">
+                    <li
+                      key={b.id}
+                      className="group flex items-start gap-2 rounded-md hover:bg-muted"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => p.onSelectBookmark(b)}
+                        className="flex flex-1 gap-3 py-2.5 pl-2 text-left"
+                      >
                         <BookmarkIcon className="mt-0.5 size-4 flex-none fill-primary text-primary" />
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-semibold">{b.label}</span>
@@ -103,14 +133,17 @@ export function TocPanel(p: Props) {
                           ) : null}
                           <span className="mt-1 block text-[11px] text-muted-foreground">
                             {Math.round(b.fraction * 100)}% ·{" "}
-                            {new Date(b.createdAt).toLocaleDateString("it-IT", { day: "numeric", month: "short" })}
+                            {new Date(b.createdAt).toLocaleDateString(localeOf(language), {
+                              day: "numeric",
+                              month: "short",
+                            })}
                           </span>
                         </span>
                       </button>
                       <button
                         type="button"
                         onClick={() => p.onDeleteBookmark(b)}
-                        aria-label="Elimina segnalibro"
+                        aria-label={t("toc.deleteBookmark")}
                         className="mt-2 mr-1 grid size-8 place-items-center rounded-full text-muted-foreground hover:bg-background hover:text-destructive"
                       >
                         <Trash2 className="size-4" />
@@ -121,9 +154,7 @@ export function TocPanel(p: Props) {
             ) : (
               <div className="px-4 py-10 text-center">
                 <BookmarkIcon className="mx-auto size-8 text-muted-foreground" />
-                <p className="mt-3 text-sm text-muted-foreground">
-                  Nessun segnalibro. Tocca il nastro in alto a destra per segnare la pagina.
-                </p>
+                <p className="mt-3 text-sm text-muted-foreground">{t("toc.noBookmarks")}</p>
               </div>
             )}
           </TabsContent>

@@ -28,4 +28,23 @@ const PopoverContent = React.forwardRef<
 ));
 PopoverContent.displayName = PopoverPrimitive.Content.displayName;
 
-export { Popover, PopoverTrigger, PopoverContent, PopoverAnchor };
+/** the X in the top right corner of a panel, to close it */
+const PopoverCloseX = ({ label }: { label: string }) => (
+  <PopoverPrimitive.Close
+    aria-label={label}
+    className="absolute top-2 right-2 z-10 flex size-8 items-center justify-center rounded-full opacity-60 transition hover:bg-muted hover:opacity-100"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      className="size-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+    >
+      <path d="M6 6l12 12M18 6L6 18" />
+    </svg>
+  </PopoverPrimitive.Close>
+);
+
+export { Popover, PopoverTrigger, PopoverContent, PopoverAnchor, PopoverCloseX };

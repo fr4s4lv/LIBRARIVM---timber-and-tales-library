@@ -67,7 +67,13 @@ export function IonicCapital({ texture }: { texture?: string | undefined }) {
       <path d="M30 22 H120 Q118 44 75 46 Q32 44 30 22 Z" fill={`url(#${shadeV})`} />
       {eggs.map((x) => (
         <g key={x}>
-          <ellipse cx={x + 3} cy="32" rx="5.2" ry="7.5" style={{ fill: "var(--shade)", opacity: 0.45 }} />
+          <ellipse
+            cx={x + 3}
+            cy="32"
+            rx="5.2"
+            ry="7.5"
+            style={{ fill: "var(--shade)", opacity: 0.45 }}
+          />
           <ellipse cx={x + 3} cy="31.5" rx="4" ry="6.2" fill={`url(#${tex})`} />
           <ellipse cx={x + 3} cy="31.5" rx="4" ry="6.2" fill={`url(#${shadeR})`} />
           <path
@@ -110,7 +116,13 @@ export function IonicCapital({ texture }: { texture?: string | undefined }) {
             style={{ stroke: "var(--trim)", strokeWidth: 2.1, strokeLinecap: "round" }}
           />
           <circle cx={c.x} cy={c.y} r="3" style={{ fill: "var(--trim-light)" }} />
-          <circle cx={c.x} cy={c.y} r={R} fill="none" style={{ stroke: "var(--trim)", strokeWidth: 0.8 }} />
+          <circle
+            cx={c.x}
+            cy={c.y}
+            r={R}
+            fill="none"
+            style={{ stroke: "var(--trim)", strokeWidth: 0.8 }}
+          />
         </g>
       ))}
 

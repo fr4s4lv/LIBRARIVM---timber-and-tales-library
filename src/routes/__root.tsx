@@ -6,12 +6,18 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  useNavigate,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { Toaster } from "@/components/ui/sonner";
+import { useSettings } from "@/lib/settings";
+import { listenIncomingFiles } from "@/lib/library/incoming";
+import { importWithToasts } from "@/lib/library/import-ui";
+import { lockVault } from "@/lib/library/vault";
+import { WEB_FONTS_URL } from "@/lib/reader-options";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -83,9 +89,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "Librarium" },
-      { name: "description", content: "La tua libreria di ebook, sul tuo dispositivo." },
+      { name: "description", content: "Libreria di ebook sul dispositivo." },
       { property: "og:title", content: "Librarium" },
-      { property: "og:description", content: "La tua libreria di ebook, sul tuo dispositivo." },
+      { property: "og:description", content: "Libreria di ebook sul dispositivo." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
@@ -99,7 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Karla:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap",
+        href: WEB_FONTS_URL,
       },
       {
         rel: "stylesheet",
@@ -133,6 +139,22 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { language } = useSettings();
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+  const navigate = useNavigate();
+  // Books sent from other apps: back to the library, where they appear as they are imported.
+  useEffect(
+    () =>
+      listenIncomingFiles(async (files) => {
+        // They go to the library: if the hidden books are open, they are closed so the new ones show.
+        lockVault();
+        await navigate({ to: "/" });
+        await importWithToasts(files);
+      }),
+    [navigate],
+  );
 
   return (
     <QueryClientProvider client={queryClient}>

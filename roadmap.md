@@ -1,7 +1,5 @@
 # Librarium — roadmap
 
-- [x] Richiesta attuale: collegare i tasti Opzioni e Raccolte ai pannelli esistenti e consentire di scegliere i libri delle raccolte.
-
 - [ ] Libreria a scaffali stile iBooks, stili Antico / Classico / Moderno con varianti e finiture
 - [ ] Classico: colonne scanalate, capitelli ionici, architrave
 - [ ] Libri per scaffale selezionabili, separati iPhone / iPad

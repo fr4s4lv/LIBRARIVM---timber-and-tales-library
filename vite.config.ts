@@ -9,10 +9,16 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// Build per l'app mobile (Capacitor): `npm run build:mobile` imposta MOBILE_BUILD=1.
+// In questo caso TanStack Start genera una web app statica (SPA) invece di una per server.
+// La build normale (Lovable / web) non viene toccata.
+const isMobileBuild = process.env.MOBILE_BUILD === "1";
+
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    ...(isMobileBuild ? { spa: { enabled: true } } : {}),
   },
 });

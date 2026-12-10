@@ -1,10 +1,9 @@
 // Browser-only IndexedDB persistence. Books never leave the device.
-// Files are stored as ArrayBuffers, not Blobs: Safari (private tabs, some
-// Home-screen apps, older iOS) refuses to put Blobs into IndexedDB.
 import { createStore, del, get, set, values, type UseStore } from "idb-keyval";
-import type { BookMeta } from "./types";
+import type { BookMeta, Collection } from "./types";
 
-let stores: { meta: UseStore; files: UseStore; covers: UseStore } | null = null;
+let stores: { meta: UseStore; files: UseStore; covers: UseStore; collections: UseStore } | null =
+  null;
 
 function s() {
   if (!stores) {
@@ -12,53 +11,72 @@ function s() {
       meta: createStore("librarium-meta", "books"),
       files: createStore("librarium-files", "files"),
       covers: createStore("librarium-covers", "covers"),
+      collections: createStore("librarium-collections", "collections"),
     };
   }
   return stores;
-}
-
-interface StoredBinary {
-  buf: ArrayBuffer;
-  type: string;
-}
-
-async function toStored(blob: Blob): Promise<StoredBinary> {
-  return { buf: await blob.arrayBuffer(), type: blob.type };
-}
-
-function fromStored(v: StoredBinary | Blob | undefined): Blob | undefined {
-  if (!v) return undefined;
-  if (v instanceof Blob) return v; // written by an older version
-  if (v.buf) return new Blob([v.buf], { type: v.type });
-  return undefined;
 }
 
 export async function listBookMetas(): Promise<BookMeta[]> {
   return (await values<BookMeta>(s().meta)) ?? [];
 }
 
+export async function listCollections(): Promise<Collection[]> {
+  return (await values<Collection>(s().collections)) ?? [];
+}
+
+export function putCollection(collection: Collection) {
+  return set(collection.id, collection, s().collections);
+}
+
+export function deleteCollectionData(id: string) {
+  return del(id, s().collections);
+}
+
 export function putBookMeta(meta: BookMeta) {
   return set(meta.id, meta, s().meta);
 }
 
-export async function putBookFile(id: string, blob: Blob) {
-  await set(id, await toStored(blob), s().files);
+export function putBookFile(id: string, blob: Blob) {
+  return set(id, blob, s().files);
 }
 
-export async function putCover(id: string, blob: Blob) {
-  await set(id, await toStored(blob), s().covers);
+export function putCover(id: string, blob: Blob) {
+  return set(id, blob, s().covers);
 }
 
-export async function getBookFile(id: string) {
-  return fromStored(await get<StoredBinary | Blob>(id, s().files));
+export function deleteCover(key: string) {
+  return del(key, s().covers);
 }
 
-export async function getCover(id: string) {
-  return fromStored(await get<StoredBinary | Blob>(id, s().covers));
+export function getBookFile(id: string) {
+  return get<Blob>(id, s().files);
 }
 
-export async function deleteBookData(id: string) {
-  await Promise.all([del(id, s().meta), del(id, s().files), del(id, s().covers)]);
+export function getCover(id: string) {
+  return get<Blob>(id, s().covers);
+}
+
+/** the file as it was before its first change in the app (a PDF before its annotations) */
+const ORIGINAL = "#originale";
+export function getOriginalFile(id: string) {
+  return get<Blob>(id + ORIGINAL, s().files);
+}
+export function putOriginalFile(id: string, blob: Blob) {
+  return set(id + ORIGINAL, blob, s().files);
+}
+export function deleteOriginalFile(id: string) {
+  return del(id + ORIGINAL, s().files);
+}
+
+export async function deleteBookData(id: string, extraCoverKeys: string[] = []) {
+  await Promise.all([
+    del(id, s().meta),
+    del(id, s().files),
+    del(id + ORIGINAL, s().files),
+    del(id, s().covers),
+    ...extraCoverKeys.map((k) => del(k, s().covers)),
+  ]);
 }
 
 export async function requestPersistentStorage() {

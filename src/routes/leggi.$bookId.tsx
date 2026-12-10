@@ -5,7 +5,10 @@ export const Route = createFileRoute("/leggi/$bookId")({
   head: () => ({
     meta: [
       { title: "Lettura — Librarium" },
-      { name: "description", content: "Leggi il tuo ebook con indice, segnalibri e pagine orizzontali o verticali." },
+      {
+        name: "description",
+        content: "Lettura dell'ebook con indice, segnalibri e pagine orizzontali o verticali.",
+      },
       { property: "og:title", content: "Lettura — Librarium" },
       { property: "og:description", content: "Il lettore di ebook di Librarium." },
       { property: "og:type", content: "article" },

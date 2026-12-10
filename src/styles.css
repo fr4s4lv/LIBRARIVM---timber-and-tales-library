@@ -11,6 +11,10 @@
 
 @theme inline {
   --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  /* lettere epigrafiche (capitale romana): Cinzel, poi i caratteri inscrizionali di iOS */
+  --font-inscription:
+    "Cinzel", "Trajan Pro 3", "Trajan Pro", Copperplate, "Copperplate Gothic Light",
+    "Cormorant Garamond", Georgia, serif;
   --font-sans: "Karla", ui-sans-serif, system-ui, sans-serif;
   --font-reading: "Literata", Georgia, serif;
 
@@ -99,13 +103,17 @@
   --wood-mogano: oklch(0.42 0.14 32);
   --wood-ciliegio: oklch(0.6 0.14 50);
   --wood-rovere: oklch(0.66 0.07 70);
+  --wood-castagno: oklch(0.52 0.075 62);
+  --wood-betulla: oklch(0.86 0.05 85);
+  --wood-palissandro: oklch(0.3 0.07 30);
+  --wood-ebano: oklch(0.18 0.012 60);
+  --wood-pino: oklch(0.78 0.1 80);
+  --wood-frassino-massello: oklch(0.85 0.04 85);
+  --wood-mogano-scuro: oklch(0.3 0.09 28);
+  --wood-faggio: oklch(0.8 0.06 55);
+  --wood-ulivo: oklch(0.62 0.09 80);
+  --wood-radica: oklch(0.4 0.1 50);
   --wood-moderno: oklch(0.86 0.04 80);
-  --wood-faggio: oklch(0.74 0.06 60);
-  --wood-betulla: oklch(0.9 0.045 85);
-  --wood-palissandro: oklch(0.32 0.05 20);
-  --wood-castagno: oklch(0.6 0.11 65);
-  --steel: oklch(0.3 0.008 250);
-  --steel-light: oklch(0.55 0.01 250);
 
   /* modern solid tints */
   --tint-tortora: oklch(0.7 0.025 70);
@@ -113,6 +121,15 @@
   --tint-grigio-chiaro: oklch(0.84 0.005 250);
   --tint-grigio-scuro: oklch(0.37 0.008 250);
   --tint-ocra: oklch(0.73 0.13 78);
+  --tint-salvia: oklch(0.76 0.055 145);
+  --tint-petrolio: oklch(0.36 0.06 215);
+  --wood-frassino: oklch(0.84 0.012 95);
+  --wood-rovere-grigio: oklch(0.66 0.025 75);
+  --tint-terracotta: oklch(0.62 0.13 42);
+  --tint-verde-bosco: oklch(0.34 0.07 155);
+  --wood-rovere-miele: oklch(0.74 0.09 75);
+  --tint-blu-notte: oklch(0.32 0.07 262);
+  --tint-rosa-cipria: oklch(0.86 0.045 12);
   --wall: oklch(0.93 0.01 85);
 
   /* shading */
@@ -128,23 +145,16 @@
   --reader-gray-fg: oklch(0.93 0.005 90);
   --reader-night-bg: oklch(0.16 0.005 260);
   --reader-night-fg: oklch(0.82 0.01 85);
+  /* tinte tenui */
+  --reader-sage-bg: oklch(0.948 0.026 140);
+  --reader-sage-fg: oklch(0.27 0.03 150);
+  --reader-blush-bg: oklch(0.955 0.022 25);
+  --reader-blush-fg: oklch(0.3 0.03 25);
+  --reader-lavender-bg: oklch(0.952 0.022 290);
+  --reader-lavender-fg: oklch(0.28 0.035 290);
+  --reader-sky-bg: oklch(0.95 0.025 235);
+  --reader-sky-fg: oklch(0.28 0.04 245);
   --reader-link: oklch(0.5 0.12 35);
-
-  /* reading papers (used by the "paper" reader theme) */
-  --paper-bianca-bg: oklch(0.985 0.006 90);
-  --paper-bianca-fg: oklch(0.22 0.01 60);
-  --paper-avorio-bg: oklch(0.955 0.028 88);
-  --paper-avorio-fg: oklch(0.24 0.02 60);
-  --paper-pergamena-bg: oklch(0.9 0.045 82);
-  --paper-pergamena-fg: oklch(0.26 0.045 50);
-  --paper-antica-bg: oklch(0.91 0.045 85);
-  --paper-antica-fg: oklch(0.27 0.04 50);
-  --paper-papiro-bg: oklch(0.85 0.07 80);
-  --paper-papiro-fg: oklch(0.23 0.05 50);
-  --paper-riso-bg: oklch(0.94 0.008 85);
-  --paper-riso-fg: oklch(0.22 0.01 60);
-  --paper-cotone-bg: oklch(0.95 0.004 90);
-  --paper-cotone-fg: oklch(0.2 0.008 60);
 
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -226,6 +236,36 @@
   display: flex;
   flex: 1;
   min-height: 0;
+}
+/* classico e antico: le colonne stanno un po' dentro al fianco del mobile,
+   così i capitelli (più larghi del fusto) si vedono per intero */
+.bookcase[data-style="classico"] .bc-body,
+.bookcase[data-style="antico"] .bc-body {
+  --col-inset: 10px;
+  padding-inline: var(--col-inset);
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(
+      90deg,
+      oklch(0.05 0.02 50 / 0.5),
+      oklch(1 0 0 / 0.08) 3px,
+      oklch(0.05 0.02 50 / 0.18) var(--col-inset),
+      transparent var(--col-inset),
+      transparent calc(100% - var(--col-inset)),
+      oklch(0.05 0.02 50 / 0.18) calc(100% - var(--col-inset)),
+      oklch(1 0 0 / 0.08) calc(100% - 3px),
+      oklch(0.05 0.02 50 / 0.5)
+    ),
+    var(--wood-v);
+  background-size:
+    100% 100%,
+    var(--tex) var(--tex);
+}
+@media (min-width: 640px) {
+  .bookcase[data-style="classico"] .bc-body,
+  .bookcase[data-style="antico"] .bc-body {
+    --col-inset: 18px;
+  }
 }
 
 .bc-interior {
@@ -310,8 +350,7 @@
 .bc-plank-top {
   height: 12px;
   background-image:
-    linear-gradient(to bottom, oklch(0.1 0.02 50 / 0.35), oklch(1 0 0 / 0.12)),
-    var(--wood-h);
+    linear-gradient(to bottom, oklch(0.1 0.02 50 / 0.35), oklch(1 0 0 / 0.12)), var(--wood-h);
   background-color: var(--wood-color);
   background-size:
     100% 100%,
@@ -442,11 +481,7 @@
   background-color: var(--cover-bg);
   background-image:
     linear-gradient(135deg, oklch(1 0 0 / 0.12), transparent 40%, oklch(0 0 0 / 0.25)),
-    repeating-linear-gradient(
-      90deg,
-      oklch(0 0 0 / 0.03) 0 2px,
-      transparent 2px 4px
-    );
+    repeating-linear-gradient(90deg, oklch(0 0 0 / 0.03) 0 2px, transparent 2px 4px);
 }
 .book-fallback-frame {
   border: 1px solid color-mix(in oklab, var(--cover-fg) 55%, transparent);
@@ -551,12 +586,7 @@
 .col-block {
   background-color: var(--wood-color);
   background-image:
-    linear-gradient(
-      to bottom,
-      oklch(1 0 0 / 0.18),
-      oklch(0.05 0.02 50 / 0.35)
-    ),
-    var(--wood-h);
+    linear-gradient(to bottom, oklch(1 0 0 / 0.18), oklch(0.05 0.02 50 / 0.35)), var(--wood-h);
   background-size:
     100% 100%,
     var(--tex) var(--tex);
@@ -606,8 +636,7 @@
       oklch(0.05 0.02 50 / 0.35) calc(var(--dent) - 1px) var(--dent),
       oklch(0.05 0.02 50 / 0.7) var(--dent) calc(var(--dent) * 1.6)
     ),
-    linear-gradient(to bottom, oklch(1 0 0 / 0.1), oklch(0.05 0.02 50 / 0.35)),
-    var(--wood-h);
+    linear-gradient(to bottom, oklch(1 0 0 / 0.1), oklch(0.05 0.02 50 / 0.35)), var(--wood-h);
   background-size:
     100% 100%,
     100% 100%,
@@ -640,6 +669,52 @@
 .crown-shadow {
   box-shadow: 0 8px 14px -4px oklch(0.05 0.02 50 / 0.65);
 }
+.pediment {
+  position: relative;
+  height: var(--ped-h, 46px);
+  margin-inline: 2%;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(to bottom, oklch(1 0 0 / 0.2), oklch(0.05 0.02 50 / 0.25)), var(--wood-h);
+  background-size:
+    100% 100%,
+    var(--tex) var(--tex);
+}
+.pediment::before {
+  content: "";
+  position: absolute;
+  inset: 22% 9% 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(to bottom, oklch(0.05 0.02 50 / 0.5), oklch(0.05 0.02 50 / 0.2)), var(--wood-v);
+  background-size:
+    100% 100%,
+    var(--tex) var(--tex);
+}
+.pediment::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  width: calc(var(--ped-h, 46px) * 0.42);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at 40% 35%,
+    var(--trim-light),
+    var(--trim) 60%,
+    oklch(0.05 0.02 50 / 0.6)
+  );
+}
+@media (min-width: 640px) {
+  .pediment {
+    --ped-h: 84px;
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* Antique: carved pilasters, barley-twist, egg & dart                 */
 /* ------------------------------------------------------------------ */
@@ -667,8 +742,7 @@
   inset: 10px 22%;
   border-radius: 2px;
   background-image:
-    linear-gradient(90deg, oklch(0.05 0.02 50 / 0.35), oklch(0.05 0.02 50 / 0.1)),
-    var(--wood-v);
+    linear-gradient(90deg, oklch(0.05 0.02 50 / 0.35), oklch(0.05 0.02 50 / 0.1)), var(--wood-v);
   background-size:
     100% 100%,
     var(--tex) var(--tex);
@@ -691,8 +765,7 @@
   place-items: center;
   background-color: var(--wood-color);
   background-image:
-    linear-gradient(to bottom, oklch(1 0 0 / 0.15), oklch(0.05 0.02 50 / 0.35)),
-    var(--wood-h);
+    linear-gradient(to bottom, oklch(1 0 0 / 0.15), oklch(0.05 0.02 50 / 0.35)), var(--wood-h);
   background-size:
     100% 100%,
     var(--tex) var(--tex);
@@ -768,8 +841,7 @@
       oklch(0.05 0.02 50 / 0.75) 74%,
       transparent 78%
     ),
-    linear-gradient(to bottom, oklch(0.05 0.02 50 / 0.2), oklch(0.05 0.02 50 / 0.45)),
-    var(--wood-h);
+    linear-gradient(to bottom, oklch(0.05 0.02 50 / 0.2), oklch(0.05 0.02 50 / 0.45)), var(--wood-h);
   background-size:
     var(--egg) 100%,
     100% 100%,
@@ -784,8 +856,7 @@
       oklch(0.05 0.02 50 / 0.75) 74%,
       transparent 78%
     ),
-    linear-gradient(to bottom, oklch(0.05 0.02 50 / 0.2), oklch(0.05 0.02 50 / 0.45)),
-    var(--wood-h);
+    linear-gradient(to bottom, oklch(0.05 0.02 50 / 0.2), oklch(0.05 0.02 50 / 0.45)), var(--wood-h);
 }
 @media (min-width: 640px) {
   .egg-dart {
@@ -801,8 +872,7 @@
       oklch(0.05 0.02 50 / 0.55) 24% 27%,
       transparent 29%
     ),
-    linear-gradient(to bottom, oklch(1 0 0 / 0.12), oklch(0.05 0.02 50 / 0.3)),
-    var(--wood-h);
+    linear-gradient(to bottom, oklch(1 0 0 / 0.12), oklch(0.05 0.02 50 / 0.3)), var(--wood-h);
   background-size:
     var(--ros, 46px) 100%,
     100% 100%,
@@ -823,8 +893,7 @@
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
   background-color: var(--wood-color);
   background-image:
-    linear-gradient(to bottom, oklch(1 0 0 / 0.2), oklch(0.05 0.02 50 / 0.3)),
-    var(--wood-h);
+    linear-gradient(to bottom, oklch(1 0 0 / 0.2), oklch(0.05 0.02 50 / 0.3)), var(--wood-h);
   background-size:
     100% 100%,
     var(--tex) var(--tex);
@@ -867,75 +936,133 @@
     var(--tex) var(--tex);
 }
 
-/* ------------------------------------------------------------------ */
-/* Classic: Renaissance, Baroque, Liberty                              */
-/* ------------------------------------------------------------------ */
-.wood-h-fill {
+/* modern frame */
+.mod-frame {
   background-color: var(--wood-color);
   background-image:
-    linear-gradient(to bottom, oklch(1 0 0 / 0.2), oklch(0.05 0.02 50 / 0.3)),
-    var(--wood-h);
+    linear-gradient(90deg, oklch(1 0 0 / 0.08), oklch(0.05 0.02 50 / 0.12)), var(--wood-v);
   background-size:
     100% 100%,
     var(--tex) var(--tex);
 }
-/* segmental pediment (Renaissance) */
-.lunette {
-  position: relative;
-  margin-inline: 6%;
-  height: var(--lun-h, 30px);
-  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  box-shadow:
-    inset 0 2px 0 var(--trim-light),
-    inset 0 5px 0 color-mix(in oklab, var(--wood-color) 70%, var(--shade));
+
+/* ORNATE-START */
+/* ------------------------------------------------------------------ */
+/* Classico: rinascimentale, barocco, impero, liberty                  */
+/* Gli ornamenti sono maschere SVG colorate con --trim / --trim-light  */
+/* ------------------------------------------------------------------ */
+.bookcase {
+  --m-ren: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 40%22 width=%22100%22 height=%2240%22%3E%3Cg fill=%22%23000%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M50 4 a16 16 0 1 0 .01 0 Z M50 7 a13 13 0 1 1 -.01 0 Z%22/%3E%3Cellipse cx=%2250%22 cy=%2213%22 rx=%223.3%22 ry=%226.2%22 transform=%22rotate(0 50 20)%22/%3E%3Cellipse cx=%2250%22 cy=%2213%22 rx=%223.3%22 ry=%226.2%22 transform=%22rotate(45 50 20)%22/%3E%3Cellipse cx=%2250%22 cy=%2213%22 rx=%223.3%22 ry=%226.2%22 transform=%22rotate(90 50 20)%22/%3E%3Cellipse cx=%2250%22 cy=%2213%22 rx=%223.3%22 ry=%226.2%22 transform=%22rotate(135 50 20)%22/%3E%3Cellipse cx=%2250%22 cy=%2213%22 rx=%223.3%22 ry=%226.2%22 transform=%22rotate(180 50 20)%22/%3E%3Cellipse cx=%2250%22 cy=%2213%22 rx=%223.3%22 ry=%226.2%22 transform=%22rotate(225 50 20)%22/%3E%3Cellipse cx=%2250%22 cy=%2213%22 rx=%223.3%22 ry=%226.2%22 transform=%22rotate(270 50 20)%22/%3E%3Cellipse cx=%2250%22 cy=%2213%22 rx=%223.3%22 ry=%226.2%22 transform=%22rotate(315 50 20)%22/%3E%3Ccircle cx=%2250%22 cy=%2220%22 r=%223%22/%3E%3Cpath fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 d=%22M68 20 C76 8 90 8 94 17 C96 23 90 25 87 21%22/%3E%3Cpath fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 d=%22M70 22 C78 33 90 33 96 27%22/%3E%3Cellipse cx=%2281%22 cy=%2211.5%22 rx=%222%22 ry=%223.4%22 transform=%22rotate(40 81 11.5)%22/%3E%3Cpath fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 d=%22M32 20 C24 8 10 8 6 17 C4 23 10 25 13 21%22/%3E%3Cpath fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 d=%22M30 22 C22 33 10 33 4 27%22/%3E%3Cellipse cx=%2219%22 cy=%2211.5%22 rx=%222%22 ry=%223.4%22 transform=%22rotate(-40 19 11.5)%22/%3E%3C/g%3E%3C/svg%3E");
+  --m-bar: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 44%22 width=%22120%22 height=%2244%22%3E%3Cg fill=%22%23000%22%3E%3Cpath fill=%22none%22 stroke=%22%23000%22 stroke-width=%223.2%22 stroke-linecap=%22round%22 d=%22M0 30 C14 30 20 38 31 33 C44 27 42 10 31 9 C22 8 19 17 26 20 C30 22 34 19 32 16%22/%3E%3Cpath d=%22M9 33 q5.0 -9.0 12.0 -8.0 q-1.0 7.0 -12.0 8.0 Z%22 transform=%22rotate(-30 9 33)%22/%3E%3Cpath d=%22M20 37 q4.5 -8.1 10.8 -7.2 q-0.9 6.3 -10.8 7.2 Z%22 transform=%22rotate(10 20 37)%22/%3E%3Cpath d=%22M44 20 q5.0 -9.0 12.0 -8.0 q-1.0 7.0 -12.0 8.0 Z%22 transform=%22rotate(70 44 20)%22/%3E%3Cpath d=%22M40 33 q4.0 -7.2 9.600000000000001 -6.4 q-0.8 5.6000000000000005 -9.600000000000001 6.4 Z%22 transform=%22rotate(40 40 33)%22/%3E%3Ccircle cx=%2230%22 cy=%2215.5%22 r=%222.4%22/%3E%3Cpath fill=%22none%22 stroke=%22%23000%22 stroke-width=%223.2%22 stroke-linecap=%22round%22 d=%22M120 30 C106 30 100 38 89 33 C76 27 78 10 89 9 C98 8 101 17 94 20 C90 22 86 19 88 16%22/%3E%3Cpath d=%22M111 33 q-5.0 -9.0 -12.0 -8.0 q1.0 7.0 12.0 8.0 Z%22 transform=%22rotate(30 111 33)%22/%3E%3Cpath d=%22M100 37 q-4.5 -8.1 -10.8 -7.2 q0.9 6.3 10.8 7.2 Z%22 transform=%22rotate(-10 100 37)%22/%3E%3Cpath d=%22M76 20 q-5.0 -9.0 -12.0 -8.0 q1.0 7.0 12.0 8.0 Z%22 transform=%22rotate(-70 76 20)%22/%3E%3Cpath d=%22M80 33 q-4.0 -7.2 -9.600000000000001 -6.4 q0.8 5.6000000000000005 9.600000000000001 6.4 Z%22 transform=%22rotate(-40 80 33)%22/%3E%3Ccircle cx=%2290%22 cy=%2215.5%22 r=%222.4%22/%3E%3C/g%3E%3C/svg%3E");
+  --m-imp: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 60 40%22 width=%2260%22 height=%2240%22%3E%3Cg fill=%22%23000%22%3E%3Cpath d=%22M30 38 C25 30.0 26.4 21.0 30 18 C33.6 21.0 35 30.0 30 38Z%22 transform=%22rotate(-66 30 38)%22/%3E%3Cpath d=%22M30 38 C25 30.0 26.4 21.0 30 18 C33.6 21.0 35 30.0 30 38Z%22 transform=%22rotate(-44 30 38)%22/%3E%3Cpath d=%22M30 38 C25 27.6 26.4 15.900000000000002 30 12 C33.6 15.900000000000002 35 27.6 30 38Z%22 transform=%22rotate(-22 30 38)%22/%3E%3Cpath d=%22M30 38 C25 26.4 26.4 13.350000000000001 30 9 C33.6 13.350000000000001 35 26.4 30 38Z%22 transform=%22rotate(0 30 38)%22/%3E%3Cpath d=%22M30 38 C25 27.6 26.4 15.900000000000002 30 12 C33.6 15.900000000000002 35 27.6 30 38Z%22 transform=%22rotate(22 30 38)%22/%3E%3Cpath d=%22M30 38 C25 30.0 26.4 21.0 30 18 C33.6 21.0 35 30.0 30 38Z%22 transform=%22rotate(44 30 38)%22/%3E%3Cpath d=%22M30 38 C25 30.0 26.4 21.0 30 18 C33.6 21.0 35 30.0 30 38Z%22 transform=%22rotate(66 30 38)%22/%3E%3Cpath d=%22M21 41 A9 9 0 0 1 39 41 Z%22/%3E%3Cpath d=%22M0 40 C-6 34 -5 24 0 17 C5 24 6 34 0 40Z%22/%3E%3Cpath d=%22M60 40 C54 34 55 24 60 17 C65 24 66 34 60 40Z%22/%3E%3C/g%3E%3C/svg%3E");
+  --m-lib: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 110 44%22 width=%22110%22 height=%2244%22%3E%3Cg fill=%22%23000%22%3E%3Cpath fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.8%22 stroke-linecap=%22round%22 d=%22M0 24 C18 8 38 38 55 22 C72 6 92 36 110 24%22/%3E%3Cpath d=%22M28 22 C23 20 23 13 28 10 C33 13 33 20 28 22Z%22/%3E%3Cpath d=%22M28 21 C19 19 20 10 26 8 C23 13 23 18 28 21Z%22/%3E%3Cpath d=%22M28 21 C37 19 36 10 30 8 C33 13 33 18 28 21Z%22/%3E%3Cpath d=%22M82 24 C77 26 77 33 82 36 C87 33 87 26 82 24Z%22/%3E%3Cpath d=%22M82 25 C73 27 74 36 80 38 C77 33 77 28 82 25Z%22/%3E%3Cpath d=%22M82 25 C91 27 90 36 84 38 C87 33 87 28 82 25Z%22/%3E%3Cellipse cx=%2210%22 cy=%2219%22 rx=%222%22 ry=%224%22 transform=%22rotate(-30 10 19)%22/%3E%3Cellipse cx=%2241%22 cy=%2230%22 rx=%222%22 ry=%224%22 transform=%22rotate(40 41 30)%22/%3E%3Cellipse cx=%2268%22 cy=%2213%22 rx=%222%22 ry=%224%22 transform=%22rotate(-30 68 13)%22/%3E%3Cellipse cx=%2298%22 cy=%2231%22 rx=%222%22 ry=%224%22 transform=%22rotate(40 98 31)%22/%3E%3C/g%3E%3C/svg%3E");
+  --m-cand: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 120%22 width=%2240%22 height=%22120%22%3E%3Cg fill=%22%23000%22%3E%3Cpath d=%22M13 12 C8 18 9 26 15 30 L17 34 H23 L25 30 C31 26 32 18 27 12 Z%22/%3E%3Crect x=%2212%22 y=%229%22 width=%2216%22 height=%223.2%22 rx=%221.2%22/%3E%3Crect x=%2218.8%22 y=%2234%22 width=%222.4%22 height=%229%22/%3E%3Ccircle cx=%2220%22 cy=%2247%22 r=%224%22/%3E%3Crect x=%2218.8%22 y=%2251%22 width=%222.4%22 height=%226%22/%3E%3Cpath d=%22M20 66 C30 66 35 58 33 52 C30 57 26 58 20 60 Z%22/%3E%3Cpath d=%22M20 78 C32 80 36 72 34 64 C30 71 26 72 20 72 Z%22/%3E%3Cpath fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 d=%22M20 86 C29 84 34 90 31 96 C29 100 25 97 27 94%22/%3E%3Cpath d=%22M20 66 C10 66 5 58 7 52 C10 57 14 58 20 60 Z%22/%3E%3Cpath d=%22M20 78 C8 80 4 72 6 64 C10 71 14 72 20 72 Z%22/%3E%3Cpath fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 d=%22M20 86 C11 84 6 90 9 96 C11 100 15 97 13 94%22/%3E%3Ccircle cx=%2220%22 cy=%2286%22 r=%223%22/%3E%3Crect x=%2218.8%22 y=%2289%22 width=%222.4%22 height=%2210%22/%3E%3Cpath d=%22M16 100 H24 L26 108 H14Z%22/%3E%3Ccircle cx=%2220%22 cy=%22114%22 r=%223.2%22/%3E%3C/g%3E%3C/svg%3E");
+  --m-vine: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 120%22 width=%2240%22 height=%22120%22%3E%3Cg fill=%22%23000%22%3E%3Cpath fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 d=%22M20 0 C8 20 32 40 20 60 C8 80 32 100 20 120%22/%3E%3Cpath d=%22M11 22 C3 18 -1 10 0 4 C7 8 13 14 11 22Z%22/%3E%3Cpath d=%22M29 40 C37 36 41 28 40 22 C33 26 27 32 29 40Z%22/%3E%3Cpath d=%22M29 82 C37 78 41 70 40 64 C33 68 27 74 29 82Z%22/%3E%3Cpath d=%22M11 100 C3 96 -1 88 0 82 C7 86 13 92 11 100Z%22/%3E%3Ccircle cx=%2220%22 cy=%2260%22 r=%224%22/%3E%3C/g%3E%3C/svg%3E");
+  --orn-hi: color-mix(in oklab, var(--wood-color) 38%, var(--light));
+  --orn-lo: color-mix(in oklab, var(--wood-color) 62%, var(--light));
 }
-.lunette::before {
-  content: "";
-  position: absolute;
-  inset: 26% 12% 0;
-  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  background-color: var(--wood-color);
-  background-image:
-    linear-gradient(to bottom, oklch(0.05 0.02 50 / 0.45), oklch(0.05 0.02 50 / 0.15)),
-    var(--wood-v);
-  background-size:
-    100% 100%,
-    var(--tex) var(--tex);
-  box-shadow: inset 0 2px 3px oklch(0.05 0.02 50 / 0.6);
+.bookcase[data-gilt="true"] {
+  --orn-hi: var(--gilt);
+  --orn-lo: var(--gilt-deep);
 }
-.lunette::after {
-  /* shell / tondo in the tympanum */
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 8%;
-  height: 62%;
-  aspect-ratio: 1.6;
-  transform: translateX(-50%);
-  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  background: repeating-conic-gradient(
-    from -90deg at 50% 100%,
-    var(--trim-light) 0 6deg,
-    color-mix(in oklab, var(--wood-color) 65%, var(--shade)) 6deg 12deg
-  );
-  mask: linear-gradient(#000, #000);
-  opacity: 0.9;
+/* legni chiari: ornamenti in tinta scura */
+.bookcase[data-tone="light"][data-gilt="false"] {
+  --orn-hi: var(--trim);
+  --orn-lo: color-mix(in oklab, var(--trim) 70%, var(--shade));
+}
+
+.orn-frieze {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-inline: 4px;
+  overflow: hidden;
 }
 @media (min-width: 640px) {
-  .lunette {
-    --lun-h: 58px;
+  .orn-frieze {
+    gap: 8px;
+    padding-inline: 8px;
   }
 }
-.col-candelabra {
-  flex: 1;
-  width: 82%;
+.orn-wrap {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  filter: drop-shadow(0 1px 0 oklch(0.05 0.02 50 / 0.6));
+}
+.orn-mirror {
+  transform: scaleX(-1);
+}
+.orn {
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(to bottom, var(--orn-hi), var(--orn-lo));
+  -webkit-mask-image: var(--orn-m);
+  mask-image: var(--orn-m);
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: auto 86%;
+  mask-size: auto 86%;
+}
+.orn-title {
+  flex: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.42em;
+  padding-left: 0.42em;
+  color: var(--orn-hi);
+  text-shadow:
+    0 1px 0 oklch(0.05 0.02 50 / 0.6),
+    0 -1px 0 oklch(0.05 0.02 50 / 0.25);
+}
+.bookcase[data-gilt="true"] .orn-title {
+  text-shadow:
+    0 1px 0 oklch(0.05 0.02 50 / 0.7),
+    0 0 6px oklch(0.8 0.13 82 / 0.35);
+}
+.bookcase[data-variant="dorato"] .orn {
+  -webkit-mask-size: auto 92%;
+  mask-size: auto 92%;
+}
+.bookcase[data-variant="impero"] .orn {
+  -webkit-mask-size: auto 90%;
+  mask-size: auto 90%;
+}
+/* legni chiari: titolo in tinta scura per restare leggibile */
+.bookcase[data-tone="light"][data-gilt="false"] .orn-title,
+.bookcase[data-tone="light"][data-gilt="false"] .crown-frieze {
+  color: var(--trim);
+  text-shadow: 0 1px 0 oklch(1 0 0 / 0.35);
+}
+
+.col-ring-gilt {
+  background-image:
+    linear-gradient(
+      to bottom,
+      oklch(1 0 0 / 0.35),
+      oklch(1 0 0 / 0.04) 45%,
+      oklch(0.05 0.02 50 / 0.45)
+    ),
+    linear-gradient(to bottom, var(--gilt), var(--gilt-deep));
+  background-size:
+    100% 100%,
+    100% 100%;
+}
+
+/* rinascimentale: lesena a candelabra */
+.col-cand {
   position: relative;
+  flex: 1;
+  width: 84%;
   background-color: var(--wood-color);
   background-image:
     linear-gradient(
       90deg,
       oklch(0.05 0.02 50 / 0.5),
-      oklch(1 0 0 / 0.12) 20%,
+      oklch(1 0 0 / 0.12) 18%,
       oklch(0.05 0.02 50 / 0.05) 50%,
       oklch(0.05 0.02 50 / 0.5)
     ),
@@ -943,99 +1070,82 @@
   background-size:
     100% 100%,
     var(--tex) var(--tex);
+  box-shadow: inset 0 0 0 1px var(--trim);
 }
-.col-candelabra::before {
-  /* sunk panel with a candelabra arabesque running down it */
+.col-cand::before {
   content: "";
   position: absolute;
-  inset: 8px 20%;
-  border-radius: 999px 999px 2px 2px;
+  inset: 5px 12%;
+  border-radius: 2px;
   background-image:
-    radial-gradient(ellipse 50% 9px at 50% 50%, var(--trim-light) 0 30%, transparent 34%),
-    radial-gradient(circle 3px at 50% 50%, var(--trim) 0 90%, transparent),
-    linear-gradient(90deg, transparent 46%, var(--trim) 46% 54%, transparent 54%),
-    linear-gradient(90deg, oklch(0.05 0.02 50 / 0.4), oklch(0.05 0.02 50 / 0.15));
+    linear-gradient(90deg, oklch(0.05 0.02 50 / 0.4), oklch(0.05 0.02 50 / 0.12)), var(--wood-v);
   background-size:
-    100% 34px,
-    100% 17px,
     100% 100%,
-    100% 100%;
+    var(--tex) var(--tex);
   box-shadow:
     inset 2px 2px 3px oklch(0.05 0.02 50 / 0.7),
-    inset -1px -1px 1px oklch(1 0 0 / 0.25);
+    inset -1px -1px 1px oklch(1 0 0 / 0.25),
+    0 0 0 1px var(--trim);
 }
-/* Baroque crest: broken scroll pediment with a cartouche */
-.baroque-crest {
-  position: relative;
-  height: var(--bq-h, 40px);
-  margin-inline: 4%;
-}
-.baroque-crest > span {
+.col-cand-wrap {
   position: absolute;
-  bottom: 0;
-  width: 34%;
+  inset: 8px 22%;
+  filter: drop-shadow(0 1px 0 oklch(0.05 0.02 50 / 0.6));
+}
+.col-cand-orn {
+  width: 100%;
   height: 100%;
-  border-top: var(--bq-w, 6px) solid var(--wood-color);
-  border-image: none;
-  filter: drop-shadow(0 3px 2px oklch(0.05 0.02 50 / 0.55));
+  background-image: linear-gradient(to bottom, var(--orn-hi), var(--orn-lo));
+  -webkit-mask-image: var(--m-cand);
+  mask-image: var(--m-cand);
+  -webkit-mask-repeat: repeat-y;
+  mask-repeat: repeat-y;
+  -webkit-mask-position: center top;
+  mask-position: center top;
+  -webkit-mask-size: 100% auto;
+  mask-size: 100% auto;
 }
-.baroque-crest > .bq-left {
-  left: 6%;
-  border-radius: 100% 0 0 0 / 100% 0 0 0;
-  border-left: var(--bq-w, 6px) solid var(--wood-color);
-  box-shadow: inset 2px 2px 0 var(--trim-light);
-}
-.baroque-crest > .bq-right {
-  right: 6%;
-  border-radius: 0 100% 0 0 / 0 100% 0 0;
-  border-right: var(--bq-w, 6px) solid var(--wood-color);
-  box-shadow: inset -2px 2px 0 var(--trim-light);
-}
-.baroque-crest > .bq-left::after,
-.baroque-crest > .bq-right::after {
-  /* volute curl at the inner end */
-  content: "";
-  position: absolute;
-  top: calc(var(--bq-w, 6px) * -1.6);
-  width: calc(var(--bq-h, 40px) * 0.42);
-  aspect-ratio: 1;
-  border-radius: 999px;
-  background: radial-gradient(
-    circle at 50% 50%,
-    var(--trim) 0 18%,
-    var(--trim-light) 20% 34%,
-    var(--wood-color) 36% 52%,
-    var(--trim-light) 54% 64%,
-    color-mix(in oklab, var(--wood-color) 70%, var(--shade)) 66%
-  );
-}
-.baroque-crest > .bq-left::after {
-  right: calc(var(--bq-h, 40px) * -0.2);
-}
-.baroque-crest > .bq-right::after {
-  left: calc(var(--bq-h, 40px) * -0.2);
-}
-.baroque-crest > .bq-cartouche {
-  left: 50%;
-  width: calc(var(--bq-h, 40px) * 0.95);
-  height: 96%;
-  transform: translateX(-50%);
-  border: 0;
-  border-radius: 50% 50% 46% 46% / 60% 60% 40% 40%;
-  background:
-    radial-gradient(ellipse at 40% 32%, var(--trim-light), var(--trim) 55%, oklch(0.05 0.02 50 / 0.65)),
-    var(--wood-color);
-  box-shadow:
-    0 0 0 2px color-mix(in oklab, var(--wood-color) 60%, var(--shade)),
-    0 0 0 3.5px var(--trim-light);
-}
-@media (min-width: 640px) {
-  .baroque-crest {
-    --bq-h: 74px;
-    --bq-w: 10px;
-  }
-}
+
+/* dorato (ex barocco): colonna tortile con nastro dorato */
 .col-solomonic {
+  flex: 1;
+  width: 76%;
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(
+      90deg,
+      oklch(0.05 0.02 50 / 0.65),
+      oklch(1 0 0 / 0.14) 38%,
+      oklch(0.05 0.02 50 / 0.1) 60%,
+      oklch(0.05 0.02 50 / 0.7)
+    ),
+    repeating-linear-gradient(
+      -38deg,
+      transparent 0,
+      transparent calc(var(--col-w) * 0.2),
+      var(--gilt-deep) calc(var(--col-w) * 0.2),
+      var(--gilt) calc(var(--col-w) * 0.26),
+      var(--gilt-deep) calc(var(--col-w) * 0.32),
+      transparent calc(var(--col-w) * 0.32),
+      transparent calc(var(--col-w) * 0.5)
+    ),
+    repeating-linear-gradient(
+      -38deg,
+      oklch(0.05 0.02 50 / 0.5) 0,
+      oklch(1 0 0 / 0.16) calc(var(--col-w) * 0.22),
+      oklch(0.05 0.02 50 / 0.15) calc(var(--col-w) * 0.38),
+      oklch(0.05 0.02 50 / 0.5) calc(var(--col-w) * 0.5)
+    ),
+    var(--wood-v);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    var(--tex) var(--tex);
+}
+
+/* impero: fusto liscio lucido con filetti dorati */
+.col-empire {
   flex: 1;
   width: 74%;
   background-color: var(--wood-color);
@@ -1043,268 +1153,67 @@
     linear-gradient(
       90deg,
       oklch(0.05 0.02 50 / 0.7),
-      oklch(1 0 0 / 0.2) 36%,
-      oklch(0.05 0.02 50 / 0.1) 60%,
-      oklch(0.05 0.02 50 / 0.72)
+      oklch(0.05 0.02 50 / 0.1) 20%,
+      oklch(1 0 0 / 0.3) 36%,
+      oklch(1 0 0 / 0.05) 52%,
+      oklch(0.05 0.02 50 / 0.3) 78%,
+      oklch(0.05 0.02 50 / 0.75)
     ),
-    repeating-linear-gradient(
-      -32deg,
-      oklch(0.05 0.02 50 / 0.6) 0,
-      var(--trim-light) calc(var(--col-w) * 0.08),
-      oklch(1 0 0 / 0.12) calc(var(--col-w) * 0.24),
-      oklch(0.05 0.02 50 / 0.2) calc(var(--col-w) * 0.4),
-      oklch(0.05 0.02 50 / 0.6) calc(var(--col-w) * 0.52)
-    ),
-    var(--wood-v);
-  background-size:
-    100% 100%,
-    100% 100%,
-    var(--tex) var(--tex);
-}
-/* Liberty (Art Nouveau): whiplash arch, slender stems, tulip tops */
-.liberty-arch {
-  position: relative;
-  height: var(--lib-h, 34px);
-  margin-inline: 0;
-  background-color: var(--wood-color);
-  background-image:
-    linear-gradient(to bottom, oklch(1 0 0 / 0.18), oklch(0.05 0.02 50 / 0.3)),
-    var(--wood-h);
-  background-size:
-    100% 100%,
-    var(--tex) var(--tex);
-  /* a soft ogee: rises in the middle, dips near the ends */
-  clip-path: polygon(
-    0 100%, 0 70%, 6% 62%, 12% 66%, 20% 56%, 30% 38%, 40% 20%, 50% 0, 60% 20%, 70% 38%, 80% 56%, 88% 66%, 94% 62%,
-    100% 70%, 100% 100%
-  );
-}
-.liberty-arch::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(var(--trim-light), var(--trim-light)) bottom / 100% 1.5px no-repeat;
-}
-.liberty-flower {
-  position: absolute;
-  left: 50%;
-  bottom: 8%;
-  width: calc(var(--lib-h, 34px) * 0.9);
-  aspect-ratio: 1.4;
-  transform: translateX(-50%);
-  background:
-    radial-gradient(ellipse 14% 40% at 50% 46%, var(--trim-light) 0 70%, transparent 74%),
-    radial-gradient(ellipse 18% 32% at 32% 60%, color-mix(in oklab, var(--wood-color) 60%, var(--light)) 0 70%, transparent 74%),
-    radial-gradient(ellipse 18% 32% at 68% 60%, color-mix(in oklab, var(--wood-color) 60%, var(--light)) 0 70%, transparent 74%),
-    radial-gradient(ellipse 46% 10% at 50% 92%, var(--trim) 0 70%, transparent 74%);
-}
-@media (min-width: 640px) {
-  .liberty-arch {
-    --lib-h: 64px;
-  }
-}
-.col-liberty {
-  flex: 1;
-  width: 46%;
-  border-radius: 999px;
-  background-color: var(--wood-color);
-  background-image:
-    linear-gradient(90deg, oklch(0.05 0.02 50 / 0.6), oklch(1 0 0 / 0.22) 40%, oklch(0.05 0.02 50 / 0.55)),
-    var(--wood-v);
-  background-size:
-    100% 100%,
-    var(--tex) var(--tex);
-}
-.liberty-tulip {
-  width: 92%;
-  aspect-ratio: 0.9;
-  flex: none;
-  border-radius: 50% 50% 46% 46% / 30% 30% 70% 70%;
-  background:
-    linear-gradient(90deg, transparent 47%, oklch(0.05 0.02 50 / 0.45) 47% 53%, transparent 53%),
-    radial-gradient(ellipse at 40% 30%, color-mix(in oklab, var(--wood-color) 60%, var(--light)), var(--wood-color) 50%, oklch(0.05 0.02 50 / 0.6));
-  box-shadow: 0 3px 4px oklch(0.05 0.02 50 / 0.5);
-}
-.liberty-bracket {
-  position: absolute;
-  top: 0;
-  z-index: 7;
-  width: calc(var(--col-w) * 1.1);
-  height: calc(var(--col-w) * 1.5);
-  border-top: 3px solid var(--wood-color);
-  pointer-events: none;
-  filter: drop-shadow(0 3px 2px oklch(0.05 0.02 50 / 0.5));
-}
-.col[data-side="left"] .liberty-bracket {
-  left: 60%;
-  border-left: 3px solid var(--wood-color);
-  border-radius: 100% 0 0 0 / 100% 0 0 0;
-  transform: scaleX(-1) translateX(-60%);
-}
-.col[data-side="right"] .liberty-bracket {
-  right: 60%;
-  border-right: 3px solid var(--wood-color);
-  border-radius: 0 100% 0 0 / 0 100% 0 0;
-  transform: scaleX(-1) translateX(60%);
-}
-.liberty-apron {
-  position: relative;
-  height: var(--apron-h, 16px);
-  background-color: var(--wood-color);
-  background-image:
-    linear-gradient(to bottom, oklch(1 0 0 / 0.12), oklch(0.05 0.02 50 / 0.45)),
-    var(--wood-h);
-  background-size:
-    100% 100%,
-    var(--tex) var(--tex);
-  mask: radial-gradient(ellipse 38% 70% at 50% 100%, transparent 98%, #000 100%);
-}
-@media (min-width: 640px) {
-  .liberty-apron {
-    --apron-h: 26px;
-  }
-}
-
-/* modern frame */
-.mod-frame {
-  background-color: var(--wood-color);
-  background-image:
-    linear-gradient(90deg, oklch(1 0 0 / 0.08), oklch(0.05 0.02 50 / 0.12)),
-    var(--wood-v);
-  background-size:
-    100% 100%,
-    var(--tex) var(--tex);
-}
-
-.scandi-top {
-  border-radius: 16px 16px 0 0;
-}
-.bookcase[data-variant="scandinavo"] {
-  border-radius: 0;
-}
-.bookcase[data-variant="scandinavo"] .bc-plank-front {
-  border-radius: 0 0 5px 5px;
-}
-.scandi-base {
-  position: relative;
-  z-index: 8;
-  flex: none;
-  background: var(--wall);
-}
-.scandi-base > .mod-frame {
-  height: 14px;
-  border-radius: 0 0 10px 10px;
-  box-shadow: 0 6px 10px -4px oklch(0.05 0.02 50 / 0.45);
-}
-.scandi-legs {
-  display: flex;
-  justify-content: space-between;
-  padding-inline: 7%;
-  height: var(--leg-h, 18px);
-}
-.scandi-legs > span {
-  width: 9px;
-  height: 100%;
-  border-radius: 0 0 4px 4px;
-  clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%);
-}
-.scandi-legs > span:first-child {
-  transform: skewX(10deg);
-}
-.scandi-legs > span:last-child {
-  transform: skewX(-10deg);
-}
-@media (min-width: 640px) {
-  .scandi-legs {
-    --leg-h: 30px;
-  }
-  .scandi-legs > span {
-    width: 14px;
-  }
-  .scandi-base > .mod-frame {
-    height: 22px;
-  }
-}
-/* Industrial: blackened steel uprights over a bare wall */
-.steel {
-  background-color: var(--steel);
-  background-image: linear-gradient(
-    90deg,
-    oklch(0.1 0.005 250 / 0.6),
-    color-mix(in oklab, var(--steel-light) 70%, transparent) 35%,
-    oklch(0.1 0.005 250 / 0.2) 60%,
-    oklch(0.1 0.005 250 / 0.7)
-  );
-}
-.steel-post {
-  position: relative;
-  z-index: 6;
-  flex: none;
-  width: 10px;
-  background-image:
-    radial-gradient(circle 1.6px at 50% 50%, var(--steel-light) 0 60%, oklch(0.1 0.005 250) 70%, transparent 80%),
     linear-gradient(
       90deg,
-      oklch(0.1 0.005 250 / 0.6),
-      color-mix(in oklab, var(--steel-light) 70%, transparent) 35%,
-      oklch(0.1 0.005 250 / 0.2) 60%,
-      oklch(0.1 0.005 250 / 0.7)
-    );
+      transparent 0 21%,
+      var(--gilt-deep) 21% 23%,
+      var(--gilt) 23% 25%,
+      transparent 25% 75%,
+      var(--gilt) 75% 77%,
+      var(--gilt-deep) 77% 79%,
+      transparent 79%
+    ),
+    var(--wood-v);
   background-size:
-    100% 46px,
-    100% 100%;
-  background-color: var(--steel);
+    100% 100%,
+    100% 100%,
+    var(--tex) var(--tex);
 }
-@media (min-width: 640px) {
-  .steel-post {
-    width: 16px;
-  }
-}
-.steel-bar {
+
+/* liberty: stelo sottile con tralcio fiorito */
+.col-stem {
   position: relative;
-  z-index: 8;
-  flex: none;
-  height: 10px;
-  background-color: var(--steel);
-  background-image: linear-gradient(
-    to bottom,
-    color-mix(in oklab, var(--steel-light) 70%, transparent),
-    oklch(0.1 0.005 250 / 0.7)
-  );
-  box-shadow: 0 6px 10px -4px oklch(0.05 0.02 50 / 0.5);
-}
-.bookcase[data-variant="industriale"] .bc-interior {
-  background-color: var(--wall);
+  flex: 1;
+  width: 46%;
+  background-color: var(--wood-color);
   background-image:
     linear-gradient(
-      to top right,
-      transparent calc(50% - 1px),
-      color-mix(in oklab, var(--steel) 55%, transparent) calc(50% - 1px) calc(50% + 1px),
-      transparent calc(50% + 1px)
+      90deg,
+      oklch(0.05 0.02 50 / 0.6),
+      oklch(1 0 0 / 0.22) 38%,
+      oklch(0.05 0.02 50 / 0.15) 62%,
+      oklch(0.05 0.02 50 / 0.65)
     ),
-    linear-gradient(
-      to top left,
-      transparent calc(50% - 1px),
-      color-mix(in oklab, var(--steel) 55%, transparent) calc(50% - 1px) calc(50% + 1px),
-      transparent calc(50% + 1px)
-    ),
-    linear-gradient(to bottom, oklch(0.1 0.02 50 / 0.08), oklch(0.1 0.02 50 / 0.02) 30%, oklch(0.1 0.02 50 / 0.1));
+    var(--wood-v);
   background-size:
     100% 100%,
-    100% 100%,
-    100% 100%;
-  background-attachment: scroll;
+    var(--tex) var(--tex);
 }
-.bookcase[data-variant="industriale"] .bc-interior-shadow {
-  box-shadow: none;
+.col-stem-wrap {
+  position: absolute;
+  inset: 0 -70%;
+  filter: drop-shadow(0 1px 0 oklch(0.05 0.02 50 / 0.6));
 }
-.bookcase[data-variant="industriale"] .bc-plank {
-  margin-inline: 0;
+.col-stem-vine {
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(to bottom, var(--orn-hi), var(--orn-lo));
+  -webkit-mask-image: var(--m-vine);
+  mask-image: var(--m-vine);
+  -webkit-mask-repeat: repeat-y;
+  mask-repeat: repeat-y;
+  -webkit-mask-position: center top;
+  mask-position: center top;
+  -webkit-mask-size: 100% auto;
+  mask-size: 100% auto;
 }
-.bookcase[data-variant="industriale"] .bc-plank-front {
-  border-bottom: 3px solid var(--steel);
-  box-shadow: 0 10px 14px -8px oklch(0.1 0.02 50 / 0.5);
-}
+/* ORNATE-END */
 
 /* ------------------------------------------------------------------ */
 /* Library toolbar                                                     */
@@ -1313,11 +1222,7 @@
   position: relative;
   background-color: var(--wood-color);
   background-image:
-    linear-gradient(
-      to bottom,
-      oklch(0.12 0.02 50 / 0.55),
-      oklch(0.08 0.02 50 / 0.72)
-    ),
+    linear-gradient(to bottom, oklch(0.12 0.02 50 / 0.55), oklch(0.08 0.02 50 / 0.72)),
     var(--wood-h);
   background-size:
     100% 100%,
@@ -1327,8 +1232,7 @@
 }
 .bookcase-shell[data-tone="light"] .toolbar-surface {
   background-image:
-    linear-gradient(to bottom, oklch(1 0 0 / 0.55), oklch(1 0 0 / 0.3)),
-    var(--wood-h);
+    linear-gradient(to bottom, oklch(1 0 0 / 0.55), oklch(1 0 0 / 0.3)), var(--wood-h);
   color: var(--on-light);
 }
 .toolbar-btn {
@@ -1384,16 +1288,94 @@
   box-shadow: 0 1px 3px oklch(0 0 0 / 0.35);
 }
 
+/* tab del selettore: più compatti sugli schermi stretti (4 voci) */
+@media (max-width: 400px) {
+  .segmented button {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.76rem;
+  }
+}
+
+/* raccolte */
+.book-new {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem;
+  border: 2px dashed color-mix(in oklab, var(--gilt) 75%, transparent);
+  border-radius: 3px;
+  background: oklch(0 0 0 / 0.22);
+  box-shadow: inset 0 2px 8px oklch(0 0 0 / 0.45);
+  color: var(--gilt);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.book-new:active {
+  background: oklch(0 0 0 / 0.35);
+}
+.collection-icon {
+  align-self: center;
+  width: 30%;
+  height: auto;
+  opacity: 0.8;
+}
+.collection-cover-img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.42) saturate(0.85);
+}
+.collection-label {
+  position: relative;
+  z-index: 1;
+  padding: 10% 5%;
+  text-align: center;
+  border: 1px solid color-mix(in oklab, var(--cover-fg) 55%, transparent);
+  outline: 1px solid color-mix(in oklab, var(--cover-fg) 35%, transparent);
+  outline-offset: 3px;
+}
+.collection-name {
+  display: -webkit-box;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: clamp(9px, 4.2cqw, 20px);
+  font-weight: 600;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+.collection-count {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(8px, 1.9cqw, 13px);
+  font-style: italic;
+  opacity: 0.9;
+}
+
 /* brass plaque for empty state */
 .plaque {
-  background:
-    linear-gradient(
-      160deg,
-      oklch(0.86 0.12 85),
-      oklch(0.7 0.12 75) 45%,
-      oklch(0.8 0.13 82) 60%,
-      oklch(0.6 0.1 70)
-    );
+  background: linear-gradient(
+    160deg,
+    oklch(0.86 0.12 85),
+    oklch(0.7 0.12 75) 45%,
+    oklch(0.8 0.13 82) 60%,
+    oklch(0.6 0.1 70)
+  );
   color: var(--gilt-foreground);
   border-radius: 6px;
   box-shadow:
@@ -1413,8 +1395,7 @@
 .swatch {
   background-color: var(--wood-color);
   background-image:
-    linear-gradient(135deg, oklch(1 0 0 / 0.2), transparent 50%, oklch(0 0 0 / 0.2)),
-    var(--wood-v);
+    linear-gradient(135deg, oklch(1 0 0 / 0.2), transparent 50%, oklch(0 0 0 / 0.2)), var(--wood-v);
   background-size:
     100% 100%,
     160px 160px;
@@ -1424,18 +1405,10 @@
 /* Reader                                                              */
 /* ------------------------------------------------------------------ */
 .reader {
-  --r-bg: var(--paper-bg, var(--reader-paper-bg));
-  --r-fg: var(--paper-fg, var(--reader-paper-fg));
-  background-color: var(--r-bg);
+  --r-bg: var(--reader-paper-bg);
+  --r-fg: var(--reader-paper-fg);
+  background: var(--r-bg);
   color: var(--r-fg);
-}
-/* the page surface fills the whole screen, margins included */
-.reader-page {
-  background-color: var(--r-bg);
-}
-.reader[data-theme="paper"] .reader-page {
-  background-image: var(--paper-tex, none);
-  background-size: 512px 512px;
 }
 .reader[data-theme="sepia"] {
   --r-bg: var(--reader-sepia-bg);
@@ -1448,6 +1421,22 @@
 .reader[data-theme="night"] {
   --r-bg: var(--reader-night-bg);
   --r-fg: var(--reader-night-fg);
+}
+.reader[data-theme="sage"] {
+  --r-bg: var(--reader-sage-bg);
+  --r-fg: var(--reader-sage-fg);
+}
+.reader[data-theme="blush"] {
+  --r-bg: var(--reader-blush-bg);
+  --r-fg: var(--reader-blush-fg);
+}
+.reader[data-theme="lavender"] {
+  --r-bg: var(--reader-lavender-bg);
+  --r-fg: var(--reader-lavender-fg);
+}
+.reader[data-theme="sky"] {
+  --r-bg: var(--reader-sky-bg);
+  --r-fg: var(--reader-sky-fg);
 }
 .reader-bar {
   background: color-mix(in oklab, var(--r-bg) 86%, transparent);
@@ -1483,23 +1472,32 @@ foliate-view {
   background: var(--light);
   box-shadow: 0 2px 12px oklch(0 0 0 / 0.25);
 }
-.reader[data-theme="night"] .pdf-page canvas {
-  filter: invert(0.88) hue-rotate(180deg);
+/* tipi di carta */
+.paper-swatch {
+  background-color: var(--reader-paper-bg);
+  background-size: 160px 160px;
+  background-blend-mode: multiply;
+  color: var(--reader-paper-fg);
 }
-.reader[data-theme="sepia"] .pdf-page canvas {
-  filter: sepia(0.35);
+.reader[data-engine="pdf"]:not([data-paper="plain"]) {
+  background-image: var(--paper-tex);
+  background-size: 512px 512px;
+  background-blend-mode: multiply;
 }
-.reader[data-theme="paper"][data-textured="true"] .pdf-page {
-  background: transparent;
+.pdf-page {
+  position: relative;
 }
-.reader[data-theme="paper"][data-textured="true"] .pdf-page canvas {
+.reader:not([data-paper="plain"]) .pdf-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--paper-tex);
+  background-size: 512px 512px;
   mix-blend-mode: multiply;
 }
-.paper-swatch {
-  background-color: var(--sw-bg);
-  background-image: var(--sw-tex, none);
-  background-size: 256px 256px;
-  color: var(--sw-fg);
+.reader[data-theme="night"] .pdf-page::after {
+  display: none;
 }
 .theme-dot {
   background: var(--dot-bg);
@@ -1517,10 +1515,3073 @@ foliate-view {
 }
 
 /* fallback leather covers */
-.cover-0 { --cover-bg: oklch(0.36 0.12 28); --cover-fg: var(--gilt); }
-.cover-1 { --cover-bg: oklch(0.3 0.07 255); --cover-fg: var(--gilt); }
-.cover-2 { --cover-bg: oklch(0.34 0.07 155); --cover-fg: var(--gilt); }
-.cover-3 { --cover-bg: oklch(0.62 0.11 75); --cover-fg: oklch(0.22 0.04 55); }
-.cover-4 { --cover-bg: oklch(0.32 0.08 340); --cover-fg: var(--gilt); }
-.cover-5 { --cover-bg: oklch(0.88 0.03 85); --cover-fg: oklch(0.3 0.05 40); }
-.cover-6 { --cover-bg: oklch(0.25 0.02 50); --cover-fg: var(--gilt); }
+.cover-0 {
+  --cover-bg: oklch(0.36 0.12 28);
+  --cover-fg: var(--gilt);
+}
+.cover-1 {
+  --cover-bg: oklch(0.3 0.07 255);
+  --cover-fg: var(--gilt);
+}
+.cover-2 {
+  --cover-bg: oklch(0.34 0.07 155);
+  --cover-fg: var(--gilt);
+}
+.cover-3 {
+  --cover-bg: oklch(0.62 0.11 75);
+  --cover-fg: oklch(0.22 0.04 55);
+}
+.cover-4 {
+  --cover-bg: oklch(0.32 0.08 340);
+  --cover-fg: var(--gilt);
+}
+.cover-5 {
+  --cover-bg: oklch(0.88 0.03 85);
+  --cover-fg: oklch(0.3 0.05 40);
+}
+.cover-6 {
+  --cover-bg: oklch(0.25 0.02 50);
+  --cover-fg: var(--gilt);
+}
+
+/* titolo scolpito nel fregio: • L I B R A R I V M • */
+.inscription {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1em;
+  font-family: var(--font-inscription);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.inscription-text {
+  letter-spacing: 0.36em;
+  /* the last letter carries trailing space: cancel it so both dots sit at the same distance */
+  margin-right: -0.36em;
+}
+.inscription-dot {
+  display: block;
+  flex: none;
+  width: 0.3em;
+  height: 0.3em;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow:
+    0 1px 0 oklch(1 0 0 / 0.22),
+    0 -1px 0 oklch(0.05 0.02 50 / 0.45);
+}
+.bookcase[data-gilt="true"] .inscription-dot {
+  box-shadow:
+    0 1px 0 oklch(0.05 0.02 50 / 0.7),
+    0 0 6px oklch(0.8 0.13 82 / 0.35);
+}
+.orn-title-insc {
+  letter-spacing: 0;
+  padding-left: 0;
+}
+
+/* carta dei libri: un solo strato sopra tutta la pagina (margini compresi), senza stacchi */
+.paper-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background-image: var(--paper-tex);
+  background-size: 512px 512px;
+  mix-blend-mode: multiply;
+}
+.reader[data-theme="night"] .paper-overlay {
+  display: none;
+}
+
+/* VARIANTI-START */
+/* ------------------------------------------------------------------ */
+/* Nuove varianti: barocco, corinzio, antico (5), moderno (5)           */
+/* ------------------------------------------------------------------ */
+.bookcase {
+  --m-greca: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 28 24%22 width=%2228%22 height=%2224%22%3E%3Cg fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22square%22 stroke-linejoin=%22miter%22%3E%3Cpath d=%22M0 21 H28 M4 21 V3 H25 V16 H11 V9 H18%22/%3E%3C/g%3E%3C/svg%3E");
+  --m-greca-v: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 28%22 width=%2224%22 height=%2228%22%3E%3Cg transform=%22translate(24 0) rotate(90)%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22square%22 stroke-linejoin=%22miter%22%3E%3Cpath d=%22M0 21 H28 M4 21 V3 H25 V16 H11 V9 H18%22/%3E%3C/g%3E%3C/svg%3E");
+  --m-gotico: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 36 44%22 width=%2236%22 height=%2244%22%3E%3Cg fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.6%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M4 44 V22 C4 12 12 6 18 1 C24 6 32 12 32 22 V44%22/%3E%3Cpath d=%22M10 44 V24 C10 17 15 13 18 9 C21 13 26 17 26 24 V44%22 stroke-width=%221.6%22/%3E%3C/g%3E%3Cg fill=%22%23000%22%3E%3Ccircle cx=%2218%22 cy=%2221%22 r=%223.3%22/%3E%3Ccircle cx=%2213.6%22 cy=%2227%22 r=%223.3%22/%3E%3Ccircle cx=%2222.4%22 cy=%2227%22 r=%223.3%22/%3E%3Cpath d=%22M18 -1 l2 3 l-2 2 l-2 -2 z%22/%3E%3C/g%3E%3C/svg%3E");
+  --m-mod: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 22 28%22 width=%2222%22 height=%2228%22%3E%3Cpath fill=%22%23000%22 d=%22M3 0 H19 V6 H17 C17 14 15 18 12 21 C10 23 9 25 11 27 C8 28 5 26 6 23 C7 21 9 20 8 18 C6 16 5 12 5 6 H3 Z%22/%3E%3C/svg%3E");
+  --m-scallop: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 12%22 width=%2224%22 height=%2212%22%3E%3Cpath fill=%22%23000%22 d=%22M0 0 H24 V3 C24 10 18.5 12 12 12 C5.5 12 0 10 0 3 Z%22/%3E%3C/svg%3E");
+  --m-beads: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22 width=%228%22 height=%228%22%3E%3Ccircle cx=%224%22 cy=%224%22 r=%223%22 fill=%22%23000%22/%3E%3C/svg%3E");
+  --m-arm: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 preserveAspectRatio=%22none%22%3E%3Cpath fill=%22%23000%22 d=%22M0 74 C30 74 50 66 68 50 S90 33 100 32 V58 C90 59 78 66 66 78 S30 100 0 100 Z%22/%3E%3C/svg%3E");
+}
+
+/* ---- Classico: barocco e corinzio ---- */
+.orn-beads {
+  background-image: linear-gradient(to bottom, var(--orn-hi), var(--orn-lo));
+  -webkit-mask-image: var(--m-beads);
+  mask-image: var(--m-beads);
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: auto 100%;
+  mask-size: auto 100%;
+  filter: drop-shadow(0 1px 0 oklch(0.05 0.02 50 / 0.6));
+}
+.bookcase {
+  --mod-hi: color-mix(in oklab, var(--wood-color) 70%, var(--light));
+  --mod-lo: color-mix(in oklab, var(--wood-color) 75%, var(--shade));
+}
+.bookcase[data-gilt="true"] {
+  --mod-hi: var(--gilt);
+  --mod-lo: var(--gilt-deep);
+}
+.orn-modillions {
+  position: relative;
+  box-shadow: inset 0 3px 5px oklch(0.05 0.02 50 / 0.55);
+}
+.orn-modillions::after {
+  content: "";
+  position: absolute;
+  inset: 1px 0 -1px;
+  filter: drop-shadow(0 1px 1px oklch(0.05 0.02 50 / 0.7));
+  background-image: linear-gradient(to bottom, var(--mod-hi), var(--mod-lo));
+  -webkit-mask-image: var(--m-mod);
+  mask-image: var(--m-mod);
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: auto 100%;
+  mask-size: auto 100%;
+}
+.bookcase[data-variant="barocco"] {
+  --col-w: 36px;
+}
+@media (min-width: 640px) {
+  .bookcase[data-variant="barocco"] {
+    --col-w: 68px;
+  }
+}
+/* frontone curvilineo spezzato */
+.ped-baroque {
+  position: relative;
+  z-index: 9;
+  display: flex;
+  align-items: stretch;
+  height: var(--ped-bh, 48px);
+  margin-inline: 6px;
+  margin-bottom: -1px;
+}
+@media (min-width: 640px) {
+  .ped-baroque {
+    --ped-bh: 96px;
+    margin-inline: 12px;
+  }
+}
+.ped-center {
+  flex: none;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 130 / 100;
+  overflow: visible;
+  filter: drop-shadow(0 3px 3px oklch(0.05 0.02 50 / 0.55));
+}
+.ped-arm-wrap {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  filter: drop-shadow(0 -1px 0 var(--trim-light)) drop-shadow(0 2px 2px oklch(0.05 0.02 50 / 0.6));
+}
+.ped-mirror {
+  transform: scaleX(-1);
+}
+.ped-arm {
+  width: 100%;
+  height: 100%;
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(to bottom, oklch(1 0 0 / 0.3), oklch(0.05 0.02 50 / 0.38)), var(--wood-h);
+  background-size:
+    100% 100%,
+    var(--tex) var(--tex);
+  -webkit-mask: var(--m-arm) 0 0 / 100% 100% no-repeat;
+  mask: var(--m-arm) 0 0 / 100% 100% no-repeat;
+}
+/* colonna tortile evidente */
+.col-baroque {
+  flex: 1;
+  width: 90%;
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(
+      90deg,
+      oklch(0.05 0.02 50 / 0.78),
+      oklch(0.05 0.02 50 / 0.12) 16%,
+      oklch(1 0 0 / 0.22) 36%,
+      oklch(1 0 0 / 0.04) 54%,
+      oklch(0.05 0.02 50 / 0.3) 76%,
+      oklch(0.05 0.02 50 / 0.82)
+    ),
+    repeating-linear-gradient(
+      -50deg,
+      transparent 0,
+      transparent calc(var(--col-w) * 0.17),
+      var(--gilt-deep) calc(var(--col-w) * 0.17),
+      var(--gilt) calc(var(--col-w) * 0.215),
+      var(--gilt-deep) calc(var(--col-w) * 0.26),
+      transparent calc(var(--col-w) * 0.26),
+      transparent calc(var(--col-w) * 0.52)
+    ),
+    repeating-linear-gradient(
+      -50deg,
+      oklch(0.05 0.02 50 / 0.72) 0,
+      oklch(0.05 0.02 50 / 0.35) calc(var(--col-w) * 0.1),
+      oklch(1 0 0 / 0.2) calc(var(--col-w) * 0.28),
+      oklch(0.05 0.02 50 / 0.12) calc(var(--col-w) * 0.42),
+      oklch(0.05 0.02 50 / 0.72) calc(var(--col-w) * 0.52)
+    ),
+    var(--wood-v);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    var(--tex) var(--tex);
+  box-shadow: inset 0 0 0 1px oklch(0.05 0.02 50 / 0.5);
+}
+.col-baroque-reed {
+  --flute: calc(var(--col-w) * 0.9 / 7);
+  flex: none;
+  width: 90%;
+  height: 17%;
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(
+      90deg,
+      oklch(0.05 0.02 50 / 0.65),
+      oklch(0.05 0.02 50 / 0.1) 22%,
+      oklch(1 0 0 / 0.2) 42%,
+      oklch(1 0 0 / 0.05) 58%,
+      oklch(0.05 0.02 50 / 0.3) 80%,
+      oklch(0.05 0.02 50 / 0.7)
+    ),
+    repeating-linear-gradient(
+      90deg,
+      oklch(0.05 0.02 50 / 0.45) 0,
+      oklch(1 0 0 / 0.16) calc(var(--flute) * 0.18),
+      oklch(1 0 0 / 0.04) calc(var(--flute) * 0.5),
+      oklch(0.05 0.02 50 / 0.28) calc(var(--flute) * 0.82),
+      oklch(0.05 0.02 50 / 0.5) var(--flute)
+    ),
+    var(--wood-v);
+  background-size:
+    100% 100%,
+    100% 100%,
+    var(--tex) var(--tex);
+  border-top: 2px solid var(--gilt-deep);
+}
+.col-corinth {
+  --flute: calc(var(--col-w) * 0.86 / 9);
+  width: 86%;
+}
+.bookcase[data-variant="barocco"] {
+  background-color: transparent;
+}
+
+/* ---- Antico: rustico, inciso, scanalato, gotico, fiammingo ---- */
+.bookcase {
+  --iron: linear-gradient(to bottom, #5a5f65, #2a2c30 55%, #3b3e43);
+}
+/* rustico */
+.rust-beam {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(
+      to bottom,
+      oklch(1 0 0 / 0.22),
+      transparent 14%,
+      transparent 78%,
+      oklch(0.05 0.02 50 / 0.55)
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 47px,
+      oklch(0.05 0.02 50 / 0.6) 47px 48.5px,
+      transparent 48.5px 113px
+    ),
+    repeating-linear-gradient(0deg, transparent 0 5px, oklch(0.05 0.02 50 / 0.12) 5px 6px),
+    var(--wood-h);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    var(--tex) var(--tex);
+  box-shadow:
+    inset 0 0 0 1px oklch(0.05 0.02 50 / 0.55),
+    0 2px 3px oklch(0.05 0.02 50 / 0.5);
+}
+.iron-plate {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.16em 0.9em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #dcdee2;
+  background: var(--iron);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.3),
+    0 1px 3px oklch(0 0 0 / 0.65);
+  text-shadow: 0 1px 0 #000;
+}
+@media (min-width: 640px) {
+  .iron-plate {
+    font-size: 17px;
+  }
+}
+.rivet {
+  flex: none;
+  width: 0.4em;
+  height: 0.4em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #c4c8cd, #1c1d20);
+}
+.col-post {
+  position: relative;
+  flex: 1;
+  width: 90%;
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(
+      90deg,
+      oklch(0.05 0.02 50 / 0.6),
+      oklch(1 0 0 / 0.14) 18%,
+      oklch(0.05 0.02 50 / 0.08) 48%,
+      oklch(1 0 0 / 0.07) 74%,
+      oklch(0.05 0.02 50 / 0.62)
+    ),
+    linear-gradient(
+      90deg,
+      transparent 31%,
+      oklch(0.05 0.02 50 / 0.5) 31% 33%,
+      transparent 33% 69%,
+      oklch(0.05 0.02 50 / 0.4) 69% 70.5%,
+      transparent 70.5%
+    ),
+    var(--wood-v);
+  background-size:
+    100% 100%,
+    100% 100%,
+    var(--tex) var(--tex);
+  box-shadow: inset 0 0 0 1px oklch(0.05 0.02 50 / 0.55);
+}
+.post-strap {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  height: calc(var(--col-w) * 0.24);
+  background:
+    radial-gradient(circle, #c9ccd1 0 26%, #1a1b1d 32%, transparent 38%) 18% 50% / 22% 70% no-repeat,
+    radial-gradient(circle, #c9ccd1 0 26%, #1a1b1d 32%, transparent 38%) 82% 50% / 22% 70% no-repeat,
+    var(--iron);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.3),
+    0 1px 2px oklch(0 0 0 / 0.6);
+}
+.rust-foot {
+  width: calc(var(--col-w) * 0.8);
+  height: 8px;
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(to bottom, oklch(0.05 0.02 50 / 0.3), oklch(0.05 0.02 50 / 0.65)), var(--wood-v);
+  background-size:
+    100% 100%,
+    var(--tex) var(--tex);
+}
+@media (min-width: 640px) {
+  .rust-foot {
+    height: 14px;
+  }
+}
+/* inciso (e gotico: fregio inciso nel legno, non dipinto) */
+.bookcase[data-variant="inciso"],
+.bookcase[data-variant="gotico"] {
+  --carve: color-mix(in oklab, var(--wood-color) 28%, black);
+}
+.bookcase[data-variant="inciso"] .orn,
+.bookcase[data-variant="gotico"] .orn {
+  background-image: linear-gradient(var(--carve), var(--carve));
+}
+.bookcase[data-variant="inciso"] .orn-wrap {
+  filter: drop-shadow(0 1px 0 oklch(1 0 0 / 0.38));
+}
+/* gotico: solco scuro con l'ombra in alto e il filo di luce sotto, come una sgorbia */
+.bookcase[data-variant="gotico"] .orn-wrap {
+  filter: drop-shadow(0 -1px 0 oklch(0.05 0.02 50 / 0.55)) drop-shadow(0 1px 0 oklch(1 0 0 / 0.32));
+}
+.bookcase[data-variant="inciso"] .orn-title,
+.bookcase[data-variant="gotico"] .orn-title {
+  color: var(--carve);
+  text-shadow: 0 1px 0 oklch(1 0 0 / 0.4);
+}
+.bookcase[data-variant="gotico"][data-tone="dark"] .orn-title,
+.bookcase[data-variant="inciso"][data-tone="dark"] .orn-title {
+  color: color-mix(in oklab, var(--wood-color) 55%, black);
+  text-shadow: 0 1px 0 oklch(1 0 0 / 0.5);
+}
+.col-incisa {
+  position: relative;
+  flex: 1;
+  width: 84%;
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(
+      90deg,
+      oklch(0.05 0.02 50 / 0.5),
+      oklch(1 0 0 / 0.1) 20%,
+      oklch(0.05 0.02 50 / 0.06) 55%,
+      oklch(0.05 0.02 50 / 0.5)
+    ),
+    var(--wood-v);
+  background-size:
+    100% 100%,
+    var(--tex) var(--tex);
+  box-shadow:
+    inset 0 0 0 1px oklch(0.05 0.02 50 / 0.5),
+    inset 0 0 0 3px oklch(1 0 0 / 0.08);
+}
+.col-incisa::before,
+.col-incisa-orn {
+  content: "";
+  position: absolute;
+  inset: 5% 14%;
+  -webkit-mask: var(--m-greca-v) center top / 100% auto repeat-y;
+  mask: var(--m-greca-v) center top / 100% auto repeat-y;
+}
+.col-incisa::before {
+  inset: calc(5% + 1px) 14% auto 14%;
+  bottom: auto;
+  height: 90%;
+  background: oklch(1 0 0 / 0.4);
+}
+.col-incisa-orn {
+  background: var(--carve);
+}
+/* scanalato */
+.orn-beads-wood {
+  background-image:
+    radial-gradient(
+      circle at 50% 50%,
+      color-mix(in oklab, var(--wood-color) 62%, var(--light)) 0 30%,
+      color-mix(in oklab, var(--wood-color) 70%, var(--shade)) 36%,
+      transparent 42%
+    ),
+    linear-gradient(to bottom, oklch(0.05 0.02 50 / 0.15), oklch(0.05 0.02 50 / 0.45)),
+    var(--wood-h);
+  background-size:
+    8px 100%,
+    100% 100%,
+    var(--tex) var(--tex);
+  background-repeat: repeat-x, no-repeat, repeat;
+}
+.frieze-reeds-v {
+  background-color: var(--wood-color);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      oklch(0.05 0.02 50 / 0.5) 0 1px,
+      oklch(1 0 0 / 0.2) 1px 2.5px,
+      oklch(1 0 0 / 0.04) 2.5px 4px,
+      oklch(0.05 0.02 50 / 0.3) 4px 5px
+    ),
+    linear-gradient(to bottom, oklch(1 0 0 / 0.12), oklch(0.05 0.02 50 / 0.3)), var(--wood-h);
+  background-size:
+    100% 100%,
+    100% 100%,
+    var(--tex) var(--tex);
+  box-shadow: inset 0 0 0 1px oklch(0.05 0.02 50 / 0.5);
+}
+.reed-plaque {
+  padding: 0.2em 1em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--orn-hi);
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(to bottom, oklch(1 0 0 / 0.16), oklch(0.05 0.02 50 / 0.4)), var(--wood-h);
+  background-size:
+    100% 100%,
+    var(--tex) var(--tex);
+  box-shadow:
+    0 0 0 1px var(--trim),
+    0 2px 4px oklch(0.05 0.02 50 / 0.6);
+  text-shadow: 0 1px 0 oklch(0.05 0.02 50 / 0.6);
+}
+.col-flute-pil {
+  --flute: calc(var(--col-w) * 0.84 / 5);
+  flex: 1;
+  width: 84%;
+  background-color: var(--wood-color);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      oklch(0.05 0.02 50 / 0.55) 0,
+      oklch(1 0 0 / 0.18) calc(var(--flute) * 0.18),
+      oklch(1 0 0 / 0.05) calc(var(--flute) * 0.5),
+      oklch(0.05 0.02 50 / 0.28) calc(var(--flute) * 0.84),
+      oklch(0.05 0.02 50 / 0.55) var(--flute)
+    ),
+    var(--wood-v);
+  background-size:
+    100% 100%,
+    var(--tex) var(--tex);
+  box-shadow: inset 0 0 0 1px oklch(0.05 0.02 50 / 0.5);
+}
+/* gotico */
+.bookcase[data-variant="gotico"] {
+  --m-spire: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 110%22 width=%2240%22 height=%22110%22%3E%3Cg fill=%22%23000%22%3E%3Ccircle cx=%2220%22 cy=%224.5%22 r=%223.2%22/%3E%3Cpath d=%22M20 7 C15 7 13 10 14 13 C16 11 18 11 20 12 C22 11 24 11 26 13 C27 10 25 7 20 7 Z%22/%3E%3Cpath d=%22M20 11 L31 76 H9 Z%22/%3E%3Cpath d=%22M17.8 25.0 c-4 -1 -5 -4.5 -3 -6.5 c0.5 2.5 2 3.5 4 3.5 z%22/%3E%3Cpath d=%22M22.2 25.0 c4 -1 5 -4.5 3 -6.5 c-0.5 2.5 -2 3.5 -4 3.5 z%22/%3E%3Cpath d=%22M15.8 35.8 c-4 -1 -5 -4.5 -3 -6.5 c0.5 2.5 2 3.5 4 3.5 z%22/%3E%3Cpath d=%22M24.2 35.8 c4 -1 5 -4.5 3 -6.5 c-0.5 2.5 -2 3.5 -4 3.5 z%22/%3E%3Cpath d=%22M13.8 46.6 c-4 -1 -5 -4.5 -3 -6.5 c0.5 2.5 2 3.5 4 3.5 z%22/%3E%3Cpath d=%22M26.2 46.6 c4 -1 5 -4.5 3 -6.5 c-0.5 2.5 -2 3.5 -4 3.5 z%22/%3E%3Cpath d=%22M11.9 57.4 c-4 -1 -5 -4.5 -3 -6.5 c0.5 2.5 2 3.5 4 3.5 z%22/%3E%3Cpath d=%22M28.1 57.4 c4 -1 5 -4.5 3 -6.5 c-0.5 2.5 -2 3.5 -4 3.5 z%22/%3E%3Cpath d=%22M10.1 67.0 c-4 -1 -5 -4.5 -3 -6.5 c0.5 2.5 2 3.5 4 3.5 z%22/%3E%3Cpath d=%22M29.9 67.0 c4 -1 5 -4.5 3 -6.5 c-0.5 2.5 -2 3.5 -4 3.5 z%22/%3E%3Crect x=%226%22 y=%2275%22 width=%2228%22 height=%224%22 rx=%221%22/%3E%3Cpath fill-rule=%22evenodd%22 d=%22M8 79 H32 V104 H8 Z M15 102 V90 C15 85.5 17.5 83 20 81.5 C22.5 83 25 85.5 25 90 V102 Z%22/%3E%3Crect x=%224%22 y=%22104%22 width=%2232%22 height=%226%22 rx=%221%22/%3E%3C/g%3E%3C/svg%3E");
+  /* the pinnacles stand out against the room, above the cornice */
+  background-color: transparent;
+}
+/* the pinnacles stand on the cornice, above the columns */
+.goth-crown {
+  --spire-h: calc(var(--col-w) * 2.3);
+  z-index: 25;
+  /* phone: they need their own room above the cornice */
+  padding-top: var(--spire-h);
+}
+.goth-crown > .crown-shadow {
+  position: relative;
+}
+.goth-spires {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--spire-h);
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px oklch(0.05 0.02 50 / 0.6));
+}
+/* wide screens: they rise into the toolbar, whose buttons move inward to leave them free,
+   so there is no empty band over the bookcase */
+@media (min-width: 640px) {
+  .goth-crown {
+    padding-top: 0;
+  }
+  .goth-spires {
+    top: calc(-1 * var(--spire-h));
+  }
+  header[data-shelf="antico-gotico"] .toolbar-row1,
+  header[data-shelf="antico-gotico"] .toolbar-row2 {
+    padding-inline: calc(10px + var(--col-w, 56px) * 1.1 + 16px);
+  }
+}
+.goth-spire {
+  position: absolute;
+  bottom: -1px;
+  width: calc(var(--col-w) * 1.1);
+  height: 100%;
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(
+      90deg,
+      oklch(0.05 0.02 50 / 0.55),
+      oklch(1 0 0 / 0.22) 40%,
+      oklch(0.05 0.02 50 / 0.45)
+    ),
+    var(--wood-v);
+  background-size:
+    100% 100%,
+    var(--tex) var(--tex);
+  -webkit-mask: var(--m-spire) center bottom / 100% 100% no-repeat;
+  mask: var(--m-spire) center bottom / 100% 100% no-repeat;
+}
+.goth-spire-l {
+  left: calc(var(--col-inset, 10px) - var(--col-w) * 0.05);
+}
+.goth-spire-r {
+  right: calc(var(--col-inset, 10px) - var(--col-w) * 0.05);
+}
+/* the tracery under the architrave: wood cut by the drawing in GothicTracery.tsx */
+.goth-arcade,
+.goth-arcade-shade,
+.goth-arcade-light {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: var(--arcade-m) top left / 100% 100% no-repeat;
+  mask: var(--arcade-m) top left / 100% 100% no-repeat;
+}
+.goth-arcade {
+  /* a little lighter than the back of the bookcase, so the tracery stands out from it */
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(to bottom, oklch(1 0 0 / 0.16), oklch(1 0 0 / 0.05)), var(--wood-v);
+  background-size:
+    100% 100%,
+    var(--tex) var(--tex);
+}
+.goth-arcade-shade {
+  background: oklch(0.05 0.02 50 / 0.62);
+}
+.goth-arcade-light {
+  background: oklch(1 0 0 / 0.3);
+}
+.goth-arcade-wrap {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 0 oklch(1 0 0 / 0.12)) drop-shadow(0 3px 3px oklch(0.05 0.02 50 / 0.7))
+    drop-shadow(0 8px 10px oklch(0.05 0.02 50 / 0.35));
+}
+.bookcase[data-variant="gotico"] .bc-interior {
+  padding-top: var(--arcade-pad, 0px);
+}
+.cresting {
+  background: linear-gradient(to bottom, var(--mod-hi), var(--mod-lo));
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% /
+    11px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 11px 100%;
+}
+.spire {
+  flex: none;
+  width: 66%;
+  height: calc(var(--col-w) * 1.15);
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(
+      90deg,
+      oklch(0.05 0.02 50 / 0.55),
+      oklch(1 0 0 / 0.2) 38%,
+      oklch(0.05 0.02 50 / 0.5)
+    ),
+    var(--wood-v);
+  background-size:
+    100% 100%,
+    var(--tex) var(--tex);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.col-goth-shaft {
+  flex: 1;
+  width: 62%;
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 32%,
+      oklch(0.05 0.02 50 / 0.55) 32% 34.5%,
+      transparent 34.5% 65.5%,
+      oklch(0.05 0.02 50 / 0.55) 65.5% 68%,
+      transparent 68%
+    ),
+    linear-gradient(
+      90deg,
+      oklch(0.05 0.02 50 / 0.6),
+      oklch(1 0 0 / 0.18) 35%,
+      oklch(0.05 0.02 50 / 0.08) 60%,
+      oklch(0.05 0.02 50 / 0.6)
+    ),
+    var(--wood-v);
+  background-size:
+    100% 100%,
+    100% 100%,
+    var(--tex) var(--tex);
+  box-shadow: inset 0 0 0 1px oklch(0.05 0.02 50 / 0.5);
+}
+/* fiammingo */
+.frieze-diamonds {
+  background-image: conic-gradient(
+    from -45deg,
+    oklch(1 0 0 / 0.3) 0 25%,
+    oklch(0.05 0.02 50 / 0.05) 25% 50%,
+    oklch(0.05 0.02 50 / 0.6) 50% 75%,
+    oklch(0.05 0.02 50 / 0.28) 75%
+  );
+  background-size: 26px 100%;
+  background-repeat: repeat-x;
+  box-shadow: inset 0 0 0 1px oklch(0.05 0.02 50 / 0.5);
+}
+@media (min-width: 640px) {
+  .frieze-diamonds {
+    background-size: 46px 100%;
+  }
+}
+.col-baluster {
+  flex: 1;
+  width: 92%;
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(
+      90deg,
+      oklch(0.05 0.02 50 / 0.68),
+      oklch(1 0 0 / 0.24) 30%,
+      oklch(0.05 0.02 50 / 0.04) 56%,
+      oklch(0.05 0.02 50 / 0.72)
+    ),
+    var(--wood-v);
+  background-size:
+    100% 100%,
+    var(--tex) var(--tex);
+  -webkit-mask:
+    radial-gradient(ellipse 50% 50% at 50% 50%, #000 96%, transparent 100%) 0 0 / 100%
+      calc(var(--col-w) * 1.2) repeat-y,
+    linear-gradient(90deg, transparent 34%, #000 34% 66%, transparent 66%);
+  mask:
+    radial-gradient(ellipse 50% 50% at 50% 50%, #000 96%, transparent 100%) 0 0 / 100%
+      calc(var(--col-w) * 1.2) repeat-y,
+    linear-gradient(90deg, transparent 34%, #000 34% 66%, transparent 66%);
+}
+
+/* ---- Moderno: shabby chic, country, a cubi, asimmetrica, industriale ---- */
+/* shabby chic (agg. 16): legno dipinto a gesso, sfumato e consumato sugli spigoli */
+.bookcase[data-variant="shabby"] {
+  --paint: color-mix(in oklab, var(--wood-color) 52%, oklch(0.97 0.012 85));
+  --paint-deep: color-mix(in oklab, var(--wood-color) 78%, oklch(0.97 0.012 85));
+  --bare: oklch(0.47 0.06 60); /* il legno grezzo che affiora dove la vernice è consumata */
+  --wear: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22220%22%3E%3Cfilter id=%22f%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.035 .09%22 numOctaves=%224%22 seed=%227%22/%3E%3CfeColorMatrix values=%220 0 0 0 .42 0 0 0 0 .32 0 0 0 0 .22 0 0 0 -22 7.1%22/%3E%3CfeComponentTransfer%3E%3CfeFuncA type=%22linear%22 slope=%22.5%22/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width=%22220%22 height=%22220%22 filter=%22url(%23f)%22/%3E%3C/svg%3E");
+}
+.shabby-paint {
+  background-color: var(--paint);
+  background-image:
+    var(--wear), radial-gradient(120% 80% at 30% 20%, oklch(1 0 0 / 0.28), transparent 60%),
+    radial-gradient(
+      90% 70% at 80% 90%,
+      color-mix(in oklab, var(--paint-deep) 60%, transparent),
+      transparent 70%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      oklch(1 0 0 / 0.07) 0 1px,
+      transparent 1px 4px,
+      oklch(0.2 0.02 60 / 0.05) 4px 5px,
+      transparent 5px 9px
+    );
+  background-size:
+    220px 220px,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--bare) 55%, transparent),
+    inset 0 0 3px 1px color-mix(in oklab, var(--bare) 35%, transparent);
+}
+.bookcase[data-variant="shabby"] {
+  background-color: var(--paint);
+}
+/* fondo a perline (boiserie), dipinto più scuro */
+.bookcase[data-variant="shabby"] .bc-interior {
+  background-color: var(--paint-deep);
+  background-image:
+    var(--wear),
+    linear-gradient(
+      to bottom,
+      oklch(0.2 0.02 60 / 0.16),
+      oklch(0.2 0.02 60 / 0.06) 40%,
+      oklch(0.2 0.02 60 / 0.2)
+    ),
+    repeating-linear-gradient(
+      90deg,
+      oklch(0.2 0.02 60 / 0.28) 0 1px,
+      oklch(1 0 0 / 0.3) 1px 2px,
+      transparent 2px 9px,
+      oklch(0.2 0.02 60 / 0.06) 9px 15px,
+      transparent 15px 18px
+    );
+  background-size:
+    220px 220px,
+    100% 100%,
+    18px 100%;
+}
+@media (min-width: 640px) {
+  .bookcase[data-variant="shabby"] .bc-interior {
+    background-size:
+      220px 220px,
+      100% 100%,
+      26px 100%;
+  }
+}
+.bookcase[data-variant="shabby"] .bc-interior-shadow {
+  box-shadow:
+    inset 0 12px 18px -10px oklch(0.2 0.03 60 / 0.5),
+    inset 10px 0 16px -12px oklch(0.2 0.03 60 / 0.4),
+    inset -10px 0 16px -12px oklch(0.2 0.03 60 / 0.4);
+}
+.bookcase[data-variant="shabby"] .bc-plank-top,
+.bookcase[data-variant="shabby"] .bc-plank-front {
+  background-color: var(--paint);
+  background-image:
+    var(--wear),
+    linear-gradient(to bottom, oklch(1 0 0 / 0.3), transparent 50%, oklch(0.2 0.02 60 / 0.12));
+  background-size:
+    220px 220px,
+    100% 100%;
+}
+.bookcase[data-variant="shabby"] .bc-plank-top {
+  background-image:
+    var(--wear), linear-gradient(to bottom, oklch(0.2 0.02 60 / 0.18), oklch(1 0 0 / 0.1));
+}
+.bookcase[data-variant="shabby"] .bc-plank-front {
+  border-bottom: 1px solid color-mix(in oklab, var(--bare) 45%, transparent);
+  box-shadow: 0 14px 14px -8px oklch(0.2 0.03 60 / 0.4);
+}
+/* mantovana smerlata sotto ogni ripiano */
+.bookcase[data-variant="shabby"] .bc-plank-front::after {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 100%;
+  height: 6px;
+  background: var(--paint);
+  -webkit-mask: var(--m-scallop) 0 0 / auto 100% repeat-x;
+  mask: var(--m-scallop) 0 0 / auto 100% repeat-x;
+  filter: drop-shadow(0 2px 1px oklch(0.2 0.03 60 / 0.35));
+}
+@media (min-width: 640px) {
+  .bookcase[data-variant="shabby"] .bc-plank-front::after {
+    height: 9px;
+  }
+}
+.shabby-crown {
+  position: relative;
+  padding-top: 20px;
+  filter: drop-shadow(0 3px 3px oklch(0.2 0.03 60 / 0.4));
+}
+@media (min-width: 640px) {
+  .shabby-crown {
+    padding-top: 34px;
+  }
+}
+.shabby-bonnet {
+  position: absolute;
+  inset: 0 0 auto 0;
+  width: 100%;
+  height: 30px;
+  fill: var(--paint);
+  stroke: color-mix(in oklab, var(--bare) 50%, transparent);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+@media (min-width: 640px) {
+  .shabby-bonnet {
+    height: 50px;
+  }
+}
+.shabby-cornice {
+  position: relative;
+}
+.shabby-scallop {
+  -webkit-mask: var(--m-scallop) 0 0 / auto 100% repeat-x;
+  mask: var(--m-scallop) 0 0 / auto 100% repeat-x;
+}
+/* ornamento al centro del frontone: intagliato e dipinto con il mobile */
+.shabby-ornament {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  width: 92px;
+  height: 38px;
+  transform: translateX(-50%);
+  overflow: visible;
+  filter: drop-shadow(0 1px 1px color-mix(in oklab, var(--paint-deep) 50%, black));
+}
+@media (min-width: 640px) {
+  .shabby-ornament {
+    width: 150px;
+    height: 62px;
+  }
+}
+.shabby-ornament .so-body {
+  fill: var(--paint);
+  stroke: color-mix(in oklab, var(--paint-deep) 75%, black);
+  stroke-width: 0.6;
+}
+.shabby-ornament .so-scroll {
+  fill: none;
+  stroke: var(--paint);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0.6px 0 color-mix(in oklab, var(--paint-deep) 70%, black));
+}
+.shabby-ornament .so-shade {
+  fill: none;
+  stroke: color-mix(in oklab, var(--paint-deep) 70%, black);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+.shabby-ornament .so-dot {
+  fill: color-mix(in oklab, var(--paint-deep) 70%, black);
+  stroke: none;
+}
+.shabby-ornament .so-light {
+  fill: none;
+  stroke: oklch(1 0 0 / 0.75);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+}
+.shabby-medallion {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 66px;
+  height: 33px;
+  transform: translateX(-50%);
+  overflow: visible;
+}
+@media (min-width: 640px) {
+  .shabby-medallion {
+    width: 104px;
+    height: 52px;
+  }
+}
+.shabby-medallion .sm-ribbon {
+  fill: var(--paint);
+  stroke: color-mix(in oklab, var(--bare) 70%, var(--paint));
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.shabby-medallion path.sm-ribbon[fill="none"] {
+  stroke-width: 2.2;
+}
+.shabby-medallion .sm-oval {
+  fill: var(--paint-deep);
+  stroke: color-mix(in oklab, var(--bare) 70%, var(--paint));
+  stroke-width: 1.6;
+}
+.shabby-medallion .sm-rose {
+  fill: oklch(0.8 0.07 15);
+  stroke: oklch(0.55 0.09 15);
+  stroke-width: 0.8;
+}
+.shabby-medallion .sm-rose-line {
+  stroke: oklch(0.5 0.1 15);
+  stroke-width: 0.9;
+}
+.shabby-medallion .sm-leaf {
+  fill: oklch(0.72 0.05 140);
+  stroke: oklch(0.5 0.05 140);
+  stroke-width: 0.6;
+}
+.shabby-medallion .sm-knot {
+  fill: var(--paint);
+  stroke: color-mix(in oklab, var(--bare) 70%, var(--paint));
+  stroke-width: 1.2;
+}
+.shabby-post {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-block: 6px;
+}
+.shabby-groove {
+  flex: 1;
+  width: 40%;
+  border-radius: 999px;
+  box-shadow:
+    inset 1px 1px 2px oklch(0.2 0.03 60 / 0.45),
+    inset -1px -1px 1px oklch(1 0 0 / 0.5);
+}
+.shabby-rosette {
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      color-mix(in oklab, var(--bare) 60%, var(--paint)) 0 18%,
+      transparent 20%
+    ),
+    repeating-conic-gradient(var(--paint) 0 30deg, var(--paint-deep) 30deg 60deg);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--bare) 50%, transparent),
+    0 1px 1px oklch(0.2 0.03 60 / 0.3);
+}
+.shabby-apron {
+  -webkit-mask:
+    linear-gradient(#000 0 0) 0 0 / 100% 55% no-repeat,
+    var(--m-scallop) 0 100% / auto 50% repeat-x;
+  mask:
+    linear-gradient(#000 0 0) 0 0 / 100% 55% no-repeat,
+    var(--m-scallop) 0 100% / auto 50% repeat-x;
+}
+/* piedini a cipolla curvi (stile provenzale) */
+.shabby-foot {
+  width: 14px;
+  height: 12px;
+  margin-top: -2px;
+  border-radius: 0 0 70% 20% / 0 0 100% 40%;
+}
+.shabby-foot-r {
+  border-radius: 0 0 20% 70% / 0 0 40% 100%;
+}
+@media (min-width: 640px) {
+  .shabby-foot {
+    width: 24px;
+    height: 20px;
+  }
+}
+
+/* country (agg. 16): assi di fattoria, croci da fienile, cuore traforato, chiodi e staffe di ferro */
+.bookcase[data-variant="country"] {
+  --nail: radial-gradient(circle at 40% 40%, #8a8580 0 0.6px, #2b2a28 1.1px, transparent 1.7px);
+  --knots:
+    radial-gradient(
+      ellipse 5px 2.5px at 22% 30%,
+      oklch(0.2 0.03 50 / 0.45),
+      oklch(0.2 0.03 50 / 0.12) 60%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 4px 2px at 71% 64%,
+      oklch(0.2 0.03 50 / 0.4),
+      oklch(0.2 0.03 50 / 0.1) 60%,
+      transparent 70%
+    );
+}
+.mod-planks {
+  --pl: 40px;
+  background-color: var(--wood-color);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 calc(var(--pl) - 2px),
+      oklch(0.05 0.02 50 / 0.55) calc(var(--pl) - 2px) calc(var(--pl) - 1px),
+      oklch(1 0 0 / 0.2) calc(var(--pl) - 1px) var(--pl)
+    ),
+    linear-gradient(to bottom, oklch(1 0 0 / 0.16), oklch(0.05 0.02 50 / 0.16)), var(--wood-v);
+  background-size:
+    100% 100%,
+    100% 100%,
+    var(--tex) var(--tex);
+  box-shadow:
+    inset 0 0 0 1px oklch(0.05 0.02 50 / 0.45),
+    inset 0 1px 0 oklch(1 0 0 / 0.18),
+    0 2px 3px oklch(0.05 0.02 50 / 0.35);
+}
+.country-crown {
+  margin-inline: -4px;
+}
+.country-top {
+  --pl: 1000px;
+  background-image:
+    var(--nail), var(--nail),
+    linear-gradient(to bottom, oklch(1 0 0 / 0.22), oklch(0.05 0.02 50 / 0.2)), var(--wood-h);
+  background-position:
+    8px 50%,
+    calc(100% - 8px) 50%,
+    0 0,
+    0 0;
+  background-size:
+    6px 6px,
+    6px 6px,
+    100% 100%,
+    var(--tex) var(--tex);
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  border-radius: 2px;
+}
+.country-apron {
+  --pl: 1000px;
+  position: relative;
+  margin-inline: 4px;
+  display: grid;
+  place-items: center;
+  background-image:
+    var(--knots),
+    linear-gradient(
+      to bottom,
+      oklch(0.05 0.02 50 / 0.25),
+      oklch(1 0 0 / 0.08) 30%,
+      oklch(0.05 0.02 50 / 0.18)
+    ),
+    var(--wood-h);
+  background-size:
+    120px 100%,
+    100% 100%,
+    var(--tex) var(--tex);
+}
+.country-heart {
+  height: 62%;
+  fill: oklch(0.12 0.02 50);
+  filter: drop-shadow(0 -1px 0 oklch(1 0 0 / 0.25));
+}
+.country-post {
+  --pl: 1000px;
+  position: relative;
+  background-image:
+    linear-gradient(90deg, oklch(1 0 0 / 0.14), oklch(0.05 0.02 50 / 0.22)), var(--wood-v);
+}
+/* croci di sostegno "da fienile", ripetute in pannelli lungo il fianco */
+.country-brace {
+  position: absolute;
+  inset: 0 2px;
+  background-color: color-mix(in oklab, var(--wood-color) 50%, var(--shade));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 60%22 preserveAspectRatio=%22none%22%3E%3Cg stroke=%22%23000%22 stroke-width=%227%22 fill=%22none%22%3E%3Cpath d=%22M3 3 L27 57 M27 3 L3 57%22/%3E%3Crect x=%222.5%22 y=%222.5%22 width=%2225%22 height=%2255%22/%3E%3C/g%3E%3C/svg%3E")
+    0 0 / 100% 60px repeat-y;
+  mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 60%22 preserveAspectRatio=%22none%22%3E%3Cg stroke=%22%23000%22 stroke-width=%227%22 fill=%22none%22%3E%3Cpath d=%22M3 3 L27 57 M27 3 L3 57%22/%3E%3Crect x=%222.5%22 y=%222.5%22 width=%2225%22 height=%2255%22/%3E%3C/g%3E%3C/svg%3E")
+    0 0 / 100% 60px repeat-y;
+  opacity: 0.75;
+}
+@media (min-width: 640px) {
+  .country-brace {
+    inset: 0 3px;
+    -webkit-mask-size: 100% 100px;
+    mask-size: 100% 100px;
+  }
+}
+.country-base {
+  --pl: 1000px;
+  background-image:
+    var(--nail), var(--nail), var(--nail), var(--nail),
+    linear-gradient(to bottom, oklch(1 0 0 / 0.18), oklch(0.05 0.02 50 / 0.22)), var(--wood-h);
+  background-position:
+    8px 30%,
+    8px 70%,
+    calc(100% - 8px) 30%,
+    calc(100% - 8px) 70%,
+    0 0,
+    0 0;
+  background-size:
+    6px 6px,
+    6px 6px,
+    6px 6px,
+    6px 6px,
+    100% 100%,
+    var(--tex) var(--tex);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+}
+.country-foot {
+  --pl: 1000px;
+  width: 16px;
+  height: 7px;
+}
+@media (min-width: 640px) {
+  .country-foot {
+    width: 28px;
+    height: 11px;
+  }
+}
+/* fondo ad assi orizzontali (perline grezze), con nodi e chiodi */
+.bookcase[data-variant="country"] .bc-interior {
+  background-image:
+    var(--knots),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 25px,
+      oklch(0.05 0.02 50 / 0.55) 25px 27px,
+      oklch(1 0 0 / 0.12) 27px 28px
+    ),
+    linear-gradient(
+      to bottom,
+      oklch(0.1 0.02 50 / calc(var(--back-shade) + 0.08)),
+      oklch(0.1 0.02 50 / var(--back-shade))
+    ),
+    var(--wood-h);
+  background-size:
+    170px 112px,
+    100% 28px,
+    100% 100%,
+    var(--tex) var(--tex);
+}
+@media (min-width: 640px) {
+  .bookcase[data-variant="country"] .bc-interior {
+    background-image:
+      var(--knots),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0 37px,
+        oklch(0.05 0.02 50 / 0.55) 37px 39px,
+        oklch(1 0 0 / 0.12) 39px 40px
+      ),
+      linear-gradient(
+        to bottom,
+        oklch(0.1 0.02 50 / calc(var(--back-shade) + 0.08)),
+        oklch(0.1 0.02 50 / var(--back-shade))
+      ),
+      var(--wood-h);
+    background-size:
+      240px 160px,
+      100% 40px,
+      100% 100%,
+      var(--tex) var(--tex);
+  }
+}
+/* ripiani: asse spessa, chiodi alle estremità e staffe di ferro sotto */
+.bookcase[data-variant="country"] .bc-plank-front {
+  height: 14px;
+  background-image:
+    var(--nail), var(--nail),
+    linear-gradient(to bottom, oklch(1 0 0 / 0.2), oklch(1 0 0 / 0) 40%, oklch(0.1 0.02 50 / 0.25)),
+    var(--wood-h);
+  background-position:
+    10px 50%,
+    calc(100% - 10px) 50%,
+    0 0,
+    0 0;
+  background-size:
+    6px 6px,
+    6px 6px,
+    100% 100%,
+    var(--tex) var(--tex);
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  box-shadow:
+    inset 0 0 0 1px oklch(0.05 0.02 50 / 0.4),
+    0 10px 12px -6px oklch(0.05 0.02 50 / 0.6);
+}
+@media (min-width: 640px) {
+  .bookcase[data-variant="country"] .bc-plank-front {
+    height: 20px;
+  }
+}
+.bookcase[data-variant="country"] .bc-plank::before,
+.bookcase[data-variant="country"] .bc-plank::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(135deg, #3a3633, #121110);
+  clip-path: polygon(0 0, 100% 0, 100% 22%, 22% 100%, 0 100%);
+  filter: drop-shadow(1px 1px 1px oklch(0.05 0.02 50 / 0.5));
+}
+.bookcase[data-variant="country"] .bc-plank::before {
+  left: 6px;
+}
+.bookcase[data-variant="country"] .bc-plank::after {
+  right: 6px;
+  transform: scaleX(-1);
+}
+@media (min-width: 640px) {
+  .bookcase[data-variant="country"] .bc-plank::before,
+  .bookcase[data-variant="country"] .bc-plank::after {
+    width: 20px;
+    height: 20px;
+  }
+}
+/* asimmetrica */
+.asym-crown,
+.asym-base {
+  display: flex;
+  gap: 3px;
+}
+.asym-crown {
+  align-items: flex-end;
+}
+.asym-base {
+  align-items: flex-start;
+}
+.asym-a,
+.asym-b,
+.asym-l1,
+.asym-l2 {
+  box-shadow:
+    inset 0 0 0 1px oklch(1 0 0 / 0.35),
+    inset 0 -3px 0 oklch(0.05 0.02 50 / 0.16),
+    0 2px 4px oklch(0.05 0.02 50 / 0.45);
+}
+.asym-l1 {
+  filter: brightness(0.9);
+}
+.asym-a {
+  flex: 62;
+  height: 14px;
+}
+.asym-b {
+  flex: 28;
+  height: 7px;
+  margin-left: auto;
+}
+.asym-left {
+  display: flex;
+  flex-direction: column;
+  width: 26px;
+}
+.asym-l1 {
+  height: 34%;
+  width: 100%;
+}
+.asym-l2 {
+  flex: 1;
+  width: 62%;
+  align-self: flex-end;
+}
+@media (min-width: 640px) {
+  .asym-a {
+    height: 22px;
+  }
+  .asym-b {
+    height: 11px;
+  }
+  .asym-left {
+    width: 46px;
+  }
+  .asym-crown,
+  .asym-base {
+    gap: 5px;
+  }
+}
+/* industriale */
+.steel {
+  background-color: #25272a;
+  background-image: linear-gradient(to bottom, #6a7077, #2c2f33 40%, #0e0f10);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.22);
+}
+.steel-post {
+  background-image:
+    radial-gradient(circle at 50% 50%, #aab0b6 0 1.5px, #111 2px, transparent 2.6px) 0 0 / 100% 56px
+      repeat-y,
+    linear-gradient(90deg, #0d0e0f, #646a71 30%, #2a2d30 62%, #0d0e0f);
+}
+.steel-foot {
+  width: 12px;
+  height: 6px;
+}
+@media (min-width: 640px) {
+  .steel-foot {
+    width: 20px;
+    height: 10px;
+  }
+}
+
+/* VARIANTI-END */
+
+/* ------------------------------------------------------------------ */
+/* Moderno (agg. 16): a cubi a celle, asimmetrica a mensole sfalsate    */
+/* ------------------------------------------------------------------ */
+
+/* A CUBI — ogni libro nel suo cubo: divisori verticali spessi come i ripiani */
+.bookcase[data-variant="cubi"] {
+  --cube-t: 8px; /* spessore di pannelli e divisori */
+}
+@media (min-width: 640px) {
+  .bookcase[data-variant="cubi"] {
+    --cube-t: 13px;
+  }
+}
+.bookcase[data-variant="cubi"] .bc-row {
+  --cube-gap: 16px;
+  --row-pad: calc(var(--cube-gap) / 2);
+  padding-top: 14px;
+}
+.bookcase[data-variant="cubi"] .bc-books {
+  --book-gap: var(--cube-gap);
+}
+@media (min-width: 640px) {
+  .bookcase[data-variant="cubi"] .bc-row {
+    --cube-gap: 26px;
+    padding-top: 22px;
+  }
+}
+/* il libro sta al centro del suo cubo, un po' più piccolo della cella */
+.bookcase[data-variant="cubi"] .bc-books > * {
+  width: 70%;
+  justify-self: center;
+}
+/* divisori: uno per ogni intervallo fra le celle, con le pareti in ombra dentro al cubo */
+.bookcase[data-variant="cubi"] .bc-books::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: -22px;
+  bottom: 0;
+  left: calc(var(--cube-gap) / -2);
+  right: calc(var(--cube-gap) / -2);
+  --tile: calc((100% + 0px) / var(--per-shelf));
+  background-image:
+    linear-gradient(
+      90deg,
+      oklch(0.05 0.02 50 / 0.55) 0,
+      transparent calc(var(--cube-t) / 2 + 1px),
+      transparent calc(100% - var(--cube-t) / 2 - 10px),
+      oklch(0.05 0.02 50 / 0.28) calc(100% - var(--cube-t) / 2),
+      transparent calc(100% - var(--cube-t) / 2)
+    ),
+    linear-gradient(
+      90deg,
+      transparent calc(var(--cube-t) / 2),
+      oklch(0.05 0.02 50 / 0.3) calc(var(--cube-t) / 2),
+      transparent calc(var(--cube-t) / 2 + 10px)
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--wood-color) 88%, var(--light)) 0,
+      var(--wood-color) calc(var(--cube-t) / 2),
+      transparent calc(var(--cube-t) / 2),
+      transparent calc(100% - var(--cube-t) / 2),
+      color-mix(in oklab, var(--wood-color) 80%, var(--shade)) calc(100% - var(--cube-t) / 2)
+    );
+  background-size: var(--tile) 100%;
+  background-repeat: repeat-x;
+}
+@media (min-width: 640px) {
+  .bookcase[data-variant="cubi"] .bc-books::before {
+    top: -22px;
+  }
+}
+.bookcase[data-variant="cubi"] .bc-books {
+  isolation: isolate;
+}
+.bookcase[data-variant="cubi"] .bc-plank {
+  margin-inline: calc(var(--row-pad) * -1);
+}
+.bookcase[data-variant="cubi"] .bc-plank-top {
+  height: 3px;
+}
+.bookcase[data-variant="cubi"] .bc-plank-front {
+  height: var(--cube-t);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.25),
+    0 6px 8px -4px oklch(0.05 0.02 50 / 0.45);
+}
+.bookcase[data-variant="cubi"] .bc-interior-shadow {
+  box-shadow: inset 0 6px 10px -6px oklch(0.05 0.02 50 / 0.6);
+}
+.cube-frame {
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(90deg, oklch(1 0 0 / 0.14), transparent 40%, oklch(0.05 0.02 50 / 0.16)),
+    var(--wood-v);
+  background-size:
+    100% 100%,
+    var(--tex) var(--tex);
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.18);
+}
+.cube-frame-h {
+  background-image:
+    linear-gradient(to bottom, oklch(1 0 0 / 0.2), transparent 45%, oklch(0.05 0.02 50 / 0.2)),
+    var(--wood-h);
+}
+.cube-foot {
+  width: 10px;
+  height: 7px;
+  background: color-mix(in oklab, var(--wood-color) 55%, #111);
+}
+@media (min-width: 640px) {
+  .cube-foot {
+    width: 16px;
+    height: 11px;
+  }
+}
+
+/* ASIMMETRICA — libreria a giorno, a muro: senza fondo né fianchi, ripiani interi e scomparti
+   sfalsati a mattone. Ogni fila di scomparti è più corta del ripiano e si appoggia una volta a
+   sinistra e una a destra, così l'asse sporge in fuori a lati alterni. */
+.bookcase[data-variant="asimmetrica"] {
+  --asym-t: 7px; /* spessore di ripiani e divisori */
+  background: transparent;
+}
+@media (min-width: 640px) {
+  .bookcase[data-variant="asimmetrica"] {
+    --asym-t: 11px;
+  }
+}
+.bookcase[data-variant="asimmetrica"] .bc-interior {
+  /* parete in cemento chiaro, perché anche le finiture bianche si stacchino */
+  background-color: oklch(0.8 0.008 80);
+  background-image:
+    radial-gradient(120% 60% at 30% 10%, oklch(1 0 0 / 0.35), transparent 60%),
+    linear-gradient(to bottom, oklch(0.1 0.02 50 / 0.05), oklch(0.1 0.02 50 / 0.1));
+}
+.bookcase[data-variant="asimmetrica"] .bc-interior-shadow {
+  box-shadow: none;
+}
+.bookcase[data-variant="asimmetrica"] .bc-row {
+  --book-gap: 18px;
+  --row-pad: calc(var(--book-gap) / 2);
+  --shift: calc((100% - 2 * var(--row-pad) + var(--book-gap)) / (2 * var(--per-shelf, 3) + 1));
+  padding-top: 14px;
+  padding-left: var(--row-pad);
+  padding-right: calc(var(--row-pad) + var(--shift));
+}
+.bookcase[data-variant="asimmetrica"] .bc-row:nth-child(even) {
+  padding-left: calc(var(--row-pad) + var(--shift));
+  padding-right: var(--row-pad);
+}
+@media (min-width: 640px) {
+  .bookcase[data-variant="asimmetrica"] .bc-row {
+    --book-gap: 28px;
+    padding-top: 22px;
+  }
+}
+.bookcase[data-variant="asimmetrica"] .bc-books {
+  --book-gap: inherit;
+  isolation: isolate;
+}
+.bookcase[data-variant="asimmetrica"] .bc-books > * {
+  width: 70%;
+  justify-self: center;
+}
+/* divisori verticali: uno fra ogni scomparto e uno a ciascuna estremità della fila */
+.bookcase[data-variant="asimmetrica"] .bc-books::before {
+  --side: calc(var(--asym-t) * 1.7); /* spalle laterali più spesse dei divisori */
+  /* divisorio tolto: il secondo nelle file appoggiate a sinistra, il primo in quelle a destra */
+  --cut: calc(100% * min(2, var(--per-shelf, 3) - 1) / var(--per-shelf, 3));
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: -22px;
+  bottom: 0;
+  left: calc(var(--book-gap) / -2);
+  right: calc(var(--book-gap) / -2);
+  background-image:
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--wood-color) 90%, var(--light)) 0,
+      var(--wood-color) calc(var(--side) * 0.4),
+      var(--wood-color) var(--side),
+      oklch(0.1 0.02 50 / 0.2) var(--side),
+      transparent calc(var(--side) + 10px)
+    ),
+    linear-gradient(
+      270deg,
+      color-mix(in oklab, var(--wood-color) 84%, var(--shade)) 0,
+      var(--wood-color) calc(var(--side) * 0.5),
+      var(--wood-color) var(--side),
+      transparent var(--side)
+    ),
+    linear-gradient(
+      90deg,
+      transparent calc(var(--asym-t) / 2),
+      oklch(0.1 0.02 50 / 0.16) calc(var(--asym-t) / 2),
+      transparent calc(var(--asym-t) / 2 + 9px)
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--wood-color) 92%, var(--light)) 0,
+      var(--wood-color) calc(var(--asym-t) / 2),
+      transparent calc(var(--asym-t) / 2),
+      transparent calc(100% - var(--asym-t) / 2),
+      color-mix(in oklab, var(--wood-color) 86%, var(--shade)) calc(100% - var(--asym-t) / 2)
+    );
+  background-size:
+    100% 100%,
+    100% 100%,
+    calc(100% / var(--per-shelf)) 100%,
+    calc(100% / var(--per-shelf)) 100%;
+  background-repeat: no-repeat, no-repeat, repeat-x, repeat-x;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    #000 calc(var(--cut) - var(--asym-t) / 2 - 1px),
+    transparent calc(var(--cut) - var(--asym-t) / 2 - 1px),
+    transparent calc(var(--cut) + var(--asym-t) / 2 + 10px),
+    #000 calc(var(--cut) + var(--asym-t) / 2 + 10px)
+  );
+  mask-image: linear-gradient(
+    90deg,
+    #000 calc(var(--cut) - var(--asym-t) / 2 - 1px),
+    transparent calc(var(--cut) - var(--asym-t) / 2 - 1px),
+    transparent calc(var(--cut) + var(--asym-t) / 2 + 10px),
+    #000 calc(var(--cut) + var(--asym-t) / 2 + 10px)
+  );
+}
+.bookcase[data-variant="asimmetrica"] .bc-row:nth-child(even) .bc-books::before {
+  --cut: calc(100% / var(--per-shelf, 3));
+}
+/* i libri stanno appoggiati sopra il ripiano, senza coprirne il bordo */
+.bookcase[data-variant="asimmetrica"] .bc-books {
+  margin-bottom: 0;
+}
+@media (min-width: 640px) {
+  .bookcase[data-variant="asimmetrica"] .bc-books::before {
+    top: -22px;
+  }
+}
+/* ripiano intero, da bordo a bordo: sporge dal lato in cui la fila non arriva */
+.bookcase[data-variant="asimmetrica"] .bc-plank {
+  /* qui il 100% è la larghezza utile della riga (già ridotta dello spostamento) */
+  --shift-p: calc((100% + var(--book-gap)) / (2 * var(--per-shelf, 3)));
+  margin-left: calc(var(--row-pad) * -1);
+  margin-right: calc((var(--row-pad) + var(--shift-p)) * -1);
+}
+.bookcase[data-variant="asimmetrica"] .bc-row:nth-child(even) .bc-plank {
+  margin-left: calc((var(--row-pad) + var(--shift-p)) * -1);
+  margin-right: calc(var(--row-pad) * -1);
+}
+.bookcase[data-variant="asimmetrica"] .bc-plank-top {
+  height: 2px;
+}
+.bookcase[data-variant="asimmetrica"] .bc-plank-front,
+.asym-plank {
+  height: var(--asym-t);
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(to bottom, oklch(1 0 0 / 0.25), transparent 50%, oklch(0.1 0.02 50 / 0.12)),
+    var(--wood-h);
+  background-size:
+    100% 100%,
+    var(--tex) var(--tex);
+  box-shadow: 0 6px 8px -4px oklch(0.1 0.02 50 / 0.3);
+}
+.asym-plank {
+  position: relative;
+  z-index: 8;
+  flex: none;
+}
+.bookcase[data-variant="asimmetrica"] .bc-row:nth-child(even) .bc-plank-front {
+  box-shadow:
+    inset 3px 0 0 color-mix(in oklab, var(--wood-color) 75%, var(--shade)),
+    -4px 8px 10px -4px oklch(0.05 0.02 50 / 0.45),
+    0 12px 16px -6px oklch(0.05 0.02 50 / 0.5);
+}
+.shabby-bonnet .shabby-bonnet-line {
+  fill: none;
+  stroke: color-mix(in oklab, var(--bare) 45%, var(--paint));
+  stroke-width: 1.5;
+}
+.country-heart {
+  height: 70%;
+}
+/* bordo inferiore della fascia country, sagomato a onde */
+.country-apron {
+  -webkit-mask:
+    linear-gradient(#000 0 0) 0 0 / 100% 75% no-repeat,
+    var(--m-scallop) 0 100% / auto 26% repeat-x;
+  mask:
+    linear-gradient(#000 0 0) 0 0 / 100% 75% no-repeat,
+    var(--m-scallop) 0 100% / auto 26% repeat-x;
+}
+
+/* ------------------------------------------------------------------ */
+/* Vista a dorsi (agg. 18): i libri in piedi, con il dorso verso di noi  */
+/* ------------------------------------------------------------------ */
+.spine-shelves {
+  touch-action: pan-y; /* il dito in verticale scorre la libreria, in orizzontale sfoglia i dorsi */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.bc-books.spine-books {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+.spine {
+  position: relative;
+  flex: none;
+  overflow: visible;
+  border-radius: 2px 2px 1px 1px;
+  background-color: var(--sb);
+  color: var(--sf);
+  box-shadow:
+    inset 0 0 0 0.5px oklch(0 0 0 / 0.35),
+    2px 0 3px -1px oklch(0.05 0.02 50 / 0.5);
+  transform-origin: bottom center;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    filter 0.18s ease;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* rotondità del dorso: luce a sinistra, ombra ai lati */
+.spine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    oklch(0 0 0 / 0.42) 0,
+    oklch(1 0 0 / 0.16) 16%,
+    oklch(1 0 0 / 0.05) 34%,
+    transparent 52%,
+    oklch(0 0 0 / 0.1) 78%,
+    oklch(0 0 0 / 0.45) 100%
+  );
+}
+/* il libro sfilato: esce un po' dallo scaffale */
+.spine[data-active="true"] {
+  z-index: 3;
+  transform: translateY(-12%);
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 0 0 0.5px oklch(0 0 0 / 0.35),
+    0 10px 14px -4px oklch(0.05 0.02 50 / 0.7);
+}
+.spine[data-edit="true"] {
+  animation: spine-wiggle 0.5s ease-in-out infinite alternate;
+}
+@keyframes spine-wiggle {
+  from {
+    rotate: -0.6deg;
+  }
+  to {
+    rotate: 0.6deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spine {
+    transition: none;
+  }
+  .spine[data-edit="true"] {
+    animation: none;
+  }
+}
+
+/* titolo e autore lungo il dorso */
+.spine-label {
+  position: absolute;
+  inset: 11% 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7em;
+  overflow: hidden;
+  writing-mode: vertical-rl;
+  line-height: 1;
+  pointer-events: none;
+}
+.spine-label[data-dir="up"] {
+  transform: rotate(180deg);
+}
+/* cinese: gli ideogrammi stanno dritti da soli (text-orientation: mixed), le lettere latine girate */
+.spine-label[data-dir="upright"] {
+  letter-spacing: 0.08em;
+}
+.spine-title {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.spine-author {
+  /* solo il cognome, come sui dorsi veri: è il titolo ad accorciarsi */
+  flex: none;
+  max-inline-size: 40%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.72em;
+  opacity: 0.8;
+}
+
+/* tela: trama leggera e due filetti in alto e in basso */
+.spine[data-look="cloth"] {
+  background-image:
+    linear-gradient(
+      to bottom,
+      transparent 5%,
+      var(--sf) 5%,
+      var(--sf) calc(5% + 1px),
+      transparent calc(5% + 1px),
+      transparent calc(95% - 1px),
+      var(--sf) calc(95% - 1px),
+      var(--sf) 95%,
+      transparent 95%
+    ),
+    repeating-linear-gradient(0deg, oklch(1 0 0 / 0.05) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, oklch(0 0 0 / 0.06) 0 1px, transparent 1px 3px);
+}
+.spine[data-look="cloth"] .spine-label {
+  inset: 13% 0;
+}
+/* pelle: nervature in rilievo e titolo dorato */
+.spine[data-look="leather"] {
+  background-color: color-mix(in oklab, var(--sb) 78%, #1a0f08);
+  color: var(--gilt, #d9b25f);
+  background-image:
+    linear-gradient(
+      to bottom,
+      transparent 7%,
+      oklch(0 0 0 / 0.35) 7%,
+      oklch(1 0 0 / 0.25) calc(7% + 1.5px),
+      oklch(0 0 0 / 0.3) calc(7% + 3px),
+      transparent calc(7% + 3px),
+      transparent 16%,
+      oklch(0 0 0 / 0.35) 16%,
+      oklch(1 0 0 / 0.25) calc(16% + 1.5px),
+      oklch(0 0 0 / 0.3) calc(16% + 3px),
+      transparent calc(16% + 3px),
+      transparent calc(84% - 3px),
+      oklch(0 0 0 / 0.35) calc(84% - 3px),
+      oklch(1 0 0 / 0.25) calc(84% - 1.5px),
+      oklch(0 0 0 / 0.3) 84%,
+      transparent 84%,
+      transparent calc(93% - 3px),
+      oklch(0 0 0 / 0.35) calc(93% - 3px),
+      oklch(1 0 0 / 0.25) calc(93% - 1.5px),
+      oklch(0 0 0 / 0.3) 93%,
+      transparent 93%
+    ),
+    radial-gradient(120% 60% at 30% 40%, oklch(1 0 0 / 0.08), transparent 70%);
+}
+.spine[data-look="leather"] .spine-label {
+  inset: 20% 0;
+}
+.spine[data-look="leather"] .spine-title {
+  text-shadow: 0 -0.5px 0 oklch(0 0 0 / 0.6);
+}
+/* tascabile: piatto, con un tassello colorato in fondo (la sigla dell'editore) */
+.spine[data-look="paperback"] {
+  border-radius: 1px;
+  background-image: linear-gradient(
+    to bottom,
+    transparent 86%,
+    var(--sa) 86%,
+    var(--sa) 96%,
+    transparent 96%
+  );
+}
+.spine[data-look="paperback"] .spine-label {
+  inset: 6% 0 16%;
+}
+
+/* segni sul dorso: libro nuovo (segnalibro rosso che spunta), preferito, problema, avanzamento */
+.spine-ribbon {
+  position: absolute;
+  left: 58%;
+  top: -7px;
+  width: 4px;
+  height: 14px;
+  background: oklch(0.52 0.19 27);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  pointer-events: none;
+}
+.spine-heart {
+  position: absolute;
+  left: 50%;
+  bottom: 3%;
+  width: min(11px, 46%);
+  height: min(11px, 46%);
+  transform: translateX(-50%);
+  fill: var(--gilt, #d9b25f);
+  color: var(--gilt, #d9b25f);
+  filter: drop-shadow(0 0 1px oklch(0 0 0 / 0.6));
+  pointer-events: none;
+}
+.spine-damage {
+  position: absolute;
+  left: 50%;
+  top: 3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: oklch(0.82 0.17 85);
+  box-shadow: 0 0 0 1px oklch(0.4 0.1 70);
+  pointer-events: none;
+}
+.spine-progress {
+  position: absolute;
+  right: 2px;
+  bottom: 12%;
+  top: 12%;
+  width: 2px;
+  border-radius: 2px;
+  background: oklch(0 0 0 / 0.3);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.spine-progress > span {
+  display: block;
+  width: 100%;
+  background: var(--gilt, #d9b25f);
+}
+
+/* la copertina che compare sopra il libro sfilato */
+.spine-peek {
+  position: fixed;
+  z-index: 60;
+  padding: 8px 8px 6px;
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--card) 92%, transparent);
+  color: var(--card-foreground);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow:
+    0 0 0 0.5px oklch(0 0 0 / 0.15),
+    0 18px 40px -10px oklch(0 0 0 / 0.55);
+  animation: spine-peek-in 0.16s ease-out;
+}
+@keyframes spine-peek-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+.spine-peek-cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 2px 5px 5px 2px;
+  box-shadow: 0 6px 14px -4px oklch(0 0 0 / 0.5);
+}
+.spine-peek-cover > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.spine-peek-info {
+  padding: 7px 2px 2px;
+}
+.spine-peek-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding-top: 4px;
+}
+.spine-peek-actions > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 34px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.spine-peek-actions > .spine-peek-read {
+  flex: 1;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* ── ordine manuale: selezione e trascinamento (in modifica) ── */
+.reorder-area [data-book-id] {
+  -webkit-touch-callout: none;
+  user-select: none;
+  /* in modifica il dito sui libri li sposta: lo scorrimento lo fa il codice (reorder.tsx) */
+  touch-action: none;
+  /* niente trascinamento di sistema di iOS (immagini verso altre app): interromperebbe il nostro */
+  -webkit-user-drag: none;
+}
+.reorder-area [data-book-id] img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.reorder-area [data-lifted="true"] {
+  opacity: 0.28;
+  filter: saturate(0.4);
+}
+.book-check {
+  position: absolute;
+  right: 6%;
+  bottom: 6%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 2px solid oklch(1 0 0 / 0.95);
+  background: oklch(0 0 0 / 0.25);
+  color: transparent;
+  box-shadow: 0 1px 4px oklch(0 0 0 / 0.5);
+}
+.book-check[data-on="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+[data-selected="true"] > .book {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+.spine[data-selected="true"] {
+  transform: translateY(-8%);
+  box-shadow:
+    inset 0 0 0 0.5px oklch(0 0 0 / 0.35),
+    0 0 0 2px var(--primary),
+    0 8px 12px -4px oklch(0.05 0.02 50 / 0.6);
+}
+.spine-check {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  translate: -50% 0;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.spine-check svg {
+  width: 11px;
+  height: 11px;
+}
+.drag-ghost {
+  z-index: 200;
+  pointer-events: none;
+  animation: none !important;
+  rotate: 0deg !important;
+  transform: scale(1.07) !important;
+  filter: drop-shadow(0 14px 18px oklch(0 0 0 / 0.45));
+  opacity: 0.95;
+}
+.drag-ghost .book {
+  animation: none !important;
+}
+.drag-ghost[data-many] {
+  /* più libri: una piccola pila */
+  box-shadow:
+    6px 6px 0 -1px oklch(0.92 0.02 80),
+    12px 12px 0 -2px oklch(0.85 0.03 80);
+}
+.drag-count {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font:
+    700 13px/1 system-ui,
+    sans-serif;
+  box-shadow: 0 2px 6px oklch(0 0 0 / 0.4);
+}
+html.reorder-dragging,
+html.reorder-dragging * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
+.reorder-bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  max-width: calc(100vw - 24px);
+  translate: -50% 0;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow:
+    0 10px 30px -8px oklch(0 0 0 / 0.55),
+    0 0 0 1px oklch(0 0 0 / 0.08);
+}
+.reorder-bar > button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+}
+.reorder-bar > button:hover {
+  background: var(--accent);
+}
+.reorder-bar-count {
+  padding: 0 10px 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.reorder-bar-hint {
+  padding: 6px 14px;
+  font-size: 12.5px;
+  text-align: center;
+  opacity: 0.8;
+}
+
+/* ------------------------------------------------------------------ */
+/* PDF: il testo selezionabile, invisibile sopra il disegno della pagina */
+/* (strato di testo di pdf.js; il menu che compare è quello di iOS:     */
+/*  Copia, Cerca, Traduci, Cerca sul web, Condividi)                    */
+/* ------------------------------------------------------------------ */
+.textLayer {
+  position: absolute;
+  text-align: initial;
+  overflow: clip;
+  opacity: 1;
+  line-height: 1;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  z-index: 0;
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+.textLayer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+.textLayer > :not(.markedContent),
+.textLayer .markedContent span:not(.markedContent) {
+  z-index: 1;
+}
+.textLayer span.markedContent {
+  top: 0;
+  height: 0;
+}
+.textLayer span[role="img"] {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+.textLayer ::selection {
+  background: rgb(0 110 255 / 0.28);
+}
+.textLayer br::selection {
+  background: transparent;
+}
+.textLayer .endOfContent {
+  display: block;
+  position: absolute;
+  inset: 100% 0 0;
+  z-index: 0;
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.textLayer.selecting .endOfContent {
+  top: 0;
+}
+/* the layer is the whole page; with "fit to screen" it is moved by the cut margins */
+.pdf-text {
+  inset: auto;
+}
+
+/* PDF: due pagine affiancate, come un libro aperto (ombra leggera nella piega, sopra la carta scelta) */
+.pdf-spread > .pdf-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-size:
+    100% 100%,
+    512px 512px;
+  mix-blend-mode: multiply;
+}
+.pdf-spread > .pdf-page:first-child::after {
+  background-image: linear-gradient(to left, rgb(0 0 0 / 0.22), transparent 18px), var(--paper-tex);
+}
+.pdf-spread > .pdf-page:last-child::after {
+  background-image:
+    linear-gradient(to right, rgb(0 0 0 / 0.22), transparent 18px), var(--paper-tex);
+}
+.reader[data-theme="night"] .pdf-spread > .pdf-page::after {
+  display: block;
+  background-image: linear-gradient(to left, rgb(0 0 0 / 0.5), transparent 18px);
+}
+.reader[data-theme="night"] .pdf-spread > .pdf-page:last-child::after {
+  background-image: linear-gradient(to right, rgb(0 0 0 / 0.5), transparent 18px);
+}
+.reader-btn:disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Diario: la pagina in scrittura                                      */
+/* ------------------------------------------------------------------ */
+.diary-editor {
+  background: var(--r-bg);
+  color: var(--r-fg);
+}
+.diary-editor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: var(--paper-tex);
+  background-size: 512px 512px;
+  mix-blend-mode: multiply;
+}
+.reader[data-theme="night"] .diary-editor::after {
+  display: none;
+}
+.diary-editor > * {
+  position: relative;
+  z-index: 2;
+}
+.diary-input::placeholder {
+  color: color-mix(in srgb, currentColor 40%, transparent);
+  font-style: italic;
+}
+.diary-input {
+  caret-color: currentColor;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.diary-menu-item {
+  display: block;
+  width: 100%;
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.diary-menu-item:hover {
+  background: var(--muted);
+}
+/* diario col lucchetto: sul dorso, sopra il cuore */
+.spine-lock {
+  position: absolute;
+  left: 50%;
+  bottom: calc(3% + 14px);
+  width: min(11px, 46%);
+  height: min(11px, 46%);
+  transform: translateX(-50%);
+  color: var(--gilt, #d9b25f);
+  filter: drop-shadow(0 0 1px oklch(0 0 0 / 0.6));
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Barra dei comandi nascondibile (Opzioni → Barra dei comandi)        */
+/* ------------------------------------------------------------------ */
+.toolbar-wrap {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.toolbar-wrap[data-hidden] {
+  grid-template-rows: 0fr;
+}
+.toolbar-clip {
+  min-height: 0;
+}
+.toolbar-wrap:is([data-hidden], [data-moving]) .toolbar-clip {
+  overflow: hidden;
+}
+.toolbar-wrap[data-hidden] .toolbar-surface {
+  visibility: hidden;
+  transition: visibility 0s 0.32s;
+}
+/* la libreria a tutto schermo: resta lo spazio della barra di stato / dei pulsanti della finestra */
+.bookcase-shell[data-bar-hidden] {
+  padding-top: env(safe-area-inset-top);
+}
+:root.desktop-win .bookcase-shell[data-bar-hidden] {
+  padding-top: 32px;
+}
+:root.desktop-mac .bookcase-shell[data-bar-hidden] {
+  padding-top: 28px;
+}
+/* il bordo alto della libreria, toccabile anche dove l'architrave è sottile */
+.bc-reveal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 34px;
+  z-index: 30;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+/* gotico a tutto schermo: i pinnacoli non hanno più la barra in cui salire, si prendono il loro spazio */
+@media (min-width: 640px) {
+  .bookcase-shell[data-bar-hidden] .goth-crown {
+    padding-top: var(--spire-h);
+  }
+  .bookcase-shell[data-bar-hidden] .goth-spires {
+    top: 0;
+  }
+}
+
+/* Windows: i pannelli laterali partono sotto la fascia dei pulsanti della finestra
+   (la X del pannello non resta coperta dalla X di Windows); Mac: sotto i tre pallini */
+:root.desktop-win .app-sheet:is([data-side="right"], [data-side="left"]) {
+  top: 32px !important;
+  height: calc(100% - 32px) !important;
+}
+:root.desktop-mac .app-sheet[data-side="left"] {
+  top: 28px !important;
+  height: calc(100% - 28px) !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Classico ionico: l'architrave poggia sui capitelli, fianchi scuri   */
+/* ------------------------------------------------------------------ */
+.bookcase.bc-ionic {
+  /* fuori dal mobile: lo stesso scuro dello spazio sopra e sotto */
+  background-color: transparent;
+  --arch: 3px;
+}
+@media (min-width: 640px) {
+  .bookcase.bc-ionic {
+    --arch: 6px;
+  }
+}
+/* fregio e architrave: rientrano di poco dalla cornice e finiscono sul filo dei capitelli */
+.bookcase.bc-ionic .arch-block {
+  margin-inline: var(--arch);
+  box-shadow:
+    inset 1px 0 0 oklch(1 0 0 / 0.14),
+    inset -1px 0 0 oklch(1 0 0 / 0.14),
+    -1px 0 0 oklch(0.05 0.02 50 / 0.7),
+    1px 0 0 oklch(0.05 0.02 50 / 0.7),
+    0 1.5px 0 oklch(0.05 0.02 50 / 0.75);
+}
+/* il bordo dell'architrave, ben marcato */
+.bookcase.bc-ionic .arch-block > :last-child {
+  box-shadow:
+    inset 0 -1.5px 0 oklch(0.05 0.02 50 / 0.55),
+    inset 0 1px 0 oklch(1 0 0 / 0.14);
+}
+.bookcase.bc-ionic .cornice-edge {
+  box-shadow: inset 0 -1px 0 oklch(0.05 0.02 50 / 0.5);
+}
+/* le colonne: il capitello (largo una volta e mezza il fusto) arriva al filo dell'architrave */
+.bookcase.bc-ionic .bc-body {
+  --col-inset: calc(var(--arch) + var(--col-w) * 0.25);
+  background: transparent;
+}
+.bookcase.bc-ionic .bc-back {
+  background-color: var(--wood-color);
+  background-image: var(--wood-v);
+  background-size: var(--tex) var(--tex);
+}
+
+/* ------------------------------------------------------------------ */
+/* Fotorealistico: pezzi ritagliati dalla fotografia di ogni legno      */
+/* le misure (--ph-*) sono i pixel della foto; --u li porta a schermo  */
+/* ------------------------------------------------------------------ */
+.bookcase.bc-photo {
+  --s: 0.42;
+  --u: calc(var(--s) * 0.8166px);
+  background-color: transparent;
+}
+@media (min-width: 640px) {
+  .bookcase.bc-photo {
+    --s: 0.64;
+  }
+}
+@media (min-width: 1024px) {
+  .bookcase.bc-photo {
+    --s: 0.76;
+  }
+}
+@media (min-width: 1400px) {
+  .bookcase.bc-photo {
+    --s: 0.88;
+  }
+}
+/* i modelli non specchiati si scalano sulla larghezza (misurata in Bookcase.tsx): niente
+   stiramenti; se lo schermo è basso e largo la libreria resta al centro, con il legno ai lati */
+.bookcase.bc-photo[data-fit] {
+  flex: 1 1 auto;
+  align-self: center;
+  max-width: 100%;
+}
+/* cornice, fregio e capitelli: il tratto centrale si allunga, le testate restano intere */
+.ph-crown {
+  position: relative;
+  z-index: 8;
+  flex: none;
+  height: calc(var(--ph-ch) * var(--u));
+  border-style: solid;
+  border-width: 0;
+  border-image-source: var(--ph-crown);
+  border-image-slice: 0 var(--ph-cs-r, var(--ph-cs)) 0 var(--ph-cs) fill;
+  border-image-width: 0 calc(var(--ph-cs-r, var(--ph-cs)) * var(--u)) 0
+    calc(var(--ph-cs) * var(--u));
+  border-image-repeat: stretch;
+}
+/* LIBRARIVM inciso nella fascia liscia del fregio (posizione misurata su ogni foto):
+   lettere dorate sui fregi scuri, brune su quelli chiari */
+.bookcase.bc-photo .ph-title.crown-frieze {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--ph-ft) * var(--u));
+  height: calc(var(--ph-fh) * var(--u));
+  font-size: max(10px, calc(var(--ph-fh) * 0.86 * var(--u)));
+  color: oklch(0.86 0.1 85);
+  text-shadow:
+    0 1px 1px oklch(0.08 0.02 50 / 0.85),
+    0 0 3px oklch(0.08 0.02 50 / 0.45);
+}
+.bookcase.bc-photo .ph-crown[data-ink="dark"] .ph-title.crown-frieze {
+  color: oklch(0.24 0.05 45);
+  text-shadow:
+    0 1px 0 oklch(1 0 0 / 0.45),
+    0 -1px 0 oklch(0.1 0.02 50 / 0.25);
+}
+.bookcase.bc-photo .bc-body {
+  --col-inset: calc(var(--ph-ci) * var(--u));
+  padding-left: var(--col-inset);
+  padding-right: calc(var(--ph-ci-r, var(--ph-ci)) * var(--u));
+  background: transparent;
+}
+/* fusti scanalati: crescono in altezza, la base ad anelli resta intera */
+.ph-col {
+  position: relative;
+  z-index: 6;
+  flex: none;
+  width: calc(var(--ph-cw) * var(--u));
+  border-style: solid;
+  border-width: 0;
+  border-image-source: var(--ph-column);
+  border-image-slice: 6 0 var(--ph-cb) 0 fill;
+  border-image-width: calc(6 * var(--u)) 0 calc(var(--ph-cb) * var(--u)) 0;
+  border-image-repeat: stretch var(--ph-shaft, stretch);
+  margin-bottom: calc(-10 * var(--u));
+}
+.ph-col-right {
+  width: calc(var(--ph-cw-r, var(--ph-cw)) * var(--u));
+  border-image-source: var(--ph-column-r);
+}
+.ph-base {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  height: calc(var(--ph-bh) * var(--u));
+  margin-left: calc(var(--ph-bi) * var(--u));
+  margin-right: calc(var(--ph-bi-r, var(--ph-bi)) * var(--u));
+  border-style: solid;
+  border-width: 0;
+  border-image-source: var(--ph-base);
+  border-image-slice: 0 var(--ph-bs-r, var(--ph-bs, 150)) 0 var(--ph-bs, 150) fill;
+  border-image-width: 0 calc(var(--ph-bs-r, var(--ph-bs, 150)) * var(--u)) 0
+    calc(var(--ph-bs, 150) * var(--u));
+  border-image-repeat: stretch;
+}
+/* il fondo e i ripiani: il legno della foto (il fondo si ripete in verticale, specchiato) */
+.bookcase.bc-photo .bc-back {
+  background: var(--ph-back) center top / 100% auto repeat-y;
+  /* l'ombra della cornice cade solo sul fondo, non sulle colonne (niente riga sotto i capitelli) */
+  box-shadow: inset 0 calc(10px * var(--s)) calc(12px * var(--s)) oklch(0.05 0.02 50 / 0.55);
+}
+.bookcase.bc-photo .bc-plank-top {
+  background:
+    linear-gradient(to bottom, oklch(0.1 0.02 50 / 0.55), oklch(0.1 0.02 50 / 0.1)),
+    var(--ph-shelf) center / 100% 100%;
+}
+.bookcase.bc-photo .bc-plank-front {
+  height: max(10px, calc(var(--ph-sh) * var(--u)));
+  background: var(--ph-shelf) center / 100% 100%;
+  box-shadow: 0 calc(6px * var(--s)) calc(8px * var(--s)) oklch(0.05 0.02 50 / 0.55);
+}
+
+/* Fotorealistico: ai lati della libreria lo stesso legno della barra in alto */
+.bookcase-shell[data-style="fotorealistico"] {
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(oklch(0.08 0.02 50 / 0.72), oklch(0.08 0.02 50 / 0.72)), var(--wood-h);
+  background-size:
+    100% 100%,
+    auto;
+}
+.bookcase-shell[data-style="fotorealistico"][data-tone="light"] {
+  background-image: linear-gradient(oklch(1 0 0 / 0.3), oklch(1 0 0 / 0.3)), var(--wood-h);
+}
+
+/* Realistico, campata doppia (computer): le due campate unite, con cornice e base uniche
+   (tagliate dalla foto al centro dei capitelli) e una colonna nel mezzo */
+.ph-col-mid {
+  position: absolute;
+  z-index: 6;
+  top: 0;
+  bottom: calc(-10 * var(--u));
+  left: calc((var(--ph-mx) - var(--ph-ci) - var(--ph-cw)) * var(--u));
+  width: calc(var(--ph-mw) * var(--u));
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+/* la colonna di mezzo a sfondi (non border-image: su iPad, in Safari, non si disegnava): il piede
+   come in foto, sopra il fusto della foto allungato fino al capitello */
+.ph-mid-shaft {
+  flex: 1;
+  background-image: var(--ph-column-c);
+  background-repeat: no-repeat;
+  background-size: 100% calc(100% * var(--ph-mh) / (var(--ph-mh) - 6 - var(--ph-cb)));
+  background-position: 0 calc(100% * 6 / (6 + var(--ph-cb)));
+}
+.ph-mid-foot {
+  flex: none;
+  height: calc(var(--ph-cb) * var(--u));
+  background-image: var(--ph-column-c);
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  background-position: bottom;
+}
+
+/* colonne tortili: il pezzo della foto in basso, e sopra la spirale che continua giro dopo giro
+   (nessun allungamento; il taglio dell'ultimo giro resta nascosto sotto il capitello) */
+.bookcase[data-spiral] .ph-col {
+  border-image: none;
+  background-image: var(--ph-column), var(--ph-tile);
+  background-repeat: no-repeat, repeat-y;
+  background-size:
+    100% auto,
+    100% calc(var(--ph-tp) * var(--u));
+  background-position:
+    bottom,
+    0 calc(100% - (var(--ph-colh) - 6) * var(--u));
+}
+.bookcase[data-spiral] .ph-col-right {
+  background-image: var(--ph-column-r), var(--ph-tile-r);
+}
+.bookcase[data-spiral] .ph-mid-shaft {
+  background-image: var(--ph-tile-r);
+  background-repeat: repeat-y;
+  background-size: 100% calc(var(--ph-tp) * var(--u));
+  background-position: 0 100%;
+}
+
+/* Realistico: l'interno è quello della foto (fondo, ripiani, mensole), a fasce: la prima sotto la
+   cornice, poi un vano con il suo ripiano ripetuto in giù. Scorre insieme ai libri, che stanno
+   sui ripiani della foto (i ripiani disegnati non servono) */
+.bookcase[data-bands] .bc-interior {
+  background-image: var(--pb-top), var(--pb-mid);
+  background-repeat: no-repeat, repeat-y;
+  background-size:
+    100% auto,
+    100% calc(var(--pb-p) * var(--u));
+  background-position:
+    0 0,
+    0 calc(var(--pb-h) * var(--u));
+  background-attachment: local, local;
+}
+.bookcase[data-bands][data-double] .bc-interior {
+  background-image: var(--pb-top), var(--pb-mid), var(--pb-top), var(--pb-mid);
+  background-repeat: no-repeat, repeat-y, no-repeat, repeat-y;
+  background-size:
+    calc(var(--pb-w) * var(--u)) auto,
+    calc(var(--pb-w) * var(--u)) calc(var(--pb-p) * var(--u)),
+    calc(var(--pb-w) * var(--u)) auto,
+    calc(var(--pb-w) * var(--u)) calc(var(--pb-p) * var(--u));
+  background-position:
+    0 0,
+    0 calc(var(--pb-h) * var(--u)),
+    100% 0,
+    100% calc(var(--pb-h) * var(--u));
+  background-attachment: local, local, local, local;
+}
+.bookcase[data-bands] .bc-interior-shadow {
+  display: none;
+}
+.bookcase[data-bands] .bc-row {
+  height: calc(var(--pb-p) * var(--u));
+  padding-top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.bookcase[data-bands] .bc-row:first-child {
+  height: calc(var(--pb-s0) * var(--u));
+}
+/* il primo vano, sotto la cornice, è troppo basso per i libri: resta vuoto come nella foto */
+.bookcase[data-bands][data-skip-first] .bc-row:first-child {
+  height: calc((var(--pb-s0) + var(--pb-p)) * var(--u));
+}
+.bookcase[data-bands] .bc-plank {
+  display: none;
+}
+.bookcase[data-bands] .bc-books {
+  margin-bottom: 0;
+}
+.bookcase[data-bands] .bc-back {
+  background: none;
+}
+/* dorsi nella campata doppia: due file per ripiano, ai lati della colonna centrale */
+.spine-run {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  gap: 2px;
+}
+.spine-split {
+  flex: none;
+}
+
+/* Realistico fotografato intero: la foto scalata per intero, al centro; l'interno scorre dietro
+   la cornice (la foto con l'interno trasparente) */
+.bookcase[data-whole] {
+  align-items: center;
+  justify-content: center;
+  background: none;
+  overflow: hidden;
+}
+.bc-whole {
+  position: relative;
+  flex: none;
+}
+.bc-whole-in {
+  position: absolute;
+  overflow: hidden;
+}
+.bc-whole-frame {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 3;
+}
+.bc-whole-crown {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 4;
+  background: none;
+  border: 0;
+}
+/* Realistico sul telefono: libri piccoli, la fascetta NUOVO più minuta (non esce dal libro) */
+@media (max-width: 500px) {
+  .bookcase[data-bands] .book-ribbon {
+    right: 4%;
+    padding: 2px 2px 5px;
+    font-size: 6px;
+    letter-spacing: 0.02em;
+  }
+}
+.bookcase {
+  --bq-fillet: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 70 C40 70 55 14 100 14 V17.5 C55 17.5 40 73.5 0 73.5 Z%22/%3E%3C/svg%3E");
+  --bq-cyma: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 73.5 C40 73.5 55 17.5 100 17.5 V31 C55 31 40 87 0 87 Z%22/%3E%3C/svg%3E");
+  --bq-bead: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 87 C40 87 55 31 100 31 V34.5 C55 34.5 40 90.5 0 90.5 Z%22/%3E%3C/svg%3E");
+  --bq-fascia: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 90.5 C40 90.5 55 34.5 100 34.5 V44 C55 44 40 100 0 100 Z%22/%3E%3C/svg%3E");
+  --bq-tymp: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 100 C40 100 55 44 100 44 V100 H0 Z%22/%3E%3C/svg%3E");
+  --bq-girali: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 32%22 width=%2264%22 height=%2232%22%3E%3Cpath d=%22M0 22 C10 22 14 10 24 10 C34 10 38 22 48 22 C56 22 60 16 64 14%22 fill=%22none%22 stroke=%22#000%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M14.0 15.0 L12.8 15.2 L11.8 15.6 L10.8 16.1 L9.9 16.8 L9.1 17.6 L8.6 18.5 L8.1 19.5 L7.9 20.6 L7.9 21.6 L8.0 22.6 L8.2 23.6 L8.7 24.5 L9.2 25.3 L9.9 26.0 L10.7 26.5 L11.6 26.9 L12.4 27.2 L13.3 27.3 L14.2 27.2 L15.1 27.0 L15.9 26.7 L16.6 26.2 L17.2 25.7 L17.7 25.0 L18.0 24.3 L18.3 23.6 L18.4 22.8 L18.4 22.1 L18.2 21.4 L18.0 20.7 L17.6 20.1 L17.2 19.6 L16.7 19.1 L16.1 18.8 L15.5 18.6 L14.9 18.5 L14.3 18.5 L13.7 18.6 L13.2 18.7 L12.7 19.0 L12.2 19.4 L11.9 19.8 L11.6 20.2 L11.4 20.7 L11.3 21.1 L11.3 21.6 L11.4 22.1 L11.5 22.5 L11.7 22.8 L12.0 23.2 L12.3 23.4 L12.6 23.6 L12.9 23.8 L13.3 23.8 L13.6 23.8 L13.9 23.8 L14.2 23.7 L14.5 23.5 L14.7 23.3 L14.8 23.1%22 fill=%22none%22 stroke=%22#000%22 stroke-width=%221.8%22/%3E%3Cpath d=%22M38.0 3.0 L39.2 3.2 L40.2 3.6 L41.2 4.1 L42.1 4.8 L42.9 5.6 L43.4 6.5 L43.9 7.5 L44.1 8.6 L44.1 9.6 L44.0 10.6 L43.8 11.6 L43.3 12.5 L42.8 13.3 L42.1 14.0 L41.3 14.5 L40.4 14.9 L39.6 15.2 L38.7 15.3 L37.8 15.2 L36.9 15.0 L36.1 14.7 L35.4 14.2 L34.8 13.7 L34.3 13.0 L34.0 12.3 L33.7 11.6 L33.6 10.8 L33.6 10.1 L33.8 9.4 L34.0 8.7 L34.4 8.1 L34.8 7.6 L35.3 7.1 L35.9 6.8 L36.5 6.6 L37.1 6.5 L37.7 6.5 L38.3 6.6 L38.8 6.7 L39.3 7.0 L39.8 7.4 L40.1 7.8 L40.4 8.2 L40.6 8.7 L40.7 9.1 L40.7 9.6 L40.6 10.1 L40.5 10.5 L40.3 10.8 L40.0 11.2 L39.7 11.4 L39.4 11.6 L39.1 11.8 L38.7 11.8 L38.4 11.8 L38.1 11.8 L37.8 11.7 L37.5 11.5 L37.3 11.3 L37.2 11.1%22 fill=%22none%22 stroke=%22#000%22 stroke-width=%221.8%22/%3E%3Cpath d=%22M24 10 C28 2 34 0 40 2 C34 4 30 7 28 11 Z%22/%3E%3Cpath d=%22M48 22 C52 30 58 32 64 30 C58 28 54 25 52 21 Z%22/%3E%3Cpath d=%22M2 22 C-2 30 -6 32 -12 30 Z%22/%3E%3Ccircle cx=%2231%22 cy=%2221%22 r=%222.4%22/%3E%3Ccircle cx=%2256%22 cy=%229%22 r=%222.4%22/%3E%3Ccircle cx=%226%22 cy=%229%22 r=%222%22/%3E%3C/svg%3E");
+  --bq-gadroon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 20%22 width=%2212%22 height=%2220%22%3E%3Cpath d=%22M1 0 H11 V12 C11 17 8.5 20 6 20 C3.5 20 1 17 1 12 Z%22/%3E%3C/svg%3E");
+  --bq-twist: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 120%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M7.0 0.0 L8.5 4.0 L9.8 8.0 L11.1 12.0 L12.2 16.0 L13.1 20.0 L13.7 24.0 L14.0 28.0 L14.0 32.0 L13.7 36.0 L13.1 40.0 L12.2 44.0 L11.1 48.0 L9.8 52.0 L8.5 56.0 L7.0 60.0 L5.5 64.0 L4.2 68.0 L2.9 72.0 L1.8 76.0 L0.9 80.0 L0.3 84.0 L0.0 88.0 L0.0 92.0 L0.3 96.0 L0.9 100.0 L1.8 104.0 L2.9 108.0 L4.2 112.0 L5.5 116.0 L7.0 120.0 L93.0 120.0 L91.5 116.0 L90.2 112.0 L88.9 108.0 L87.8 104.0 L86.9 100.0 L86.3 96.0 L86.0 92.0 L86.0 88.0 L86.3 84.0 L86.9 80.0 L87.8 76.0 L88.9 72.0 L90.2 68.0 L91.5 64.0 L93.0 60.0 L94.5 56.0 L95.8 52.0 L97.1 48.0 L98.2 44.0 L99.1 40.0 L99.7 36.0 L100.0 32.0 L100.0 28.0 L99.7 24.0 L99.1 20.0 L98.2 16.0 L97.1 12.0 L95.8 8.0 L94.5 4.0 L93.0 0.0 Z%22/%3E%3C/svg%3E");
+  --bq-twist-shade: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 120%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M14.0 -90.0 C38 -78.0 62 -42.0 86.0 -30.0%22 fill=%22none%22 stroke=%22rgba%2820,10,5,0.62%29%22 stroke-width=%2215%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M14.0 -90.0 C38 -78.0 62 -42.0 86.0 -30.0%22 fill=%22none%22 stroke=%22rgba%2810,5,0,0.55%29%22 stroke-width=%226%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M0.0 -30.0 C38 -18.0 62 18.0 100.0 30.0%22 fill=%22none%22 stroke=%22rgba%28255,240,215,0.22%29%22 stroke-width=%2213%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M0.3 -36.0 C38 -24.0 62 12.0 99.7 24.0%22 fill=%22none%22 stroke=%22rgba%28255,245,225,0.25%29%22 stroke-width=%224%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M14.0 30.0 C38 42.0 62 78.0 86.0 90.0%22 fill=%22none%22 stroke=%22rgba%2820,10,5,0.62%29%22 stroke-width=%2215%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M14.0 30.0 C38 42.0 62 78.0 86.0 90.0%22 fill=%22none%22 stroke=%22rgba%2810,5,0,0.55%29%22 stroke-width=%226%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M0.0 90.0 C38 102.0 62 138.0 100.0 150.0%22 fill=%22none%22 stroke=%22rgba%28255,240,215,0.22%29%22 stroke-width=%2213%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M0.3 84.0 C38 96.0 62 132.0 99.7 144.0%22 fill=%22none%22 stroke=%22rgba%28255,245,225,0.25%29%22 stroke-width=%224%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M14.0 150.0 C38 162.0 62 198.0 86.0 210.0%22 fill=%22none%22 stroke=%22rgba%2820,10,5,0.62%29%22 stroke-width=%2215%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M14.0 150.0 C38 162.0 62 198.0 86.0 210.0%22 fill=%22none%22 stroke=%22rgba%2810,5,0,0.55%29%22 stroke-width=%226%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M0.0 210.0 C38 222.0 62 258.0 100.0 270.0%22 fill=%22none%22 stroke=%22rgba%28255,240,215,0.22%29%22 stroke-width=%2213%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M0.3 204.0 C38 216.0 62 252.0 99.7 264.0%22 fill=%22none%22 stroke=%22rgba%28255,245,225,0.25%29%22 stroke-width=%224%22 stroke-linecap=%22round%22/%3E%3C/svg%3E");
+  --bq-vine: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 120%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M18.0 -93.0 C40 -80.4 60 -44.4 82.0 -33.0%22 fill=%22none%22 stroke=%22#000%22 stroke-width=%223%22/%3E%3Cpath transform=%22translate%2835.6 -76.0%29 rotate%28-25%29%22 d=%22M0 0 C-7 -3 -9 -10 -4 -14 C-2 -10 2 -10 4 -14 C9 -10 7 -3 0 0 Z%22/%3E%3Cpath transform=%22translate%2858.6 -56.8%29 rotate%28-25%29%22 d=%22M0 0 C-7 -3 -9 -10 -4 -14 C-2 -10 2 -10 4 -14 C9 -10 7 -3 0 0 Z%22/%3E%3Ccircle cx=%2247.1%22 cy=%22-57.4%22 r=%223%22/%3E%3Ccircle cx=%2252.1%22 cy=%22-56.4%22 r=%223%22/%3E%3Ccircle cx=%2249.6%22 cy=%22-52.4%22 r=%223%22/%3E%3Cpath d=%22M18.0 27.0 C40 39.6 60 75.6 82.0 87.0%22 fill=%22none%22 stroke=%22#000%22 stroke-width=%223%22/%3E%3Cpath transform=%22translate%2835.6 44.0%29 rotate%28-25%29%22 d=%22M0 0 C-7 -3 -9 -10 -4 -14 C-2 -10 2 -10 4 -14 C9 -10 7 -3 0 0 Z%22/%3E%3Cpath transform=%22translate%2858.6 63.2%29 rotate%28-25%29%22 d=%22M0 0 C-7 -3 -9 -10 -4 -14 C-2 -10 2 -10 4 -14 C9 -10 7 -3 0 0 Z%22/%3E%3Ccircle cx=%2247.1%22 cy=%2262.6%22 r=%223%22/%3E%3Ccircle cx=%2252.1%22 cy=%2263.6%22 r=%223%22/%3E%3Ccircle cx=%2249.6%22 cy=%2267.6%22 r=%223%22/%3E%3Cpath d=%22M18.0 147.0 C40 159.6 60 195.6 82.0 207.0%22 fill=%22none%22 stroke=%22#000%22 stroke-width=%223%22/%3E%3Cpath transform=%22translate%2835.6 164.0%29 rotate%28-25%29%22 d=%22M0 0 C-7 -3 -9 -10 -4 -14 C-2 -10 2 -10 4 -14 C9 -10 7 -3 0 0 Z%22/%3E%3Cpath transform=%22translate%2858.6 183.2%29 rotate%28-25%29%22 d=%22M0 0 C-7 -3 -9 -10 -4 -14 C-2 -10 2 -10 4 -14 C9 -10 7 -3 0 0 Z%22/%3E%3Ccircle cx=%2247.1%22 cy=%22182.6%22 r=%223%22/%3E%3Ccircle cx=%2252.1%22 cy=%22183.6%22 r=%223%22/%3E%3Ccircle cx=%2249.6%22 cy=%22187.6%22 r=%223%22/%3E%3C/svg%3E");
+}
+/* ------------------------------------------------------------------ */
+/* Antico, Barocco: barocco italiano in noce e foglia d'oro            */
+/* ------------------------------------------------------------------ */
+.bookcase[data-variant="barocco"] {
+  --col-w: 40px;
+  --bq-ped: 50px;
+  --bq-u: 1px;
+  --bq-gold: linear-gradient(to bottom, oklch(0.92 0.09 88), var(--gilt) 40%, var(--gilt-deep));
+  background-color: transparent;
+}
+@media (min-width: 640px) {
+  .bookcase[data-variant="barocco"] {
+    --col-w: 72px;
+    --bq-ped: 100px;
+    --bq-u: 1.8px;
+  }
+}
+@media (min-width: 1200px) {
+  .bookcase[data-variant="barocco"] {
+    --bq-ped: 118px;
+    --bq-u: 2.1px;
+  }
+}
+.bq-crown {
+  filter: drop-shadow(0 5px 5px oklch(0.05 0.02 50 / 0.55));
+}
+/* frontone curvilineo spezzato */
+.bq-pediment {
+  position: relative;
+  z-index: 9;
+  display: flex;
+  height: var(--bq-ped);
+  margin-inline: calc(4 * var(--bq-u));
+  margin-bottom: -1px;
+}
+.bq-cartouche {
+  flex: none;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 160 / 110;
+  overflow: visible;
+  filter: drop-shadow(0 3px 3px oklch(0.05 0.02 50 / 0.5));
+}
+.bq-arm {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+}
+.bq-mirror {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  transform: scaleX(-1);
+}
+.bq-arm > div {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.bq-tympanum {
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(oklch(0.05 0.02 50 / 0.55), oklch(0.05 0.02 50 / 0.35)), var(--wood-v);
+  background-size:
+    100% 100%,
+    var(--tex) var(--tex);
+  -webkit-mask-image: var(--bq-tymp);
+  mask-image: var(--bq-tymp);
+}
+.bq-arm-fascia,
+.bq-arm-cyma {
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(to bottom, oklch(1 0 0 / 0.3), oklch(0.05 0.02 50 / 0.4)), var(--wood-h);
+  background-size:
+    100% 100%,
+    var(--tex) var(--tex);
+}
+.bq-arm-fascia {
+  -webkit-mask-image: var(--bq-fascia);
+  mask-image: var(--bq-fascia);
+  filter: brightness(0.82);
+}
+.bq-arm-cyma {
+  -webkit-mask-image: var(--bq-cyma);
+  mask-image: var(--bq-cyma);
+}
+.bq-arm-bead,
+.bq-arm-fillet {
+  background: var(--bq-gold);
+}
+.bq-arm-bead {
+  -webkit-mask-image: var(--bq-bead);
+  mask-image: var(--bq-bead);
+}
+.bq-arm-fillet {
+  -webkit-mask-image: var(--bq-fillet);
+  mask-image: var(--bq-fillet);
+}
+/* cornicione, fregio a girali, architrave */
+.bq-gilt-line {
+  height: max(1.5px, calc(1.2 * var(--bq-u)));
+  background: var(--bq-gold);
+}
+.bq-cyma {
+  --hl: 0.34;
+  --sh: 0.2;
+  height: calc(6 * var(--bq-u));
+}
+.bq-modillions {
+  height: calc(10 * var(--bq-u));
+  margin-inline: calc(2 * var(--bq-u));
+}
+.bq-eggs {
+  --egg: calc(11 * var(--bq-u));
+  height: calc(6 * var(--bq-u));
+  margin-inline: calc(3 * var(--bq-u));
+}
+.bq-frieze {
+  --hl: 0.08;
+  --sh: 0.42;
+  display: flex;
+  align-items: center;
+  height: calc(28 * var(--bq-u));
+  margin-inline: calc(5 * var(--bq-u));
+  padding-inline: calc(4 * var(--bq-u));
+}
+.bq-girali {
+  flex: 1 1 0;
+  height: 76%;
+  min-width: 0;
+  background: var(--bq-gold);
+  -webkit-mask-image: var(--bq-girali);
+  mask-image: var(--bq-girali);
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-size: auto 100%;
+  mask-size: auto 100%;
+  -webkit-mask-position: right center;
+  mask-position: right center;
+  filter: drop-shadow(0 1px 1px oklch(0.05 0.02 50 / 0.7));
+}
+.bq-girali-r {
+  transform: scaleX(-1);
+}
+.bq-plaque {
+  display: flex;
+  align-items: stretch;
+  height: 86%;
+  margin-inline: calc(3 * var(--bq-u));
+}
+.bq-plaque-end {
+  height: 100%;
+  width: auto;
+  aspect-ratio: 24 / 40;
+  flex: none;
+}
+.bq-plaque-text.crown-frieze {
+  padding-inline: calc(6 * var(--bq-u));
+  font-size: max(9px, calc(11 * var(--bq-u)));
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(to bottom, oklch(0.05 0.02 50 / 0.2), oklch(0.05 0.02 50 / 0.5)), var(--wood-h);
+  background-size:
+    100% 100%,
+    var(--tex) var(--tex);
+  border-block: max(1.5px, calc(1.2 * var(--bq-u))) solid var(--gilt);
+  color: var(--gilt);
+  text-shadow: 0 1px 1px oklch(0.05 0.02 50 / 0.8);
+}
+.bq-fascia-1 {
+  --hl: 0.24;
+  --sh: 0.3;
+  height: calc(4 * var(--bq-u));
+  margin-inline: calc(6 * var(--bq-u));
+}
+.bq-beads {
+  height: calc(3.5 * var(--bq-u));
+  margin-inline: calc(6 * var(--bq-u));
+}
+.bq-fascia-2 {
+  --hl: 0.16;
+  --sh: 0.5;
+  height: calc(6 * var(--bq-u));
+  margin-inline: calc(7 * var(--bq-u));
+}
+/* colonne tortili (salomoniche): un giro disegnato una volta e ripetuto, mai stirato */
+.bq-col {
+  --twist: calc(var(--col-w) * 0.84 * 1.2);
+}
+.bq-shaft {
+  position: relative;
+  flex: 1;
+  width: 84%;
+  margin-top: -2px;
+  filter: drop-shadow(0 0 2px oklch(0.05 0.02 50 / 0.6));
+}
+.bq-shaft > div {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-size: 100% var(--twist);
+  mask-size: 100% var(--twist);
+  -webkit-mask-repeat: repeat-y;
+  mask-repeat: repeat-y;
+  -webkit-mask-position: center bottom;
+  mask-position: center bottom;
+}
+.bq-shaft-wood {
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(
+      90deg,
+      oklch(0.05 0.02 50 / 0.6),
+      oklch(0.05 0.02 50 / 0.05) 22%,
+      oklch(1 0 0 / 0.12) 40%,
+      oklch(0.05 0.02 50 / 0.1) 62%,
+      oklch(0.05 0.02 50 / 0.65)
+    ),
+    var(--bq-twist-shade), var(--wood-v);
+  background-size:
+    100% 100%,
+    100% var(--twist),
+    var(--tex) var(--tex);
+  background-repeat: no-repeat, repeat-y, repeat;
+  background-position:
+    0 0,
+    center bottom,
+    0 0;
+  -webkit-mask-image: var(--bq-twist);
+  mask-image: var(--bq-twist);
+}
+.bq-shaft-vine {
+  background: linear-gradient(90deg, var(--gilt-deep), var(--gilt) 45%, var(--gilt-deep));
+  -webkit-mask-image: var(--bq-vine);
+  mask-image: var(--bq-vine);
+  filter: drop-shadow(0 1px 0 oklch(0.05 0.02 50 / 0.7));
+}
+.bq-capital {
+  width: 160%;
+  margin-inline: -30%;
+}
+/* zoccolo: baccellature dorate, piedi a ricciolo, conchiglia */
+.bq-base-cyma {
+  --hl: 0.3;
+  --sh: 0.3;
+  height: calc(5 * var(--bq-u));
+}
+.bq-gadroons {
+  height: calc(9 * var(--bq-u));
+  background: var(--bq-gold);
+  -webkit-mask-image: var(--bq-gadroon);
+  mask-image: var(--bq-gadroon);
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-size: auto 100%;
+  mask-size: auto 100%;
+  -webkit-mask-position: center;
+  mask-position: center;
+  background-color: var(--wood-color);
+  box-shadow: inset 0 2px 3px oklch(0.05 0.02 50 / 0.5);
+}
+.bq-base-row {
+  display: flex;
+  align-items: stretch;
+  height: calc(20 * var(--bq-u));
+}
+.bq-base-fascia {
+  flex: 1 1 0;
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(to bottom, oklch(0.05 0.02 50 / 0.15), oklch(0.05 0.02 50 / 0.55)),
+    var(--wood-h);
+  background-size:
+    100% 100%,
+    var(--tex) var(--tex);
+  border-top: max(1px, var(--bq-u)) solid var(--gilt-deep);
+}
+.bq-foot,
+.bq-apron {
+  flex: none;
+  height: 100%;
+  width: auto;
+}
+.bq-foot {
+  aspect-ratio: 60 / 40;
+}
+.bq-apron {
+  aspect-ratio: 80 / 40;
+  background-color: var(--wood-color);
+  background-image:
+    linear-gradient(to bottom, oklch(0.05 0.02 50 / 0.15), oklch(0.05 0.02 50 / 0.55)),
+    var(--wood-h);
+  background-size:
+    100% 100%,
+    var(--tex) var(--tex);
+  border-top: max(1px, var(--bq-u)) solid var(--gilt-deep);
+}
+/* ripiani con il filo dorato */
+.bookcase[data-variant="barocco"] .bc-plank-front {
+  box-shadow:
+    inset 0 max(1px, var(--bq-u)) 0 var(--gilt),
+    inset 0 calc(-1 * max(1px, var(--bq-u))) 0 var(--gilt-deep);
+}
+/* ai lati delle colonne si vede lo sfondo della pagina (come sopra e sotto), non un fianco di legno */
+.bookcase:not(.bc-photo):not([data-whole]) {
+  background-color: transparent;
+}
+.bookcase[data-style="classico"] .bc-body,
+.bookcase[data-style="antico"] .bc-body {
+  background: none;
+}
+/* Ionico e Corinzio allargati a tutta la riga: i lati del vano restano come in foto, in mezzo
+   un riquadro di legno accostato a specchio si ripete; la cornice ripete un dentello alla volta */
+.bookcase[data-bands][data-wide] .bc-interior {
+  background-image:
+    var(--pw-tl), var(--pw-tr), var(--pw-tm), var(--pw-ml), var(--pw-mr), var(--pw-mm);
+  background-repeat: no-repeat, no-repeat, repeat-x, repeat-y, repeat-y, repeat;
+  background-size:
+    calc(var(--pw-side) * var(--u)) auto,
+    calc(var(--pw-side) * var(--u)) auto,
+    calc(var(--pw-tile) * var(--u)) auto,
+    calc(var(--pw-side) * var(--u)) calc(var(--pb-p) * var(--u)),
+    calc(var(--pw-side) * var(--u)) calc(var(--pb-p) * var(--u)),
+    calc(var(--pw-tile) * var(--u)) calc(var(--pb-p) * var(--u));
+  background-position:
+    0 0,
+    100% 0,
+    50% 0,
+    0 calc(var(--pb-h) * var(--u)),
+    100% calc(var(--pb-h) * var(--u)),
+    50% calc(var(--pb-h) * var(--u));
+  background-attachment: local, local, local, local, local, local;
+}
+.bookcase[data-wide][data-wide-crown] .ph-crown {
+  border-image-source: var(--pw-crown, var(--ph-crown));
+  border-image-slice: 0 var(--pw-cs-r, var(--ph-cs-r, var(--ph-cs))) 0 var(--ph-cs) fill;
+  border-image-width: 0 calc(var(--pw-cs-r, var(--ph-cs-r, var(--ph-cs))) * var(--u)) 0
+    calc(var(--ph-cs) * var(--u));
+  border-image-repeat: round stretch;
+}
+/* Classico realistico: con meno libri di quanti ne stanno, la copertina resta entro lo scomparto */
+.bookcase[data-bands] .bc-books > * {
+  max-width: var(--book-max-w, none);
+  justify-self: center;
+  width: 100%;
+}
+/* Classico fotografato intero: l'interno ricomposto. Sotto la cornice il pezzo della foto, poi il
+   fondo ripetuto; i ripiani, tutti uguali ed equidistanti, sono la stessa mensola della foto
+   posata sotto ogni fila di libri */
+.bookcase[data-whole][data-bands] .bc-interior {
+  background-image: var(--pb-alto), var(--pb-back);
+  background-repeat: no-repeat, repeat-y;
+  background-size:
+    100% auto,
+    100% calc(var(--pb-backh) * var(--u));
+  background-position:
+    0 0,
+    0 0;
+  background-attachment: local, local;
+}
+.bookcase[data-whole][data-bands] .bc-row,
+.bookcase[data-whole][data-bands] .bc-row:first-child {
+  height: calc(var(--pb-p) * var(--u));
+}
+.bookcase[data-whole][data-bands] .bc-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - var(--pb-stand) * var(--u));
+  height: calc(var(--pb-sh) * var(--u));
+  background: var(--pb-shelf) top / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+/* PDF: risultati della ricerca sopra la pagina; barra di evidenziazione/correzione */
+.pdf-marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pdf-mark {
+  position: absolute;
+  border-radius: 2px;
+  background: oklch(0.82 0.17 85 / 0.45);
+  outline: 2px solid oklch(0.7 0.18 60 / 0.8);
+  mix-blend-mode: multiply;
+}
+.pdf-tools-bar {
+  background: var(--popover, #fff);
+  color: var(--popover-foreground, #222);
+}
+
+/* PDF adattato allo schermo: dove la pagina non arriva ai bordi continua la sua carta, senza ombra */
+.pdf-fill {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+[data-fill] .pdf-page {
+  box-shadow: none;
+}
+
+/* PDF: colore della carta. Chiara: la pagina moltiplicata sul colore (il bianco diventa la carta,
+   il nero resta nero). Scura: la pagina invertita e schiarita sul colore (il bianco diventa la
+   carta scura, il testo chiaro). Anche il bordo della pagina e lo spazio intorno (adatta allo
+   schermo) prendono la carta: niente strisce bianche */
+.reader[data-pdf-paper="white"] .pdf-page {
+  background: #fff;
+}
+.reader:is([data-pdf-paper="light"], [data-pdf-paper="dark"]) :is(.pdf-page, [data-fill]) {
+  background: var(--pdf-paper);
+}
+.reader[data-pdf-paper="light"] :is(.pdf-page canvas, .pdf-fill) {
+  mix-blend-mode: multiply;
+}
+.reader[data-pdf-paper="dark"] :is(.pdf-page canvas, .pdf-fill) {
+  filter: invert(1) hue-rotate(180deg) brightness(0.92);
+  mix-blend-mode: screen;
+}
+.reader[data-pdf-paper="dark"] .pdf-page::after {
+  display: none;
+}

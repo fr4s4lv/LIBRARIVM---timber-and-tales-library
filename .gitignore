@@ -30,3 +30,19 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# App mobile
+www
+public/pdfjs
+
+# Librarium per Windows
+desktop-app/
+dist-windows/
+dist-mac/
+dist-ios/
+
+# Pacchetti di aggiornamento e file generati
+*_aggiornamento/
+ios/App/App/public
+ios/App/App/capacitor.config.json
+ios/App/App/config.xml

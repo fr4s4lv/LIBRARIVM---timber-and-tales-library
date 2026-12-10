@@ -1,7 +1,7 @@
-import { t } from "@/lib/i18n";
-import type { MessageKey } from "@/lib/i18n/it";
+import { t as translateNow, type Key } from "@/lib/i18n";
+
 export type Engine = "foliate" | "pdf" | "convert";
-export type ConvertKind = "txt" | "md" | "html" | "docx" | "rtf";
+export type ConvertKind = "txt" | "md" | "html" | "docx" | "rtf" | "odt";
 
 export interface SupportedFormat {
   supported: true;
@@ -41,21 +41,23 @@ const TABLE: Record<string, Omit<SupportedFormat, "supported" | "ext">> = {
   xhtml: { label: "XHTML", engine: "convert", convert: "html" },
   docx: { label: "Word", engine: "convert", convert: "docx" },
   rtf: { label: "RTF", engine: "convert", convert: "rtf" },
+  odt: { label: "OpenDocument", engine: "convert", convert: "odt" },
 };
 
-const UNSUPPORTED: Record<string, MessageKey> = {
-  kfx: "import.kfx",
-  azw4: "import.azw4",
-  cbr: "import.cbr",
-  cb7: "import.cb7",
-  djvu: "import.djvu",
-  lit: "import.lit",
-  lrf: "import.lrf",
-  doc: "import.doc",
-  pages: "import.pages",
-  ibooks: "import.ibooks",
-  acsm: "import.acsm",
-};
+/** Formats we know about but cannot open; the explanation is looked up in the dictionary when needed. */
+const UNSUPPORTED = new Set([
+  "kfx",
+  "azw4",
+  "cbr",
+  "cb7",
+  "djvu",
+  "lit",
+  "lrf",
+  "doc",
+  "pages",
+  "ibooks",
+  "acsm",
+]);
 
 /** Ordered so that multi-part extensions win ("book.fb2.zip" → fb2.zip). */
 const MULTI_EXT = ["kepub.epub", "fb2.zip"];
@@ -71,12 +73,12 @@ export function detectFormat(fileName: string): FormatInfo {
   const ext = extensionOf(fileName);
   const known = TABLE[ext];
   if (known) return { supported: true, ext, ...known };
-  const reasonKey = UNSUPPORTED[ext];
-  if (reasonKey) return { supported: false, ext, reason: t(reasonKey) };
+  if (UNSUPPORTED.has(ext))
+    return { supported: false, ext, reason: translateNow(`err.fmt.${ext}` as Key) };
   return {
     supported: false,
     ext,
-    reason: ext ? t("import.unknownExt", { ext }) : t("import.noExt"),
+    reason: ext ? translateNow("err.unknownFmt", { ext }) : translateNow("err.noExt"),
   };
 }
 
@@ -97,6 +99,7 @@ export const SUPPORTED_LABELS = [
   "HTML",
   "Word (DOCX)",
   "RTF",
+  "ODT",
 ];
 
 /** Name under which the reader engine expects the stored file. */
@@ -104,6 +107,7 @@ export function storedFileName(format: SupportedFormat): string {
   if (format.engine === "convert") return "book.epub";
   if (format.engine === "pdf") return "book.pdf";
   if (format.ext === "fb2.zip" || format.ext === "fbz") return "book.fbz";
-  if (format.ext === "kepub" || format.ext === "kepub.epub" || format.ext === "epub3") return "book.epub";
+  if (format.ext === "kepub" || format.ext === "kepub.epub" || format.ext === "epub3")
+    return "book.epub";
   return `book.${format.ext}`;
 }

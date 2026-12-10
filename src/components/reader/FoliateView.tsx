@@ -1,20 +1,27 @@
 import { useEffect, useRef } from "react";
+import { t as translateNow } from "@/lib/i18n";
+import { fontStack, marginAttrs, WEB_FONTS_URL, type ReaderMargin } from "@/lib/reader-options";
+import { getSettingsSnapshot } from "@/lib/settings";
+import { trackSwipe } from "@/lib/swipe";
+import { readAloud } from "@/lib/tts/controller";
+import { createFoliateSpeech, type TtsView } from "@/lib/tts/foliate-speech";
+import type { SpeechSource } from "@/lib/tts/types";
 import { readerColors, type EngineProps, type ReaderPrefs, type TocEntry } from "./types";
-
-const FONT_STACK: Record<Exclude<ReaderPrefs["font"], "original">, string> = {
-  literata: "'Literata', Georgia, serif",
-  cormorant: "'Cormorant Garamond', Georgia, serif",
-  sans: "'Karla', system-ui, sans-serif",
-};
 
 function buildCss(prefs: ReaderPrefs) {
   const c = readerColors(prefs.theme);
-  const font = prefs.font !== "original" ? FONT_STACK[prefs.font] : null;
+  const font = fontStack(prefs.font);
+  // many ebooks add their own padding on top of the page margins: top and bottom are always
+  // handled by the reader's margin setting, the sides too except with the widest margins
+  const trimSides =
+    prefs.margin === "wide" ? "" : "padding-left: 0 !important; padding-right: 0 !important;";
+  const trim = `body { ${trimSides} padding-top: 0 !important; padding-bottom: 0 !important; }`;
   return `
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap');
+@import url('${WEB_FONTS_URL}');
 @namespace epub "http://www.idpf.org/2007/ops";
 html { color-scheme: ${c.dark ? "dark" : "light"}; font-size: ${prefs.fontScale}% !important; }
 html, body { background: ${c.bg} !important; color: ${c.fg} !important; }
+${trim}
 ${prefs.theme !== "paper" ? `body *:not(img):not(svg):not(svg *) { color: inherit !important; background-color: transparent !important; }` : ""}
 ${font ? `body, body p, body div, body span, body li, body blockquote, body td, body h1, body h2, body h3, body h4, body h5, body h6 { font-family: ${font} !important; }` : ""}
 p, li, blockquote, dd {
@@ -25,6 +32,7 @@ p, li, blockquote, dd {
 }
 [align="left"] { text-align: left; } [align="right"] { text-align: right; } [align="center"] { text-align: center; }
 a:link, a:visited { color: ${c.link} !important; }
+::highlight(foliate-tts) { background-color: color-mix(in srgb, ${c.link} 32%, transparent); color: inherit; }
 img, svg, video { max-width: 100%; }
 ${c.dark ? "img { filter: brightness(0.88); }" : ""}
 pre { white-space: pre-wrap !important; }
@@ -56,6 +64,23 @@ function mapToc(items: FoliateTocItem[] | undefined): TocEntry[] {
   }));
 }
 
+/** Sets side, top and bottom margins on foliate's paginator (top/bottom follow the reading height). */
+function applyMargins(renderer: HTMLElement, margin: ReaderMargin, area: HTMLElement | null) {
+  const width = area?.clientWidth || window.innerWidth;
+  const height = area?.clientHeight || window.innerHeight;
+  const m = marginAttrs(margin, width, height);
+  const set = (name: string, value: string) => {
+    if (renderer.getAttribute(name) !== value) renderer.setAttribute(name, value);
+  };
+  set("margin", m.margin);
+  set("gap", m.gap);
+  set("max-inline-size", m.maxInline);
+  return m.margin;
+}
+
+/** the page margins, known to the book's CSS too (a diary rules its pages down to the bottom one) */
+const pageVars = (block: string) => `:root { --page-block: ${block}; }`;
+
 export default function FoliateView(props: EngineProps) {
   const { blob, fileName, initial, prefs, handleRef } = props;
   const host = useRef<HTMLDivElement>(null);
@@ -64,10 +89,12 @@ export default function FoliateView(props: EngineProps) {
   cb.current = props;
   const prefsRef = useRef(prefs);
   prefsRef.current = prefs;
+  const block = useRef("0px");
 
   useEffect(() => {
     let disposed = false;
     let view: FoliateViewEl | null = null;
+    let speech: SpeechSource | undefined;
     const onKey = (e: KeyboardEvent) => {
       if (!view) return;
       if (e.key === "ArrowLeft") view.goLeft();
@@ -88,6 +115,15 @@ export default function FoliateView(props: EngineProps) {
         view.addEventListener("load", (e: Event) => {
           const { doc } = (e as CustomEvent<{ doc: Document }>).detail;
           doc.addEventListener("keydown", onKey);
+          trackSwipe(
+            doc,
+            (dir) => cb.current.onSwipe?.(dir),
+            () => prefsRef.current.swipe && prefsRef.current.flow !== "scrolled",
+            () => {
+              const sel = doc.getSelection();
+              return !!sel && !sel.isCollapsed;
+            },
+          );
           doc.addEventListener("click", (ev: MouseEvent) => {
             if ((ev.target as Element | null)?.closest?.("a[href]")) return;
             const sel = doc.getSelection();
@@ -131,23 +167,27 @@ export default function FoliateView(props: EngineProps) {
         const r = view.renderer;
         r.setAttribute("flow", view.isFixedLayout ? "paginated" : prefsRef.current.flow);
         r.setAttribute("animated", "");
-        r.setAttribute("margin", "56px");
-        r.setAttribute("gap", "6%");
-        r.setAttribute("max-inline-size", "680px");
-        r.setAttribute("max-column-count", "2");
-        r.setStyles?.(buildCss(prefsRef.current));
+        block.current = applyMargins(r, prefsRef.current.margin, host.current);
+        r.setAttribute("max-column-count", prefsRef.current.spread === false ? "1" : "2");
+        r.setStyles?.(buildCss(prefsRef.current) + pageVars(block.current));
 
+        speech = createFoliateSpeech(view as unknown as TtsView, {
+          skipNotes: () => getSettingsSnapshot().tts.skipNotes,
+        });
         handleRef.current = {
+          speech,
           next: () => view?.goRight(),
           prev: () => view?.goLeft(),
           goTo: (t) => void view?.goTo(t),
           goToFraction: (f) => void view?.goToFraction(f),
-          excerpt: async () => (view?.lastLocation?.range?.toString() ?? "").replace(/\s+/g, " ").trim().slice(0, 160),
+          excerpt: async () =>
+            (view?.lastLocation?.range?.toString() ?? "").replace(/\s+/g, " ").trim().slice(0, 160),
         };
         cb.current.onReady({ toc: mapToc(view.book.toc), fixedLayout: view.isFixedLayout });
         window.addEventListener("keydown", onKey);
 
-        let start = initial?.cfi;
+        // a diary page just written, or where the reading stopped
+        let start = initial?.href ?? initial?.cfi;
         try {
           await view.init({ lastLocation: start, showTextStart: !start });
         } catch {
@@ -156,13 +196,14 @@ export default function FoliateView(props: EngineProps) {
         }
       } catch (err) {
         console.error(err);
-        cb.current.onError("Non è stato possibile aprire questo libro. Il file potrebbe essere danneggiato.");
+        cb.current.onError(translateNow("reader.errOpenBook"));
       }
     })();
 
     return () => {
       disposed = true;
       window.removeEventListener("keydown", onKey);
+      if (speech) readAloud.detach(speech);
       handleRef.current = null;
       try {
         view?.close();
@@ -182,8 +223,37 @@ export default function FoliateView(props: EngineProps) {
     if (!view.isFixedLayout && view.renderer.getAttribute("flow") !== prefs.flow) {
       view.renderer.setAttribute("flow", prefs.flow);
     }
-    view.renderer.setStyles?.(buildCss(prefs));
+    block.current = applyMargins(view.renderer, prefs.margin, host.current);
+    // one page or two side by side in landscape
+    const cols = prefs.spread === false ? "1" : "2";
+    if (view.renderer.getAttribute("max-column-count") !== cols)
+      view.renderer.setAttribute("max-column-count", cols);
+    view.renderer.setStyles?.(buildCss(prefs) + pageVars(block.current));
   }, [prefs]);
+
+  // top and bottom margins depend on the page size: follow rotation and window resizes
+  useEffect(() => {
+    const el = host.current;
+    if (!el) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const ro = new ResizeObserver(() => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const view = viewRef.current;
+        if (!view?.renderer) return;
+        const m = applyMargins(view.renderer, prefsRef.current.margin, el);
+        if (m !== block.current) {
+          block.current = m;
+          view.renderer.setStyles?.(buildCss(prefsRef.current) + pageVars(m));
+        }
+      }, 120);
+    });
+    ro.observe(el);
+    return () => {
+      clearTimeout(timer);
+      ro.disconnect();
+    };
+  }, []);
 
   return <div ref={host} className="absolute inset-0" />;
 }

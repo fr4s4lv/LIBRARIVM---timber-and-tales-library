@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { BOOKS_PER_SHELF_RANGE, clampBooksPerShelf, deviceClassFor, toShelfRows } from "@/lib/bookcase/shelf";
-import { finishLabelKey, getStyle } from "@/lib/bookcase/catalog";
-import { translate } from "@/lib/i18n";
+import {
+  BOOKS_PER_SHELF_RANGE,
+  clampBooksPerShelf,
+  deviceClassFor,
+  toShelfRows,
+} from "@/lib/bookcase/shelf";
+import { getStyle, migrateVariantId } from "@/lib/bookcase/catalog";
 import { detectFormat } from "@/lib/library/formats";
 
 describe("books per shelf", () => {
@@ -26,36 +30,87 @@ describe("books per shelf", () => {
 });
 
 describe("bookcase styles", () => {
+  // the new versions of some woods sit beside the old ones for a while, to compare them
+  const trial = <T extends { id: string }>(list: T[]) =>
+    list.filter((f) => !/-nuov[oa]$/.test(f.id));
+
   it("offers the requested woods for classic and antique", () => {
-    const woods = ["Noce", "Wengé", "Mogano rosso", "Ciliegio", "Rovere", "Faggio", "Betulla", "Palissandro", "Castagno"];
-    const label = (id: string) => translate("it", finishLabelKey(id));
-    expect(getStyle("classico").finishes.map((f) => label(f.id))).toEqual(woods);
-    expect(getStyle("antico").finishes.map((f) => label(f.id))).toEqual(woods);
+    const woods = [
+      "Noce",
+      "Wengé",
+      "Mogano rosso",
+      "Ciliegio",
+      "Rovere",
+      "Castagno",
+      "Betulla",
+      "Palissandro",
+      "Ebano",
+      "Pino",
+      "Frassino",
+      "Mogano scuro",
+      "Faggio",
+      "Ulivo",
+      "Radica",
+    ];
+    expect(trial(getStyle("classico").finishes).map((f) => f.label)).toEqual(woods);
+    expect(trial(getStyle("antico").finishes).map((f) => f.label)).toEqual(woods);
   });
 
   it("offers the requested tints for modern", () => {
-    expect(getStyle("moderno").finishes.map((f) => translate("it", finishLabelKey(f.id)))).toEqual([
+    expect(getStyle("moderno").finishes.map((f) => f.label)).toEqual([
       "Tortora",
       "Bianco",
       "Grigio chiaro",
       "Grigio scuro",
       "Ocra",
       "Legno moderno",
+      "Verde salvia",
+      "Blu petrolio",
+      "Frassino",
+      "Blu notte",
+      "Rosa cipria",
+      "Rovere grigio",
+      "Terracotta",
+      "Verde bosco",
+      "Rovere miele",
     ]);
   });
-});
 
-describe("classic variants", () => {
-  it("has Renaissance, Baroque and Liberty and no pediment variant", () => {
-    const ids = getStyle("classico").variants.map((v) => v.id);
-    expect(ids).toEqual(expect.arrayContaining(["rinascimentale", "barocco", "liberty"]));
-    expect(ids).not.toContain("frontone");
+  it("offers fifteen woods for classic and antique and fifteen finishes for modern", () => {
+    for (const id of ["classico", "antico"] as const)
+      expect(trial(getStyle(id).finishes)).toHaveLength(15);
+    expect(getStyle("moderno").finishes).toHaveLength(15);
+  });
+
+  it("has at least eight variants for every style, each with its own id", () => {
+    for (const id of ["classico", "antico", "moderno"] as const) {
+      const ids = getStyle(id).variants.map((v) => v.id);
+      expect(ids.length).toBeGreaterThanOrEqual(8);
+      expect(new Set(ids).size).toBe(ids.length);
+    }
+  });
+
+  it("carries a saved classical choice over to the renamed variants", () => {
+    expect(migrateVariantId("classico", "barocco")).toBe("dorato");
+    expect(migrateVariantId("classico", "dorato")).toBe("ionico-dorato");
+    expect(migrateVariantId("classico", "ionico")).toBe("ionico");
+    expect(migrateVariantId("antico", "tortile")).toBe("tortile");
   });
 });
 
 describe("ebook formats", () => {
   it("opens common ebook formats", () => {
-    for (const name of ["a.epub", "a.mobi", "a.azw3", "a.fb2", "a.fb2.zip", "a.cbz", "a.pdf", "a.txt", "a.docx"]) {
+    for (const name of [
+      "a.epub",
+      "a.mobi",
+      "a.azw3",
+      "a.fb2",
+      "a.fb2.zip",
+      "a.cbz",
+      "a.pdf",
+      "a.txt",
+      "a.docx",
+    ]) {
       expect(detectFormat(name).supported).toBe(true);
     }
   });

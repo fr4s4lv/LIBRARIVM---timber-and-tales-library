@@ -1,45 +1,85 @@
-import { useCallback } from "react";
-import { getSettings, useSettings } from "@/lib/settings";
-import { it, type Dict, type MessageKey } from "./it";
-import { LANG_LOCALE, type Lang } from "./languages";
-import { en } from "./locales/en";
-import { fr } from "./locales/fr";
-import { de } from "./locales/de";
-import { es } from "./locales/es";
-import { pt } from "./locales/pt";
-import { nl } from "./locales/nl";
-import { sv } from "./locales/sv";
-import { ru } from "./locales/ru";
-import { zh } from "./locales/zh";
-import { ja } from "./locales/ja";
+import { useMemo } from "react";
+import { getSettingsSnapshot, useSettings } from "@/lib/settings";
+import { da } from "./da";
+import { de } from "./de";
+import { el } from "./el";
+import { en } from "./en";
+import { es } from "./es";
+import { fr } from "./fr";
+import { isLang, localeOf, type Lang } from "./languages";
+import { it } from "./it";
+import { nl } from "./nl";
+import { pl } from "./pl";
+import { pt } from "./pt";
+import { ro } from "./ro";
+import { ru } from "./ru";
+import { sv } from "./sv";
+import { zh } from "./zh";
 
-export type { MessageKey } from "./it";
+export { LANGUAGES, localeOf, type Lang } from "./languages";
 
-const DICTS: Record<Lang, Partial<Dict>> = { it, en, fr, de, es, pt, nl, sv, ru, zh, ja };
+export type Key = keyof typeof it;
+export type Params = Record<string, string | number>;
 
-export type Vars = Record<string, string | number>;
+const DICTS: Record<Lang, Record<string, string>> = {
+  it,
+  en,
+  fr,
+  de,
+  es,
+  nl,
+  pt,
+  sv,
+  da,
+  pl,
+  ro,
+  el,
+  zh,
+  ru,
+};
 
-export function translate(lang: Lang, key: MessageKey, vars?: Vars): string {
-  const raw = DICTS[lang]?.[key] ?? it[key] ?? key;
-  if (!vars) return raw;
-  return raw.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
+function fmt(s: string, params?: Params) {
+  return params ? s.replace(/\{(\w+)\}/g, (_, k: string) => String(params[k] ?? `{${k}}`)) : s;
 }
 
-/** Non-reactive: for toasts, errors and code outside React. */
-export function t(key: MessageKey, vars?: Vars): string {
-  return translate(getSettings().language, key, vars);
+export function translate(lang: Lang, key: string, params?: Params): string {
+  const l = isLang(lang) ? lang : "it";
+  const s = DICTS[l][key] ?? DICTS.en[key] ?? DICTS.it[key] ?? key;
+  return fmt(s, params);
 }
 
-/** Reactive translator: components re-render when the language changes. */
+export function translatePlural(lang: Lang, key: string, n: number, params?: Params): string {
+  const l = isLang(lang) ? lang : "it";
+  let rule = "other";
+  try {
+    rule = new Intl.PluralRules(localeOf(l)).select(n);
+  } catch {
+    /* keep "other" */
+  }
+  const dict = DICTS[l];
+  const k = dict[`${key}.${rule}`] !== undefined ? `${key}.${rule}` : `${key}.other`;
+  return translate(l, k, { n, ...params });
+}
+
+/** Translation helpers bound to the language chosen in the options. */
 export function useT() {
-  const lang = useSettings().language;
-  return useCallback((key: MessageKey, vars?: Vars) => translate(lang, key, vars), [lang]);
+  const { language } = useSettings();
+  return useMemo(
+    () => ({
+      language,
+      t: (key: Key, params?: Params) => translate(language, key, params),
+      /** dynamic key (e.g. `cat.finish.${id}`) */
+      td: (key: string, params?: Params) => translate(language, key, params),
+      tn: (key: string, n: number, params?: Params) => translatePlural(language, key, n, params),
+    }),
+    [language],
+  );
 }
 
-export function useLocale(): string {
-  return LANG_LOCALE[useSettings().language];
+/** Same helpers outside React components (import messages, toasts…). */
+export function t(key: Key, params?: Params): string {
+  return translate(getSettingsSnapshot().language, key, params);
 }
-
-export function currentLocale(): string {
-  return LANG_LOCALE[getSettings().language];
+export function tn(key: string, n: number, params?: Params): string {
+  return translatePlural(getSettingsSnapshot().language, key, n, params);
 }

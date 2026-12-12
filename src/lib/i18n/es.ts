@@ -363,7 +363,7 @@ export const es: Record<string, string> = {
   "tts.reading": "Leyendo en voz alta",
   "vault.back": "Salir",
   "vault.bioHint":
-    "Desactivado, solo la contraseña los abre: nadie puede obligarte a desbloquear con la cara.",
+    "Desactivado: solo se accede con la contraseña, para no tener que desbloquear con {bio}.",
   "vault.bioUnavailable": "Face ID no está disponible en este dispositivo.",
   "vault.cancel": "Cancelar",
   "vault.changePassword": "Cambiar contraseña",
@@ -436,24 +436,24 @@ export const es: Record<string, string> = {
   "vault.syncToggle": "Sincronizar los libros ocultos",
   "vault.syncNeedsFolder": "Primero vincula la carpeta compartida (Opciones → Sincronización).",
   "vault.syncHint":
-    "Los libros ocultos se copian en la carpeta compartida cifrados y mezclados con archivos señuelo: quien la vea no puede leerlos ni saber si existen. Se sincronizan mientras esta sección está abierta. En otro dispositivo basta con abrir «Libros ocultos» con la misma contraseña.",
+    "Los libros ocultos se cifran y se copian en la carpeta compartida junto con archivos señuelo: quien la abra no puede leerlos ni deducir que existen. La sincronización se hace mientras la sección está abierta.",
   "vault.syncConflict":
     "En este dispositivo los libros ocultos tienen una contraseña propia y no pueden unirse a los de la carpeta. Para unirlos: restablece aquí los libros ocultos (Opciones) y luego entra con la contraseña de los demás dispositivos.",
   "vault.cover": "Contraseña de cobertura",
   "vault.coverHint":
-    "Una segunda contraseña que abre otra sección, separada de esta, con los libros que decidas poner. Sirve si alguien insiste en ver tus libros ocultos: le das esa.",
+    "Añade una segunda contraseña que da acceso a una segunda sección oculta, ficticia.",
   "vault.coverActive": "Activa: abre otra sección, separada de esta.",
   "vault.coverCreate": "Crear contraseña de cobertura",
   "vault.coverDelete": "Eliminar contraseña de cobertura",
   "vault.coverDeleteConfirm":
     "¿Eliminar la contraseña de cobertura y los libros de su sección en este dispositivo?",
   "vault.coverCreated":
-    "Hecho. Sal y entra con la contraseña de cobertura para poner los libros de fachada («Añadir libros»).",
+    "Hecho. Para añadir libros a la segunda sección, salir y volver a entrar con la nueva contraseña («Añadir libros»).",
   "vault.passwordTaken": "Esta contraseña no se puede usar: elige otra.",
   "vault.coverFull": "No se pueden crear más secciones.",
   "vault.coverTitle": "Nueva contraseña de cobertura",
   "vault.coverDesc":
-    "Elige una contraseña distinta de esta. Abrirá una sección separada: pon libros inofensivos para mostrar si alguien insiste.",
+    "Elegir una contraseña distinta de esta: dará acceso a una segunda sección, separada.",
   "vault.addBooks": "Añadir libros",
   "vault.addBooksTitle": "Añadir a esta sección",
   "vault.addBooksDesc": "Los libros elegidos salen de la biblioteca y se cifran aquí.",
@@ -478,7 +478,7 @@ export const es: Record<string, string> = {
   "vault.goBack": "Atrás",
   "vault.sections": "Secciones",
   "vault.sectionsHint":
-    "Esta es la sección principal: desde aquí ves y gestionas todas las demás secciones de este dispositivo, incluso las creadas por otros con una contraseña que no conoces.",
+    "Esta es la sección principal: desde aquí se muestran y gestionan todas las secciones de este dispositivo, incluso las de contraseña desconocida.",
   "vault.sectionBorn": "Creada el {date}",
   "vault.sectionOld": "Creada antes",
   "vault.sectionBooks": "Libros: {n}",
@@ -491,10 +491,10 @@ export const es: Record<string, string> = {
   "vault.sectionWrong": "Contraseña incorrecta",
   "vault.sectionDelete": "Eliminar sección",
   "vault.sectionDeleteConfirm": "¿Eliminar esta sección y sus libros de este dispositivo?",
-  "vault.makeMain": "Hacer esta la sección principal",
+  "vault.makeMain": "Establecer como principal",
   "vault.makeMainHint":
-    "La sección principal ve y gestiona todas las demás. Elígela una sola vez, desde tu sección real: no desde una sección de cobertura.",
-  "vault.makeMainConfirm": "¿Hacer esta la sección principal? No se podrá cambiar después.",
+    "La sección principal muestra y gestiona todas las demás. Elegirla una sola vez y solo desde la sección verdadera.",
+  "vault.makeMainConfirm": "¿Establecer esta como sección principal? No se podrá cambiar después.",
   "vault.mainSet": "Ahora esta es la sección principal",
   "vault.sectionCover": "Sección de cobertura",
   "vault.hideEnter": "Introduce la contraseña para ocultar «{title}».",
@@ -504,7 +504,7 @@ export const es: Record<string, string> = {
     "Servirá para ocultar los libros y volver a encontrarlos. También recibirás una clave de recuperación que debes guardar.",
   "vault.createHide": "Crear y ocultar",
   "vault.unlockHint":
-    "Introduce la contraseña, si ya la tienes, o añade libros ocultos: mantén pulsado un libro y elige «Ocultar».",
+    "Introducir la contraseña, si ya existe, o crear una nueva ocultando el primer libro.",
   "rs.spread": "Vista a dos páginas",
   "rs.spreadDesc": "En horizontal o en el ordenador",
   "reader.zoomIn": "Ampliar",
@@ -698,4 +698,7 @@ export const es: Record<string, string> = {
   "vault.hiddenMany": "{n} libros ocultos",
   "vault.unhiddenMany": "{n} libros de nuevo en la biblioteca",
   "vault.hideEnterMany": "Introducir la contraseña para ocultar {n} libros.",
+  "err.read": "No se pudo leer el archivo: volver a intentarlo.",
+  "err.pdfOpen": "No se pudo abrir el PDF en este momento: volver a intentarlo.",
+  "vault.mainTitle": "Sección principal",
 };

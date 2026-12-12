@@ -356,8 +356,7 @@ export const sv: Record<string, string> = {
   "tts.note": "Uppläsningen fortsätter medan appen är öppen; skärmen förblir på under lyssning.",
   "tts.reading": "Läses upp",
   "vault.back": "Lämna",
-  "vault.bioHint":
-    "Av: bara lösenordet öppnar dem – ingen kan tvinga dig att låsa upp med ansiktet.",
+  "vault.bioHint": "Av: åtkomst endast med lösenordet, så att upplåsning med {bio} inte behövs.",
   "vault.bioUnavailable": "Face ID är inte tillgängligt på den här enheten.",
   "vault.cancel": "Avbryt",
   "vault.changePassword": "Byt lösenord",
@@ -430,23 +429,21 @@ export const sv: Record<string, string> = {
   "vault.syncToggle": "Synkronisera dolda böcker",
   "vault.syncNeedsFolder": "Koppla först den delade mappen (Alternativ → Synkronisering).",
   "vault.syncHint":
-    "Dolda böcker kopieras krypterade till den delade mappen, blandade med lockfiler: den som ser den kan varken läsa dem eller se om de finns. De synkroniseras medan den här delen är öppen. På en annan enhet öppnar du bara ”Dolda böcker” med samma lösenord.",
+    "Dolda böcker krypteras och kopieras till den delade mappen tillsammans med lockfiler: den som öppnar den kan varken läsa dem eller dra slutsatsen att de finns. Synkroniseringen sker medan avsnittet är öppet.",
   "vault.syncConflict":
     "På den här enheten har de dolda böckerna ett eget lösenord och kan inte slås ihop med mappens. För att slå ihop dem: nollställ de dolda böckerna här (Alternativ) och öppna sedan med de andra enheternas lösenord.",
   "vault.cover": "Täcklösenord",
-  "vault.coverHint":
-    "Ett andra lösenord som öppnar en annan, separat del med de böcker du väljer att lägga där. Bra om någon envisas med att se dina dolda böcker: du ger dem det.",
+  "vault.coverHint": "Lägger till ett andra lösenord som öppnar ett andra, fiktivt dolt avsnitt.",
   "vault.coverActive": "På: det öppnar en annan, separat del.",
   "vault.coverCreate": "Skapa täcklösenord",
   "vault.coverDelete": "Radera täcklösenord",
   "vault.coverDeleteConfirm": "Radera täcklösenordet och böckerna i dess del på den här enheten?",
   "vault.coverCreated":
-    "Klart. Lämna och gå in med täcklösenordet för att lägga dit böckerna för syns skull (”Lägg till böcker”).",
+    "Klart. För att lägga till böcker i det andra avsnittet: stäng och öppna igen med det nya lösenordet (”Lägg till böcker”).",
   "vault.passwordTaken": "Det här lösenordet kan inte användas: välj ett annat.",
   "vault.coverFull": "Det går inte att skapa fler delar.",
   "vault.coverTitle": "Nytt täcklösenord",
-  "vault.coverDesc":
-    "Välj ett annat lösenord än det här. Det öppnar en separat del: lägg där harmlösa böcker att visa om någon envisas.",
+  "vault.coverDesc": "Välj ett annat lösenord än detta: det öppnar ett andra, separat avsnitt.",
   "vault.addBooks": "Lägg till böcker",
   "vault.addBooksTitle": "Lägg till i den här delen",
   "vault.addBooksDesc": "De valda böckerna lämnar biblioteket och krypteras här.",
@@ -471,7 +468,7 @@ export const sv: Record<string, string> = {
   "vault.goBack": "Tillbaka",
   "vault.sections": "Delar",
   "vault.sectionsHint":
-    "Det här är huvuddelen: härifrån ser och hanterar du alla andra delar på enheten, även de som andra skapat med ett lösenord du inte känner till.",
+    "Detta är huvudavsnittet: härifrån visas och hanteras alla avsnitt på enheten, även de med okänt lösenord.",
   "vault.sectionBorn": "Skapad {date}",
   "vault.sectionOld": "Skapad tidigare",
   "vault.sectionBooks": "Böcker: {n}",
@@ -484,10 +481,10 @@ export const sv: Record<string, string> = {
   "vault.sectionWrong": "Fel lösenord",
   "vault.sectionDelete": "Radera del",
   "vault.sectionDeleteConfirm": "Radera den här delen och dess böcker från enheten?",
-  "vault.makeMain": "Gör detta till huvuddelen",
+  "vault.makeMain": "Ange som huvudavsnitt",
   "vault.makeMainHint":
-    "Huvuddelen ser och hanterar alla andra. Välj den en gång, från din riktiga del: inte från en täckdel.",
-  "vault.makeMainConfirm": "Göra detta till huvuddelen? Det kan inte ändras senare.",
+    "Huvudavsnittet visar och hanterar alla andra. Välj det bara en gång och endast från det riktiga avsnittet.",
+  "vault.makeMainConfirm": "Ange detta som huvudavsnitt? Det går inte att ändra senare.",
   "vault.mainSet": "Detta är nu huvuddelen",
   "vault.sectionCover": "Täckdel",
   "vault.hideEnter": "Ange lösenordet för att dölja ”{title}”.",
@@ -497,7 +494,7 @@ export const sv: Record<string, string> = {
     "Med det döljer du böcker och hittar dem igen. Du får också en återställningsnyckel att spara.",
   "vault.createHide": "Skapa och dölj",
   "vault.unlockHint":
-    "Ange lösenordet om du redan har ett, eller lägg till dolda böcker: håll in en bok och välj ”Dölj”.",
+    "Ange lösenordet om det redan finns, eller skapa ett nytt genom att dölja den första boken.",
   "rs.spread": "Tvåsidesvy",
   "rs.spreadDesc": "I liggande läge eller på dator",
   "reader.zoomIn": "Zooma in",
@@ -690,4 +687,7 @@ export const sv: Record<string, string> = {
   "vault.hiddenMany": "{n} böcker dolda",
   "vault.unhiddenMany": "{n} böcker tillbaka i biblioteket",
   "vault.hideEnterMany": "Ange lösenordet för att dölja {n} böcker.",
+  "err.read": "Filen kunde inte läsas: försök igen.",
+  "err.pdfOpen": "PDF:en kunde inte öppnas just nu: försök igen.",
+  "vault.mainTitle": "Huvudavsnitt",
 };

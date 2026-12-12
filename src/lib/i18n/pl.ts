@@ -362,7 +362,8 @@ export const pl: Record<string, string> = {
     "Czytanie trwa, dopóki aplikacja jest otwarta; ekran pozostaje włączony podczas słuchania.",
   "tts.reading": "Czytanie na głos",
   "vault.back": "Wyjdź",
-  "vault.bioHint": "Wyłączone: otwiera je tylko hasło – nikt nie zmusi cię do odblokowania twarzą.",
+  "vault.bioHint":
+    "Wyłączone: dostęp tylko za pomocą hasła, bez konieczności odblokowywania przez {bio}.",
   "vault.bioUnavailable": "Face ID nie jest dostępne na tym urządzeniu.",
   "vault.cancel": "Anuluj",
   "vault.changePassword": "Zmień hasło",
@@ -435,23 +436,21 @@ export const pl: Record<string, string> = {
   "vault.syncToggle": "Synchronizuj ukryte książki",
   "vault.syncNeedsFolder": "Najpierw połącz folder wspólny (Opcje → Synchronizacja).",
   "vault.syncHint":
-    "Ukryte książki są kopiowane do folderu wspólnego zaszyfrowane i wymieszane z plikami-wabikami: kto go widzi, nie może ich przeczytać ani stwierdzić, czy istnieją. Synchronizują się, gdy ta sekcja jest otwarta. Na innym urządzeniu wystarczy otworzyć „Ukryte książki” tym samym hasłem.",
+    "Ukryte książki są szyfrowane i kopiowane do folderu współdzielonego razem z plikami-przynętami: kto go otworzy, nie może ich przeczytać ani wywnioskować, że istnieją. Synchronizacja odbywa się, gdy sekcja jest otwarta.",
   "vault.syncConflict":
     "Na tym urządzeniu ukryte książki mają osobne hasło i nie mogą połączyć się z tymi z folderu. Aby je połączyć: wyzeruj tu ukryte książki (Opcje), a potem wejdź hasłem z innych urządzeń.",
   "vault.cover": "Hasło-przykrywka",
-  "vault.coverHint":
-    "Drugie hasło, które otwiera inną, oddzielną sekcję z książkami, które tam umieścisz. Przydaje się, gdy ktoś nalega, by zobaczyć twoje ukryte książki: dajesz mu to hasło.",
+  "vault.coverHint": "Dodaje drugie hasło, które otwiera drugą, fikcyjną ukrytą sekcję.",
   "vault.coverActive": "Aktywne: otwiera inną, oddzielną sekcję.",
   "vault.coverCreate": "Utwórz hasło-przykrywkę",
   "vault.coverDelete": "Usuń hasło-przykrywkę",
   "vault.coverDeleteConfirm": "Usunąć hasło-przykrywkę i książki z jego sekcji na tym urządzeniu?",
   "vault.coverCreated":
-    "Gotowe. Wyjdź i wejdź hasłem-przykrywką, by dodać książki na pokaz („Dodaj książki”).",
+    "Gotowe. Aby dodać książki do drugiej sekcji, wyjdź i wejdź ponownie nowym hasłem („Dodaj książki”).",
   "vault.passwordTaken": "Tego hasła nie można użyć: wybierz inne.",
   "vault.coverFull": "Nie można utworzyć kolejnych sekcji.",
   "vault.coverTitle": "Nowe hasło-przykrywka",
-  "vault.coverDesc":
-    "Wybierz hasło inne niż to. Otworzy oddzielną sekcję: umieść w niej niewinne książki do pokazania, gdy ktoś nalega.",
+  "vault.coverDesc": "Wybierz hasło inne niż to: otworzy drugą, oddzielną sekcję.",
   "vault.addBooks": "Dodaj książki",
   "vault.addBooksTitle": "Dodaj do tej sekcji",
   "vault.addBooksDesc": "Wybrane książki opuszczają bibliotekę i są tu szyfrowane.",
@@ -476,7 +475,7 @@ export const pl: Record<string, string> = {
   "vault.goBack": "Wstecz",
   "vault.sections": "Sekcje",
   "vault.sectionsHint":
-    "To jest sekcja główna: stąd widzisz i zarządzasz wszystkimi innymi sekcjami na tym urządzeniu, także utworzonymi przez innych hasłem, którego nie znasz.",
+    "To jest sekcja główna: stąd wyświetla się i zarządza wszystkimi sekcjami na tym urządzeniu, także tymi z nieznanym hasłem.",
   "vault.sectionBorn": "Utworzona {date}",
   "vault.sectionOld": "Utworzona wcześniej",
   "vault.sectionBooks": "Książki: {n}",
@@ -489,10 +488,10 @@ export const pl: Record<string, string> = {
   "vault.sectionWrong": "Błędne hasło",
   "vault.sectionDelete": "Usuń sekcję",
   "vault.sectionDeleteConfirm": "Usunąć tę sekcję i jej książki z tego urządzenia?",
-  "vault.makeMain": "Ustaw jako sekcję główną",
+  "vault.makeMain": "Ustaw jako główną",
   "vault.makeMainHint":
-    "Sekcja główna widzi wszystkie inne i nimi zarządza. Wybierz ją raz, ze swojej prawdziwej sekcji, nie z sekcji-przykrywki.",
-  "vault.makeMainConfirm": "Ustawić tę sekcję jako główną? Nie można tego później zmienić.",
+    "Sekcja główna wyświetla i zarządza wszystkimi pozostałymi. Wybierz ją tylko raz i wyłącznie z prawdziwej sekcji.",
+  "vault.makeMainConfirm": "Ustawić tę sekcję jako główną? Nie będzie można tego później zmienić.",
   "vault.mainSet": "To jest teraz sekcja główna",
   "vault.sectionCover": "Sekcja-przykrywka",
   "vault.hideEnter": "Wpisz hasło, aby ukryć „{title}”.",
@@ -502,7 +501,7 @@ export const pl: Record<string, string> = {
     "Posłuży do ukrywania książek i ich odnajdywania. Otrzymasz też klucz odzyskiwania do zachowania.",
   "vault.createHide": "Utwórz i ukryj",
   "vault.unlockHint":
-    "Wpisz hasło, jeśli już je masz, albo dodaj ukryte książki: przytrzymaj książkę i wybierz „Ukryj”.",
+    "Wprowadź hasło, jeśli już istnieje, albo utwórz nowe, ukrywając pierwszą książkę.",
   "rs.spread": "Widok dwóch stron",
   "rs.spreadDesc": "W poziomie lub na komputerze",
   "reader.zoomIn": "Powiększ",
@@ -694,4 +693,7 @@ export const pl: Record<string, string> = {
   "vault.hiddenMany": "Ukryto książki: {n}",
   "vault.unhiddenMany": "Książki z powrotem w bibliotece: {n}",
   "vault.hideEnterMany": "Wprowadź hasło, aby ukryć książki ({n}).",
+  "err.read": "Nie udało się odczytać pliku: spróbuj ponownie.",
+  "err.pdfOpen": "Nie udało się teraz otworzyć pliku PDF: spróbuj ponownie.",
+  "vault.mainTitle": "Sekcja główna",
 };

@@ -359,7 +359,7 @@ export const en: Record<string, string> = {
   "tts.reading": "Reading aloud",
   "vault.back": "Leave",
   "vault.bioHint":
-    "Off, only the password opens them: nobody can force you to unlock with your face.",
+    "Off: access is allowed only with the password, so there is no need to unlock with {bio}.",
   "vault.bioUnavailable": "Face ID is not available on this device.",
   "vault.cancel": "Cancel",
   "vault.changePassword": "Change password",
@@ -432,24 +432,23 @@ export const en: Record<string, string> = {
   "vault.syncToggle": "Sync the hidden books",
   "vault.syncNeedsFolder": "First link the shared folder (Options → Synchronisation).",
   "vault.syncHint":
-    "Hidden books are copied to the shared folder encrypted and mixed with decoy files: whoever sees it can neither read them nor tell whether they exist. They synchronise while this section is open. On another device just open “Hidden books” with the same password.",
+    "Hidden books are encrypted and copied into the shared folder together with decoy files: anyone opening it can neither read them nor tell they exist. Syncing happens while the section is open.",
   "vault.syncConflict":
     "On this device the hidden books have a separate password and cannot join those of the folder. To join them: reset the hidden books here (Options), then enter with the password of the other devices.",
   "vault.cover": "Cover password",
-  "vault.coverHint":
-    "A second password that opens another section, separate from this one, with the books you choose to put in it. Useful if someone insists on seeing your hidden books: you give them that one.",
+  "vault.coverHint": "Adds a second password that opens a second, dummy hidden section.",
   "vault.coverActive": "On: it opens another section, separate from this one.",
   "vault.coverCreate": "Create cover password",
   "vault.coverDelete": "Delete cover password",
   "vault.coverDeleteConfirm":
     "Delete the cover password and the books of its section on this device?",
   "vault.coverCreated":
-    "Done. Leave and enter with the cover password to put the front books in it (“Add books”).",
+    "Done. To add books to the second section, leave and come back in with the new password (“Add books”).",
   "vault.passwordTaken": "This password cannot be used: choose another one.",
   "vault.coverFull": "No more sections can be created.",
   "vault.coverTitle": "New cover password",
   "vault.coverDesc":
-    "Choose a password different from this one. It will open a separate section: put harmless books in it to show if someone insists.",
+    "Choose a password different from this one: it will open a second, separate section.",
   "vault.addBooks": "Add books",
   "vault.addBooksTitle": "Add to this section",
   "vault.addBooksDesc": "The chosen books leave the library and are encrypted here.",
@@ -474,7 +473,7 @@ export const en: Record<string, string> = {
   "vault.goBack": "Back",
   "vault.sections": "Sections",
   "vault.sectionsHint":
-    "This is the main section: from here you see and manage every other section on this device, including those created by others with a password you do not know.",
+    "This is the main section: from here all sections on this device are shown and managed, including those with an unknown password.",
   "vault.sectionBorn": "Created on {date}",
   "vault.sectionOld": "Created earlier",
   "vault.sectionBooks": "Books: {n}",
@@ -487,10 +486,10 @@ export const en: Record<string, string> = {
   "vault.sectionWrong": "Wrong password",
   "vault.sectionDelete": "Delete section",
   "vault.sectionDeleteConfirm": "Delete this section and its books from this device?",
-  "vault.makeMain": "Make this the main section",
+  "vault.makeMain": "Set as main",
   "vault.makeMainHint":
-    "The main section sees and manages all the others. Choose it once, from your real section: not from a cover section.",
-  "vault.makeMainConfirm": "Make this the main section? It cannot be changed later.",
+    "The main section shows and manages all the others. Choose it only once, and only from the real section.",
+  "vault.makeMainConfirm": "Set this as the main section? It cannot be changed later.",
   "vault.mainSet": "This is now the main section",
   "vault.sectionCover": "Cover section",
   "vault.hideEnter": "Enter the password to hide “{title}”.",
@@ -500,7 +499,7 @@ export const en: Record<string, string> = {
     "You will use it to hide books and to find them again. You will also get a recovery key to keep.",
   "vault.createHide": "Create and hide",
   "vault.unlockHint":
-    "Enter the password, if you already have one, or add hidden books: press and hold a book and choose “Hide”.",
+    "Enter the password, if already set, or create a new one by hiding the first book.",
   "rs.spread": "Two-page view",
   "rs.spreadDesc": "In landscape or on a computer",
   "reader.zoomIn": "Zoom in",
@@ -691,4 +690,7 @@ export const en: Record<string, string> = {
   "vault.hiddenMany": "{n} books hidden",
   "vault.unhiddenMany": "{n} books back in the library",
   "vault.hideEnterMany": "Enter the password to hide {n} books.",
+  "err.read": "The file could not be read: please try again.",
+  "err.pdfOpen": "The PDF could not be opened right now: please try again.",
+  "vault.mainTitle": "Main section",
 };

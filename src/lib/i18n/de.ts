@@ -365,8 +365,7 @@ export const de: Record<string, string> = {
   "tts.note": "Das Vorlesen läuft, solange die App geöffnet ist; der Bildschirm bleibt dabei an.",
   "tts.reading": "Wird vorgelesen",
   "vault.back": "Verlassen",
-  "vault.bioHint":
-    "Aus: Nur das Passwort öffnet sie – niemand kann dich zwingen, mit dem Gesicht zu entsperren.",
+  "vault.bioHint": "Aus: Zugang nur mit Passwort, damit nicht mit {bio} entsperrt werden muss.",
   "vault.bioUnavailable": "Face ID ist auf diesem Gerät nicht verfügbar.",
   "vault.cancel": "Abbrechen",
   "vault.changePassword": "Passwort ändern",
@@ -442,24 +441,24 @@ export const de: Record<string, string> = {
   "vault.syncToggle": "Versteckte Bücher synchronisieren",
   "vault.syncNeedsFolder": "Verbinde zuerst den gemeinsamen Ordner (Optionen → Synchronisierung).",
   "vault.syncHint":
-    "Versteckte Bücher werden verschlüsselt und zwischen Täuschungsdateien in den gemeinsamen Ordner kopiert: Wer ihn sieht, kann sie weder lesen noch erkennen, ob es sie gibt. Sie werden synchronisiert, während dieser Bereich geöffnet ist. Auf einem anderen Gerät öffnest du einfach „Versteckte Bücher“ mit demselben Passwort.",
+    "Ausgeblendete Bücher werden verschlüsselt und zusammen mit Köderdateien in den geteilten Ordner kopiert: Wer ihn öffnet, kann sie weder lesen noch auf ihre Existenz schließen. Die Synchronisierung erfolgt, solange der Bereich geöffnet ist.",
   "vault.syncConflict":
     "Auf diesem Gerät haben die versteckten Bücher ein eigenes Passwort und können nicht mit denen des Ordners zusammengeführt werden. Dazu: versteckte Bücher hier zurücksetzen (Optionen) und dann mit dem Passwort der anderen Geräte öffnen.",
   "vault.cover": "Tarnpasswort",
   "vault.coverHint":
-    "Ein zweites Passwort, das einen anderen, von diesem getrennten Bereich öffnet – mit den Büchern, die du dort hineinlegst. Nützlich, wenn jemand darauf besteht, deine versteckten Bücher zu sehen: Du gibst ihm dieses.",
+    "Fügt ein zweites Passwort hinzu, das einen zweiten, fiktiven ausgeblendeten Bereich öffnet.",
   "vault.coverActive": "Aktiv: Es öffnet einen anderen, getrennten Bereich.",
   "vault.coverCreate": "Tarnpasswort erstellen",
   "vault.coverDelete": "Tarnpasswort löschen",
   "vault.coverDeleteConfirm":
     "Tarnpasswort und die Bücher seines Bereichs auf diesem Gerät löschen?",
   "vault.coverCreated":
-    "Erledigt. Verlasse den Bereich und öffne ihn mit dem Tarnpasswort, um die Vorzeigebücher hineinzulegen („Bücher hinzufügen“).",
+    "Fertig. Um Bücher in den zweiten Bereich zu legen, verlassen und mit dem neuen Passwort wieder öffnen („Bücher hinzufügen“).",
   "vault.passwordTaken": "Dieses Passwort kann nicht verwendet werden: Wähle ein anderes.",
   "vault.coverFull": "Es können keine weiteren Bereiche erstellt werden.",
   "vault.coverTitle": "Neues Tarnpasswort",
   "vault.coverDesc":
-    "Wähle ein anderes Passwort als dieses. Es öffnet einen getrennten Bereich: Lege harmlose Bücher hinein, die du zeigen kannst, wenn jemand darauf besteht.",
+    "Ein anderes Passwort als dieses wählen: Es öffnet einen zweiten, getrennten Bereich.",
   "vault.addBooks": "Bücher hinzufügen",
   "vault.addBooksTitle": "Zu diesem Bereich hinzufügen",
   "vault.addBooksDesc":
@@ -485,7 +484,7 @@ export const de: Record<string, string> = {
   "vault.goBack": "Zurück",
   "vault.sections": "Bereiche",
   "vault.sectionsHint":
-    "Dies ist der Hauptbereich: Von hier aus siehst und verwaltest du alle anderen Bereiche dieses Geräts, auch die, die andere mit einem dir unbekannten Passwort erstellt haben.",
+    "Dies ist der Hauptbereich: Von hier aus werden alle Bereiche dieses Geräts angezeigt und verwaltet, auch die mit unbekanntem Passwort.",
   "vault.sectionBorn": "Erstellt am {date}",
   "vault.sectionOld": "Früher erstellt",
   "vault.sectionBooks": "Bücher: {n}",
@@ -498,11 +497,11 @@ export const de: Record<string, string> = {
   "vault.sectionWrong": "Falsches Passwort",
   "vault.sectionDelete": "Bereich löschen",
   "vault.sectionDeleteConfirm": "Diesen Bereich und seine Bücher von diesem Gerät löschen?",
-  "vault.makeMain": "Zum Hauptbereich machen",
+  "vault.makeMain": "Als Hauptbereich festlegen",
   "vault.makeMainHint":
-    "Der Hauptbereich sieht und verwaltet alle anderen. Wähle ihn einmal, aus deinem echten Bereich – nicht aus einem Tarnbereich.",
+    "Der Hauptbereich zeigt und verwaltet alle anderen. Nur einmal und ausschließlich im echten Bereich wählen.",
   "vault.makeMainConfirm":
-    "Diesen Bereich zum Hauptbereich machen? Das lässt sich später nicht ändern.",
+    "Diesen Bereich als Hauptbereich festlegen? Das lässt sich später nicht ändern.",
   "vault.mainSet": "Dies ist jetzt der Hauptbereich",
   "vault.sectionCover": "Tarnbereich",
   "vault.hideEnter": "Gib das Passwort ein, um „{title}“ zu verstecken.",
@@ -512,7 +511,7 @@ export const de: Record<string, string> = {
     "Damit versteckst du Bücher und findest sie wieder. Du erhältst außerdem einen Wiederherstellungsschlüssel zum Aufbewahren.",
   "vault.createHide": "Erstellen und verstecken",
   "vault.unlockHint":
-    "Gib das Passwort ein, falls du schon eins hast, oder füge versteckte Bücher hinzu: Halte ein Buch gedrückt und wähle „Verstecken“.",
+    "Passwort eingeben, falls schon vorhanden, oder ein neues erstellen, indem das erste Buch ausgeblendet wird.",
   "rs.spread": "Doppelseitenansicht",
   "rs.spreadDesc": "Im Querformat oder am Computer",
   "reader.zoomIn": "Vergrößern",
@@ -707,4 +706,7 @@ export const de: Record<string, string> = {
   "vault.hiddenMany": "{n} Bücher ausgeblendet",
   "vault.unhiddenMany": "{n} Bücher wieder in der Bibliothek",
   "vault.hideEnterMany": "Passwort eingeben, um {n} Bücher auszublenden.",
+  "err.read": "Die Datei konnte nicht gelesen werden: erneut versuchen.",
+  "err.pdfOpen": "Das PDF konnte gerade nicht geöffnet werden: erneut versuchen.",
+  "vault.mainTitle": "Hauptbereich",
 };

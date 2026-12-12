@@ -360,7 +360,7 @@ export const pt: Record<string, string> = {
   "tts.reading": "Em leitura",
   "vault.back": "Sair",
   "vault.bioHint":
-    "Desligado, só a palavra-passe os abre: ninguém te pode obrigar a desbloquear com o rosto.",
+    "Desativado: o acesso só é possível com a palavra-passe, para não ter de desbloquear com {bio}.",
   "vault.bioUnavailable": "O Face ID não está disponível neste dispositivo.",
   "vault.cancel": "Cancelar",
   "vault.changePassword": "Alterar palavra-passe",
@@ -433,24 +433,24 @@ export const pt: Record<string, string> = {
   "vault.syncToggle": "Sincronizar os livros ocultos",
   "vault.syncNeedsFolder": "Primeiro liga a pasta partilhada (Opções → Sincronização).",
   "vault.syncHint":
-    "Os livros ocultos são copiados para a pasta partilhada cifrados e misturados com ficheiros isco: quem a vê não os consegue ler nem saber se existem. Sincronizam-se enquanto esta secção está aberta. Noutro dispositivo basta abrir «Livros ocultos» com a mesma palavra-passe.",
+    "Os livros ocultos são cifrados e copiados para a pasta partilhada juntamente com ficheiros isco: quem a abrir não os pode ler nem deduzir que existem. A sincronização acontece enquanto a secção está aberta.",
   "vault.syncConflict":
     "Neste dispositivo os livros ocultos têm uma palavra-passe própria e não se podem juntar aos da pasta. Para os juntar: repõe aqui os livros ocultos (Opções) e depois entra com a palavra-passe dos outros dispositivos.",
   "vault.cover": "Palavra-passe de cobertura",
   "vault.coverHint":
-    "Uma segunda palavra-passe que abre outra secção, separada desta, com os livros que decidires lá pôr. Serve se alguém insistir em ver os teus livros ocultos: dás-lhe essa.",
+    "Adiciona uma segunda palavra-passe que dá acesso a uma segunda secção oculta, fictícia.",
   "vault.coverActive": "Ativa: abre outra secção, separada desta.",
   "vault.coverCreate": "Criar palavra-passe de cobertura",
   "vault.coverDelete": "Eliminar palavra-passe de cobertura",
   "vault.coverDeleteConfirm":
     "Eliminar a palavra-passe de cobertura e os livros da sua secção neste dispositivo?",
   "vault.coverCreated":
-    "Feito. Sai e entra com a palavra-passe de cobertura para pôr lá os livros de fachada («Adicionar livros»).",
+    "Feito. Para adicionar livros à segunda secção, sair e voltar a entrar com a nova palavra-passe («Adicionar livros»).",
   "vault.passwordTaken": "Esta palavra-passe não pode ser usada: escolhe outra.",
   "vault.coverFull": "Não é possível criar mais secções.",
   "vault.coverTitle": "Nova palavra-passe de cobertura",
   "vault.coverDesc":
-    "Escolhe uma palavra-passe diferente desta. Abrirá uma secção separada: põe lá livros inofensivos para mostrar se alguém insistir.",
+    "Escolher uma palavra-passe diferente desta: dará acesso a uma segunda secção, separada.",
   "vault.addBooks": "Adicionar livros",
   "vault.addBooksTitle": "Adicionar a esta secção",
   "vault.addBooksDesc": "Os livros escolhidos saem da biblioteca e são cifrados aqui.",
@@ -475,7 +475,7 @@ export const pt: Record<string, string> = {
   "vault.goBack": "Voltar",
   "vault.sections": "Secções",
   "vault.sectionsHint":
-    "Esta é a secção principal: daqui vês e geres todas as outras secções deste dispositivo, mesmo as criadas por outros com uma palavra-passe que não conheces.",
+    "Esta é a secção principal: daqui mostram-se e gerem-se todas as secções deste dispositivo, mesmo as de palavra-passe desconhecida.",
   "vault.sectionBorn": "Criada a {date}",
   "vault.sectionOld": "Criada antes",
   "vault.sectionBooks": "Livros: {n}",
@@ -488,10 +488,10 @@ export const pt: Record<string, string> = {
   "vault.sectionWrong": "Palavra-passe errada",
   "vault.sectionDelete": "Eliminar secção",
   "vault.sectionDeleteConfirm": "Eliminar esta secção e os seus livros deste dispositivo?",
-  "vault.makeMain": "Tornar esta a secção principal",
+  "vault.makeMain": "Definir como principal",
   "vault.makeMainHint":
-    "A secção principal vê e gere todas as outras. Escolhe-a uma só vez, a partir da tua secção verdadeira: não a partir de uma secção de cobertura.",
-  "vault.makeMainConfirm": "Tornar esta a secção principal? Não poderá ser alterado depois.",
+    "A secção principal mostra e gere todas as outras. Escolher uma única vez e apenas a partir da secção verdadeira.",
+  "vault.makeMainConfirm": "Definir esta como secção principal? Não poderá ser alterado depois.",
   "vault.mainSet": "Esta é agora a secção principal",
   "vault.sectionCover": "Secção de cobertura",
   "vault.hideEnter": "Introduz a palavra-passe para ocultar «{title}».",
@@ -501,7 +501,7 @@ export const pt: Record<string, string> = {
     "Servirá para ocultar os livros e voltar a encontrá-los. Receberás também uma chave de recuperação para guardar.",
   "vault.createHide": "Criar e ocultar",
   "vault.unlockHint":
-    "Introduz a palavra-passe, se já a tiveres, ou adiciona livros ocultos: mantém premido um livro e escolhe «Ocultar».",
+    "Introduzir a palavra-passe, se já existir, ou criar uma nova ocultando o primeiro livro.",
   "rs.spread": "Vista de duas páginas",
   "rs.spreadDesc": "Na horizontal ou no computador",
   "reader.zoomIn": "Ampliar",
@@ -693,4 +693,7 @@ export const pt: Record<string, string> = {
   "vault.hiddenMany": "{n} livros ocultos",
   "vault.unhiddenMany": "{n} livros de novo na biblioteca",
   "vault.hideEnterMany": "Introduzir a palavra-passe para ocultar {n} livros.",
+  "err.read": "Não foi possível ler o ficheiro: tentar novamente.",
+  "err.pdfOpen": "Não foi possível abrir o PDF neste momento: tentar novamente.",
+  "vault.mainTitle": "Secção principal",
 };

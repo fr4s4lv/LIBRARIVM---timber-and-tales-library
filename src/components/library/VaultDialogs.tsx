@@ -740,7 +740,7 @@ function MakeMainBlock({ onDone }: { onDone: () => void }) {
   return (
     <div className="rounded-lg border border-primary/40 p-3">
       <p className="flex items-center gap-2 font-semibold">
-        <Crown className="size-4" /> {t("vault.makeMain")}
+        <Crown className="size-4" /> {t("vault.mainTitle")}
       </p>
       <p className="mt-1.5 text-xs text-muted-foreground">{t("vault.makeMainHint")}</p>
       <Button
@@ -754,7 +754,7 @@ function MakeMainBlock({ onDone }: { onDone: () => void }) {
           });
         }}
       >
-        <Crown className="size-4" /> {t("vault.makeMain")}
+        {t("vault.makeMain")}
       </Button>
     </div>
   );

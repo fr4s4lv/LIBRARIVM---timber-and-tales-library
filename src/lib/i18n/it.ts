@@ -362,7 +362,7 @@ export const it = {
   "tts.reading": "In lettura",
   "vault.back": "Esci",
   "vault.bioHint":
-    "Spento, si entra solo con la password: nessuno può costringere a sbloccare con il viso.",
+    "Disattivato: l'accesso è consentito solo con la password, così da evitare di dover sbloccare tramite {bio}.",
   "vault.bioUnavailable": "Face ID non è disponibile su questo dispositivo.",
   "vault.cancel": "Annulla",
   "vault.changePassword": "Cambia password",
@@ -384,7 +384,7 @@ export const it = {
   "vault.keyTitle": "Chiave di recupero",
   "vault.mismatch": "Le due password non coincidono",
   "vault.newKey": "Nuova chiave di recupero",
-  "vault.newKeyHint": "La chiave vecchia smetterà di funzionare.",
+  "vault.newKeyHint": "La vecchia chiave smetterà di funzionare.",
   "vault.newPassword": "Nuova password",
   "vault.next": "Avanti",
   "vault.password": "Password",
@@ -437,24 +437,24 @@ export const it = {
   "vault.syncToggle": "Sincronizza i libri nascosti",
   "vault.syncNeedsFolder": "Prima collegare la cartella condivisa (Opzioni → Sincronizzazione).",
   "vault.syncHint":
-    "I libri nascosti vengono copiati nella cartella condivisa cifrati e mescolati a file esca: chi la vede non può leggerli né capire se esistono. Si sincronizzano mentre questa sezione è aperta. Su un altro dispositivo basta aprire «Libri nascosti» con la stessa password.",
+    "I libri nascosti sono cifrati e copiati nella cartella condivisa insieme a file esca: chi vi accede non può leggerli né dedurne l'esistenza. La sincronizzazione avviene mentre la sezione è aperta.",
   "vault.syncConflict":
     "Su questo dispositivo i libri nascosti hanno una password creata a parte e non possono unirsi a quelli della cartella. Per unirli: azzerare i libri nascosti qui (Opzioni) e poi entrare con la password degli altri dispositivi.",
   "vault.cover": "Password di copertura",
   "vault.coverHint":
-    "Una seconda password che apre un'altra sezione, separata da questa, con i libri che si decide di metterci. Serve se qualcuno insiste per vedere i libri nascosti: basta dargli quella.",
+    "Aggiunge una seconda password che dà accesso a una seconda sezione nascosta, fittizia.",
   "vault.coverActive": "Attiva: apre un'altra sezione, separata da questa.",
   "vault.coverCreate": "Crea password di copertura",
   "vault.coverDelete": "Elimina password di copertura",
   "vault.coverDeleteConfirm":
     "Eliminare la password di copertura e i libri della sua sezione su questo dispositivo?",
   "vault.coverCreated":
-    "Fatto. Uscire ed entrare con la password di copertura per metterci i libri di facciata («Aggiungi libri»).",
+    "Fatto. Per aggiungere i libri alla seconda sezione, uscire ed entrare con la nuova password («Aggiungi libri»).",
   "vault.passwordTaken": "Questa password non può essere usata: sceglierne un'altra.",
   "vault.coverFull": "Non è possibile creare altre sezioni.",
   "vault.coverTitle": "Nuova password di copertura",
   "vault.coverDesc":
-    "Scegliere una password diversa da questa. Aprirà una sezione separata: metterci libri innocui da mostrare se qualcuno insiste.",
+    "Scegliere una password diversa da questa: darà accesso a una seconda sezione, separata.",
   "vault.addBooks": "Aggiungi libri",
   "vault.addBooksTitle": "Aggiungi a questa sezione",
   "vault.addBooksDesc": "I libri scelti lasciano la libreria e vengono cifrati qui.",
@@ -479,7 +479,7 @@ export const it = {
   "vault.goBack": "Indietro",
   "vault.sections": "Sezioni",
   "vault.sectionsHint":
-    "Questa è la sezione principale: da qui si vedono e si gestiscono tutte le altre sezioni di questo dispositivo, anche quelle create da altri con una password sconosciuta.",
+    "Questa è la sezione principale: da qui si visualizzano e si gestiscono tutte le sezioni di questo dispositivo, anche quelle con una password sconosciuta.",
   "vault.sectionBorn": "Creata il {date}",
   "vault.sectionOld": "Creata in precedenza",
   "vault.sectionBooks": "Libri: {n}",
@@ -492,10 +492,11 @@ export const it = {
   "vault.sectionWrong": "Password errata",
   "vault.sectionDelete": "Elimina sezione",
   "vault.sectionDeleteConfirm": "Eliminare questa sezione e i suoi libri da questo dispositivo?",
-  "vault.makeMain": "Rendi questa la sezione principale",
+  "vault.makeMain": "Imposta come principale",
   "vault.makeMainHint":
-    "La sezione principale vede e gestisce tutte le altre. Va scelta una volta sola, dalla propria sezione vera: non da una sezione di copertura.",
-  "vault.makeMainConfirm": "Rendere questa la sezione principale? Non si può cambiare in seguito.",
+    "La sezione principale visualizza e gestisce tutte le altre. Scegliere una sola volta ed esclusivamente dalla sezione vera.",
+  "vault.makeMainConfirm":
+    "Impostare questa come sezione principale? Non si potrà cambiare in seguito.",
   "vault.mainSet": "Questa è ora la sezione principale",
   "vault.sectionCover": "Sezione di copertura",
   "vault.hideEnter": "Inserire la password per nascondere «{title}».",
@@ -505,7 +506,7 @@ export const it = {
     "Servirà per nascondere i libri e per ritrovarli. Si riceverà anche una chiave di recupero da conservare.",
   "vault.createHide": "Crea e nascondi",
   "vault.unlockHint":
-    "Inserire la password, se già attiva, oppure aggiungere libri nascosti: tenere premuto su un libro e scegliere «Nascondi».",
+    "Inserire la password, se già attiva, oppure crearne una nuova nascondendo il primo libro.",
   "rs.spread": "Vista a due pagine",
   "rs.spreadDesc": "In modalità landscape o su computer",
   "reader.zoomIn": "Ingrandisci",
@@ -699,4 +700,7 @@ export const it = {
   "vault.hiddenMany": "{n} libri nascosti",
   "vault.unhiddenMany": "{n} libri di nuovo nella libreria",
   "vault.hideEnterMany": "Inserire la password per nascondere {n} libri.",
+  "err.read": "Non è stato possibile leggere il file: riprovare.",
+  "err.pdfOpen": "Non è stato possibile aprire il PDF in questo momento: riprovare.",
+  "vault.mainTitle": "Sezione principale",
 } as const;

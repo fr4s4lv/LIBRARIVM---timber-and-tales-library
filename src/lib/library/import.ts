@@ -98,7 +98,36 @@ function baseTitleOf(name: string) {
     .trim();
 }
 
-async function importOne(original: File): Promise<BookMeta> {
+/**
+ * The whole file read into memory, once, before anything else looks at it. On iPhone and iPad a
+ * file chosen from Files (above all from iCloud) can fail to read, or read short, the first time:
+ * a few more tries before giving up, and then a "could not read" message, not a "damaged" one.
+ */
+async function readWhole(file: File): Promise<File> {
+  let last: unknown;
+  for (let i = 0; i < 4; i++) {
+    try {
+      const buf = await file.arrayBuffer();
+      if (buf.byteLength === file.size && (buf.byteLength > 0 || file.size === 0))
+        return new File([buf], file.name, { type: file.type, lastModified: file.lastModified });
+      last = new Error(`short read ${buf.byteLength}/${file.size}`);
+    } catch (e) {
+      last = e;
+    }
+    await new Promise((r) => setTimeout(r, 400 * (i + 1)));
+  }
+  console.warn("file not readable", file.name, last);
+  throw new Error(translateNow("err.read"));
+}
+
+/** pdf.js says the file itself is broken (not a passing failure of the engine) */
+function pdfIsBroken(e: unknown): boolean {
+  const name = (e as { name?: string })?.name ?? "";
+  return /InvalidPDF|FormatError|MissingPDF/i.test(name);
+}
+
+async function importOne(given: File): Promise<BookMeta> {
+  const original = await readWhole(given);
   let file = original;
   let fmt = detectFormat(file.name);
   // the content tells what the file really is: wrong or missing extension, a ZIP with a book inside…
@@ -177,12 +206,19 @@ async function importOne(original: File): Promise<BookMeta> {
   } else {
     const { openPdf, renderPdfCover } = await import("./pdf");
     let pdf;
-    try {
-      pdf = await openPdf(file);
-    } catch (e) {
-      const msg = String((e as Error)?.message ?? e);
-      if (/password/i.test(msg)) throw new Error(translateNow("err.pdfPassword"));
-      throw new Error(translateNow("err.pdfCorrupt"));
+    // a failure that is not about the file (engine still loading, memory…) gets a second try
+    for (let attempt = 0; !pdf; attempt++) {
+      try {
+        pdf = await openPdf(file);
+      } catch (e) {
+        const msg = String((e as Error)?.message ?? e);
+        if (/password/i.test(msg) || (e as { name?: string })?.name === "PasswordException")
+          throw new Error(translateNow("err.pdfPassword"));
+        console.warn("PDF open failed", attempt, e);
+        if (pdfIsBroken(e)) throw new Error(translateNow("err.pdfCorrupt"));
+        if (attempt >= 1) throw new Error(translateNow("err.pdfOpen"));
+        await new Promise((r) => setTimeout(r, 600));
+      }
     }
     const meta = await pdf.getMetadata().catch(() => null);
     const info = (meta?.info ?? {}) as { Title?: string; Author?: string };

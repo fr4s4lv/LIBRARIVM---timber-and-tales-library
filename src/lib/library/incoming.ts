@@ -7,8 +7,22 @@ interface IncomingFile {
 }
 interface IncomingFilesPlugin {
   take(): Promise<{ files: IncomingFile[] }>;
+  pick(): Promise<{ count: number }>;
   discard(o: { path: string }): Promise<void>;
   addListener(event: "files", cb: () => void): Promise<PluginListenerHandle>;
+}
+
+/**
+ * "Importa libri" on iPhone and iPad: the system Files picker, without the photo library and the
+ * camera that a web file field adds. The chosen files arrive through the queue below.
+ * Returns false where there is no such picker (computer, browser): the web file field is used.
+ */
+export function pickBooksNative(): boolean {
+  if (Capacitor.getPlatform() !== "ios") return false;
+  void registerPlugin<IncomingFilesPlugin>("IncomingFiles")
+    .pick()
+    .catch((e) => console.warn("book picker", e));
+  return true;
 }
 
 /**

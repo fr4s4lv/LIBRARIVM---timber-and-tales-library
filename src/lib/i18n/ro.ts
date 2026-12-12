@@ -360,7 +360,7 @@ export const ro: Record<string, string> = {
   "tts.reading": "Se citește",
   "vault.back": "Ieși",
   "vault.bioHint":
-    "Oprit: doar parola le deschide – nimeni nu te poate obliga să deblochezi cu fața.",
+    "Dezactivat: accesul este permis doar cu parola, pentru a nu fi nevoie de deblocare cu {bio}.",
   "vault.bioUnavailable": "Face ID nu este disponibil pe acest dispozitiv.",
   "vault.cancel": "Anulează",
   "vault.changePassword": "Schimbă parola",
@@ -381,7 +381,7 @@ export const ro: Record<string, string> = {
   "vault.keyTitle": "Cheia ta de recuperare",
   "vault.mismatch": "Cele două parole nu coincid",
   "vault.newKey": "Cheie de recuperare nouă",
-  "vault.newKeyHint": "Cheia veche nu va mai funcționa.",
+  "vault.newKeyHint": "Vechea cheie nu va mai funcționa.",
   "vault.newPassword": "Parolă nouă",
   "vault.next": "Înainte",
   "vault.password": "Parolă",
@@ -433,24 +433,23 @@ export const ro: Record<string, string> = {
   "vault.syncToggle": "Sincronizează cărțile ascunse",
   "vault.syncNeedsFolder": "Mai întâi conectează dosarul comun (Opțiuni → Sincronizare).",
   "vault.syncHint":
-    "Cărțile ascunse sunt copiate în dosarul comun criptate și amestecate cu fișiere-momeală: cine îl vede nu le poate citi și nici afla dacă există. Se sincronizează cât timp această secțiune e deschisă. Pe alt dispozitiv deschizi pur și simplu „Cărți ascunse” cu aceeași parolă.",
+    "Cărțile ascunse sunt criptate și copiate în dosarul partajat împreună cu fișiere-momeală: cine îl deschide nu le poate citi și nici deduce că există. Sincronizarea are loc cât timp secțiunea este deschisă.",
   "vault.syncConflict":
     "Pe acest dispozitiv cărțile ascunse au o parolă separată și nu se pot uni cu cele din dosar. Pentru a le uni: resetează aici cărțile ascunse (Opțiuni), apoi intră cu parola celorlalte dispozitive.",
   "vault.cover": "Parolă de acoperire",
-  "vault.coverHint":
-    "O a doua parolă care deschide o altă secțiune, separată de aceasta, cu cărțile pe care alegi să le pui acolo. Utilă dacă cineva insistă să-ți vadă cărțile ascunse: îi dai pe aceasta.",
+  "vault.coverHint": "Adaugă o a doua parolă care dă acces la o a doua secțiune ascunsă, fictivă.",
   "vault.coverActive": "Activă: deschide o altă secțiune, separată.",
   "vault.coverCreate": "Creează parola de acoperire",
   "vault.coverDelete": "Șterge parola de acoperire",
   "vault.coverDeleteConfirm":
     "Ștergi parola de acoperire și cărțile secțiunii ei de pe acest dispozitiv?",
   "vault.coverCreated":
-    "Gata. Ieși și intră cu parola de acoperire ca să pui acolo cărțile de fațadă („Adaugă cărți”).",
+    "Gata. Pentru a adăuga cărți în a doua secțiune, ieșiți și intrați din nou cu noua parolă („Adaugă cărți”).",
   "vault.passwordTaken": "Această parolă nu poate fi folosită: alege alta.",
   "vault.coverFull": "Nu se mai pot crea secțiuni.",
   "vault.coverTitle": "Parolă de acoperire nouă",
   "vault.coverDesc":
-    "Alege o parolă diferită de aceasta. Va deschide o secțiune separată: pune acolo cărți inofensive de arătat dacă cineva insistă.",
+    "Alegeți o parolă diferită de aceasta: va da acces la o a doua secțiune, separată.",
   "vault.addBooks": "Adaugă cărți",
   "vault.addBooksTitle": "Adaugă în această secțiune",
   "vault.addBooksDesc": "Cărțile alese părăsesc biblioteca și sunt criptate aici.",
@@ -475,7 +474,7 @@ export const ro: Record<string, string> = {
   "vault.goBack": "Înapoi",
   "vault.sections": "Secțiuni",
   "vault.sectionsHint":
-    "Aceasta este secțiunea principală: de aici vezi și gestionezi toate celelalte secțiuni de pe acest dispozitiv, chiar și cele create de alții cu o parolă pe care nu o știi.",
+    "Aceasta este secțiunea principală: de aici se afișează și se gestionează toate secțiunile de pe acest dispozitiv, inclusiv cele cu parolă necunoscută.",
   "vault.sectionBorn": "Creată pe {date}",
   "vault.sectionOld": "Creată anterior",
   "vault.sectionBooks": "Cărți: {n}",
@@ -488,10 +487,10 @@ export const ro: Record<string, string> = {
   "vault.sectionWrong": "Parolă greșită",
   "vault.sectionDelete": "Șterge secțiunea",
   "vault.sectionDeleteConfirm": "Ștergi această secțiune și cărțile ei de pe acest dispozitiv?",
-  "vault.makeMain": "Fă din aceasta secțiunea principală",
+  "vault.makeMain": "Setează ca principală",
   "vault.makeMainHint":
-    "Secțiunea principală le vede și le gestionează pe toate celelalte. Alege-o o singură dată, din secțiunea ta adevărată, nu dintr-una de acoperire.",
-  "vault.makeMainConfirm": "Faci din aceasta secțiunea principală? Nu se mai poate schimba.",
+    "Secțiunea principală afișează și gestionează toate celelalte. Se alege o singură dată și doar din secțiunea adevărată.",
+  "vault.makeMainConfirm": "Setați această secțiune ca principală? Nu se va mai putea schimba.",
   "vault.mainSet": "Aceasta este acum secțiunea principală",
   "vault.sectionCover": "Secțiune de acoperire",
   "vault.hideEnter": "Introdu parola pentru a ascunde „{title}”.",
@@ -501,7 +500,7 @@ export const ro: Record<string, string> = {
     "Îți va servi ca să ascunzi cărțile și să le regăsești. Vei primi și o cheie de recuperare de păstrat.",
   "vault.createHide": "Creează și ascunde",
   "vault.unlockHint":
-    "Introdu parola, dacă ai deja una, sau adaugă cărți ascunse: ține apăsat pe o carte și alege „Ascunde”.",
+    "Introduceți parola, dacă există deja, sau creați una nouă ascunzând prima carte.",
   "rs.spread": "Vizualizare pe două pagini",
   "rs.spreadDesc": "Pe orizontală sau pe computer",
   "reader.zoomIn": "Mărește",
@@ -692,4 +691,7 @@ export const ro: Record<string, string> = {
   "vault.hiddenMany": "{n} cărți ascunse",
   "vault.unhiddenMany": "{n} cărți din nou în bibliotecă",
   "vault.hideEnterMany": "Introduceți parola pentru a ascunde {n} cărți.",
+  "err.read": "Fișierul nu a putut fi citit: reîncercați.",
+  "err.pdfOpen": "PDF-ul nu a putut fi deschis acum: reîncercați.",
+  "vault.mainTitle": "Secțiune principală",
 };

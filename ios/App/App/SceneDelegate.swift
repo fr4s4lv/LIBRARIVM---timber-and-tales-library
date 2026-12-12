@@ -590,7 +590,7 @@ enum IncomingFiles {
         return d
     }
 
-    static func receive(_ url: URL) {
+    static func receive(_ url: URL, notify: Bool = true) {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         let name = url.lastPathComponent
@@ -612,18 +612,21 @@ enum IncomingFiles {
         // "Copy to" leaves a copy in Documents/Inbox: it is ours, and no longer needed.
         if url.path.contains("/Documents/Inbox/") { try? FileManager.default.removeItem(at: url) }
         pending.append(["name": name, "path": dest.path])
-        IncomingFilesPlugin.current?.notifyListeners("files", data: [:])
+        if notify { IncomingFilesPlugin.current?.notifyListeners("files", data: [:]) }
     }
 }
 
 @objc(IncomingFilesPlugin)
-public class IncomingFilesPlugin: CAPPlugin, CAPBridgedPlugin {
+public class IncomingFilesPlugin: CAPPlugin, CAPBridgedPlugin, UIDocumentPickerDelegate {
     public let identifier = "IncomingFilesPlugin"
     public let jsName = "IncomingFiles"
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "take", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "discard", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "discard", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "pick", returnType: CAPPluginReturnPromise)
     ]
+
+    private var pickCall: CAPPluginCall?
 
     nonisolated(unsafe) static weak var current: IncomingFilesPlugin?
 
@@ -638,6 +641,35 @@ public class IncomingFilesPlugin: CAPPlugin, CAPBridgedPlugin {
             IncomingFiles.pending = []
             call.resolve(["files": files])
         }
+    }
+
+    /// "Importa libri": the Files picker alone (no photo library, no camera). The chosen files are
+    /// copied by the system first — iCloud ones downloaded whole — and then join the queue above,
+    /// so they are imported like the files sent from other apps.
+    @objc func pick(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            self.pickCall = call
+            let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.item], asCopy: true)
+            picker.delegate = self
+            picker.allowsMultipleSelection = true
+            self.bridge?.viewController?.present(picker, animated: true)
+        }
+    }
+
+    public func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+        for url in urls {
+            IncomingFiles.receive(url, notify: false)
+            // the picker's own copy: ours, no longer needed
+            try? FileManager.default.removeItem(at: url)
+        }
+        pickCall?.resolve(["count": urls.count])
+        pickCall = nil
+        if !urls.isEmpty { notifyListeners("files", data: [:]) }
+    }
+
+    public func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+        pickCall?.resolve(["count": 0])
+        pickCall = nil
     }
 
     /// Deletes a received file once it has been imported.

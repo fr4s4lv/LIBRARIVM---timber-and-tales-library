@@ -363,7 +363,7 @@ export const nl: Record<string, string> = {
   "tts.reading": "Wordt voorgelezen",
   "vault.back": "Verlaten",
   "vault.bioHint":
-    "Uit: alleen het wachtwoord opent ze – niemand kan je dwingen te ontgrendelen met je gezicht.",
+    "Uit: toegang alleen met het wachtwoord, zodat ontgrendelen met {bio} niet nodig is.",
   "vault.bioUnavailable": "Face ID is niet beschikbaar op dit apparaat.",
   "vault.cancel": "Annuleer",
   "vault.changePassword": "Wachtwoord wijzigen",
@@ -437,24 +437,23 @@ export const nl: Record<string, string> = {
   "vault.syncToggle": "Verborgen boeken synchroniseren",
   "vault.syncNeedsFolder": "Koppel eerst de gedeelde map (Opties → Synchronisatie).",
   "vault.syncHint":
-    "Verborgen boeken worden versleuteld en tussen lokbestanden naar de gedeelde map gekopieerd: wie hem ziet kan ze niet lezen en niet zien of ze bestaan. Ze synchroniseren terwijl deze sectie open is. Open op een ander apparaat gewoon ‘Verborgen boeken’ met hetzelfde wachtwoord.",
+    "Verborgen boeken worden versleuteld en samen met lokbestanden naar de gedeelde map gekopieerd: wie die opent kan ze niet lezen en niet afleiden dat ze bestaan. Synchroniseren gebeurt terwijl de sectie open is.",
   "vault.syncConflict":
     "Op dit apparaat hebben de verborgen boeken een eigen wachtwoord en kunnen ze niet samengaan met die van de map. Om ze samen te voegen: wis hier de verborgen boeken (Opties) en open daarna met het wachtwoord van de andere apparaten.",
   "vault.cover": "Dekwachtwoord",
   "vault.coverHint":
-    "Een tweede wachtwoord dat een andere, hiervan gescheiden sectie opent, met de boeken die je erin legt. Handig als iemand je verborgen boeken wil zien: je geeft dat wachtwoord.",
+    "Voegt een tweede wachtwoord toe dat een tweede, fictieve verborgen sectie opent.",
   "vault.coverActive": "Aan: het opent een andere, gescheiden sectie.",
   "vault.coverCreate": "Dekwachtwoord maken",
   "vault.coverDelete": "Dekwachtwoord verwijderen",
   "vault.coverDeleteConfirm":
     "Het dekwachtwoord en de boeken van die sectie op dit apparaat verwijderen?",
   "vault.coverCreated":
-    "Klaar. Verlaat de sectie en open met het dekwachtwoord om er de boeken voor de schijn in te zetten (‘Boeken toevoegen’).",
+    "Klaar. Om boeken aan de tweede sectie toe te voegen: afsluiten en opnieuw openen met het nieuwe wachtwoord („Boeken toevoegen”).",
   "vault.passwordTaken": "Dit wachtwoord kan niet worden gebruikt: kies een ander.",
   "vault.coverFull": "Er kunnen geen secties meer worden gemaakt.",
   "vault.coverTitle": "Nieuw dekwachtwoord",
-  "vault.coverDesc":
-    "Kies een ander wachtwoord dan dit. Het opent een aparte sectie: zet er onschuldige boeken in om te tonen als iemand aandringt.",
+  "vault.coverDesc": "Een ander wachtwoord dan dit kiezen: het opent een tweede, aparte sectie.",
   "vault.addBooks": "Boeken toevoegen",
   "vault.addBooksTitle": "Aan deze sectie toevoegen",
   "vault.addBooksDesc": "De gekozen boeken verlaten de bibliotheek en worden hier versleuteld.",
@@ -479,7 +478,7 @@ export const nl: Record<string, string> = {
   "vault.goBack": "Terug",
   "vault.sections": "Secties",
   "vault.sectionsHint":
-    "Dit is de hoofdsectie: hier zie en beheer je alle andere secties op dit apparaat, ook die door anderen zijn gemaakt met een wachtwoord dat je niet kent.",
+    "Dit is de hoofdsectie: hier worden alle secties op dit apparaat getoond en beheerd, ook die met een onbekend wachtwoord.",
   "vault.sectionBorn": "Gemaakt op {date}",
   "vault.sectionOld": "Eerder gemaakt",
   "vault.sectionBooks": "Boeken: {n}",
@@ -492,10 +491,11 @@ export const nl: Record<string, string> = {
   "vault.sectionWrong": "Onjuist wachtwoord",
   "vault.sectionDelete": "Sectie verwijderen",
   "vault.sectionDeleteConfirm": "Deze sectie en haar boeken van dit apparaat verwijderen?",
-  "vault.makeMain": "Maak dit de hoofdsectie",
+  "vault.makeMain": "Als hoofdsectie instellen",
   "vault.makeMainHint":
-    "De hoofdsectie ziet en beheert alle andere. Kies haar één keer, vanuit je echte sectie: niet vanuit een deksectie.",
-  "vault.makeMainConfirm": "Dit de hoofdsectie maken? Dat kan later niet worden gewijzigd.",
+    "De hoofdsectie toont en beheert alle andere. Slechts één keer kiezen, en alleen vanuit de echte sectie.",
+  "vault.makeMainConfirm":
+    "Deze sectie als hoofdsectie instellen? Dit kan later niet worden gewijzigd.",
   "vault.mainSet": "Dit is nu de hoofdsectie",
   "vault.sectionCover": "Deksectie",
   "vault.hideEnter": "Voer het wachtwoord in om ‘{title}’ te verbergen.",
@@ -505,7 +505,7 @@ export const nl: Record<string, string> = {
     "Hiermee verberg je boeken en vind je ze terug. Je krijgt ook een herstelsleutel om te bewaren.",
   "vault.createHide": "Maken en verbergen",
   "vault.unlockHint":
-    "Voer het wachtwoord in als je er al een hebt, of voeg verborgen boeken toe: houd een boek ingedrukt en kies ‘Verbergen’.",
+    "Wachtwoord invoeren als het al bestaat, of een nieuw maken door het eerste boek te verbergen.",
   "rs.spread": "Weergave met twee pagina's",
   "rs.spreadDesc": "In liggende stand of op de computer",
   "reader.zoomIn": "Inzoomen",
@@ -698,4 +698,7 @@ export const nl: Record<string, string> = {
   "vault.hiddenMany": "{n} boeken verborgen",
   "vault.unhiddenMany": "{n} boeken weer in de bibliotheek",
   "vault.hideEnterMany": "Wachtwoord invoeren om {n} boeken te verbergen.",
+  "err.read": "Het bestand kon niet worden gelezen: opnieuw proberen.",
+  "err.pdfOpen": "De pdf kon nu niet worden geopend: opnieuw proberen.",
+  "vault.mainTitle": "Hoofdsectie",
 };

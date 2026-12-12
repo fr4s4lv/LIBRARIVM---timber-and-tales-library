@@ -357,8 +357,7 @@ export const da: Record<string, string> = {
     "Oplæsningen fortsætter, så længe appen er åben; skærmen forbliver tændt under lytning.",
   "tts.reading": "Læses højt",
   "vault.back": "Forlad",
-  "vault.bioHint":
-    "Fra: kun adgangskoden åbner dem – ingen kan tvinge dig til at låse op med ansigtet.",
+  "vault.bioHint": "Fra: adgang kun med adgangskoden, så der ikke skal låses op med {bio}.",
   "vault.bioUnavailable": "Face ID er ikke tilgængelig på denne enhed.",
   "vault.cancel": "Annuller",
   "vault.changePassword": "Skift adgangskode",
@@ -431,23 +430,21 @@ export const da: Record<string, string> = {
   "vault.syncToggle": "Synkroniser skjulte bøger",
   "vault.syncNeedsFolder": "Forbind først den delte mappe (Indstillinger → Synkronisering).",
   "vault.syncHint":
-    "Skjulte bøger kopieres krypteret til den delte mappe, blandet med lokkefiler: den, der ser den, kan hverken læse dem eller se, om de findes. De synkroniseres, mens denne del er åben. På en anden enhed åbner du bare »Skjulte bøger« med samme adgangskode.",
+    "Skjulte bøger krypteres og kopieres til den delte mappe sammen med lokkefiler: den, der åbner den, kan hverken læse dem eller udlede, at de findes. Synkroniseringen sker, mens sektionen er åben.",
   "vault.syncConflict":
     "På denne enhed har de skjulte bøger deres egen adgangskode og kan ikke slås sammen med mappens. For at samle dem: nulstil de skjulte bøger her (Indstillinger) og åbn derefter med de andre enheders adgangskode.",
   "vault.cover": "Dæk-adgangskode",
-  "vault.coverHint":
-    "En anden adgangskode, der åbner en anden, separat del med de bøger, du vælger at lægge der. Nyttig, hvis nogen insisterer på at se dine skjulte bøger: du giver dem den.",
+  "vault.coverHint": "Tilføjer en anden adgangskode, der åbner en anden, fiktiv skjult sektion.",
   "vault.coverActive": "Til: den åbner en anden, separat del.",
   "vault.coverCreate": "Opret dæk-adgangskode",
   "vault.coverDelete": "Slet dæk-adgangskode",
   "vault.coverDeleteConfirm": "Slet dæk-adgangskoden og bøgerne i dens del på denne enhed?",
   "vault.coverCreated":
-    "Færdig. Forlad og gå ind med dæk-adgangskoden for at lægge facadebøgerne der (»Tilføj bøger«).",
+    "Færdig. For at lægge bøger i den anden sektion: luk og åbn igen med den nye adgangskode (»Tilføj bøger«).",
   "vault.passwordTaken": "Denne adgangskode kan ikke bruges: vælg en anden.",
   "vault.coverFull": "Der kan ikke oprettes flere dele.",
   "vault.coverTitle": "Ny dæk-adgangskode",
-  "vault.coverDesc":
-    "Vælg en anden adgangskode end denne. Den åbner en separat del: læg uskyldige bøger der, som du kan vise, hvis nogen insisterer.",
+  "vault.coverDesc": "Vælg en anden adgangskode end denne: den åbner en anden, separat sektion.",
   "vault.addBooks": "Tilføj bøger",
   "vault.addBooksTitle": "Tilføj til denne del",
   "vault.addBooksDesc": "De valgte bøger forlader biblioteket og krypteres her.",
@@ -472,7 +469,7 @@ export const da: Record<string, string> = {
   "vault.goBack": "Tilbage",
   "vault.sections": "Dele",
   "vault.sectionsHint":
-    "Dette er hoveddelen: herfra ser og håndterer du alle andre dele på enheden, også dem andre har oprettet med en adgangskode, du ikke kender.",
+    "Dette er hovedsektionen: herfra vises og styres alle sektioner på denne enhed, også dem med ukendt adgangskode.",
   "vault.sectionBorn": "Oprettet {date}",
   "vault.sectionOld": "Oprettet tidligere",
   "vault.sectionBooks": "Bøger: {n}",
@@ -485,10 +482,10 @@ export const da: Record<string, string> = {
   "vault.sectionWrong": "Forkert adgangskode",
   "vault.sectionDelete": "Slet del",
   "vault.sectionDeleteConfirm": "Slet denne del og dens bøger fra enheden?",
-  "vault.makeMain": "Gør dette til hoveddelen",
+  "vault.makeMain": "Angiv som hovedsektion",
   "vault.makeMainHint":
-    "Hoveddelen ser og håndterer alle de andre. Vælg den én gang, fra din rigtige del: ikke fra en dækdel.",
-  "vault.makeMainConfirm": "Gøre dette til hoveddelen? Det kan ikke ændres senere.",
+    "Hovedsektionen viser og styrer alle de andre. Vælges kun én gang og kun fra den rigtige sektion.",
+  "vault.makeMainConfirm": "Angive denne som hovedsektion? Det kan ikke ændres senere.",
   "vault.mainSet": "Dette er nu hoveddelen",
   "vault.sectionCover": "Dækdel",
   "vault.hideEnter": "Indtast adgangskoden for at skjule »{title}«.",
@@ -498,7 +495,7 @@ export const da: Record<string, string> = {
     "Den bruges til at skjule bøger og finde dem igen. Du får også en gendannelsesnøgle, som du skal gemme.",
   "vault.createHide": "Opret og skjul",
   "vault.unlockHint":
-    "Indtast adgangskoden, hvis du allerede har en, eller tilføj skjulte bøger: hold fingeren på en bog og vælg »Skjul«.",
+    "Indtast adgangskoden, hvis den allerede findes, eller opret en ny ved at skjule den første bog.",
   "rs.spread": "Visning med to sider",
   "rs.spreadDesc": "I liggende format eller på computer",
   "reader.zoomIn": "Zoom ind",
@@ -690,4 +687,7 @@ export const da: Record<string, string> = {
   "vault.hiddenMany": "{n} bøger skjult",
   "vault.unhiddenMany": "{n} bøger tilbage i biblioteket",
   "vault.hideEnterMany": "Indtast adgangskoden for at skjule {n} bøger.",
+  "err.read": "Filen kunne ikke læses: prøv igen.",
+  "err.pdfOpen": "PDF'en kunne ikke åbnes lige nu: prøv igen.",
+  "vault.mainTitle": "Hovedsektion",
 };

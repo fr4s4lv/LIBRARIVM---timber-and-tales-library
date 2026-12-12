@@ -70,6 +70,7 @@ import {
   CollectionBooksDialog,
   CollectionNameDialog,
 } from "./CollectionDialogs";
+import { pickBooksNative } from "@/lib/library/incoming";
 import { InfoPanel } from "./InfoPanel";
 import { OptionsPanel } from "./OptionsPanel";
 import { StylePanel } from "./StylePanel";
@@ -246,6 +247,10 @@ export function LibraryScreen() {
   const onCrownTap = toolbarMode === "always" ? undefined : () => setPeek((p) => !p);
   const [styleOpen, setStyleOpen] = useState(false);
   const [infoOpen, setInfoOpen] = useState(false);
+  // iPhone/iPad: the Files picker; elsewhere the file field
+  const openImport = () => {
+    if (!pickBooksNative()) fileInput.current?.click();
+  };
   const [optionsOpen, setOptionsOpen] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [minRows, setMinRows] = useState(4);
@@ -675,7 +680,7 @@ export function LibraryScreen() {
                         <span className="hidden sm:inline">{t("lib.import")}</span>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        <DropdownMenuItem onSelect={() => fileInput.current?.click()}>
+                        <DropdownMenuItem onSelect={() => openImport()}>
                           <BookPlus className="size-4" /> {t("lib.importBooks")}
                         </DropdownMenuItem>
                         <DropdownMenuItem
@@ -947,7 +952,7 @@ export function LibraryScreen() {
             <p className="mt-2 text-sm opacity-80">{t("lib.emptyText")}</p>
             <button
               type="button"
-              onClick={() => fileInput.current?.click()}
+              onClick={() => openImport()}
               className="mt-4 inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 font-semibold text-primary-foreground shadow-lg transition hover:brightness-110"
             >
               <Plus className="size-4" /> {t("lib.importBooks")}

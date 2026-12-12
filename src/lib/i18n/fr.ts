@@ -367,7 +367,7 @@ export const fr: Record<string, string> = {
   "tts.reading": "Lecture en cours",
   "vault.back": "Quitter",
   "vault.bioHint":
-    "Désactivé, seul le mot de passe les ouvre : personne ne peut vous obliger à déverrouiller avec votre visage.",
+    "Désactivé : l'accès n'est possible qu'avec le mot de passe, ce qui évite de devoir déverrouiller avec {bio}.",
   "vault.bioUnavailable": "Face ID n'est pas disponible sur cet appareil.",
   "vault.cancel": "Annuler",
   "vault.changePassword": "Changer le mot de passe",
@@ -389,7 +389,7 @@ export const fr: Record<string, string> = {
   "vault.keyTitle": "Votre clé de récupération",
   "vault.mismatch": "Les deux mots de passe ne correspondent pas",
   "vault.newKey": "Nouvelle clé de récupération",
-  "vault.newKeyHint": "L'ancienne clé ne fonctionnera plus.",
+  "vault.newKeyHint": "L'ancienne clé cessera de fonctionner.",
   "vault.newPassword": "Nouveau mot de passe",
   "vault.next": "Suivant",
   "vault.password": "Mot de passe",
@@ -443,24 +443,24 @@ export const fr: Record<string, string> = {
   "vault.syncToggle": "Synchroniser les livres masqués",
   "vault.syncNeedsFolder": "Liez d'abord le dossier partagé (Options → Synchronisation).",
   "vault.syncHint":
-    "Les livres masqués sont copiés dans le dossier partagé, chiffrés et mêlés à des fichiers leurres : qui le voit ne peut ni les lire ni savoir s'ils existent. Ils se synchronisent quand cette section est ouverte. Sur un autre appareil, ouvrez simplement « Livres masqués » avec le même mot de passe.",
+    "Les livres masqués sont chiffrés et copiés dans le dossier partagé avec des fichiers leurres : qui l'ouvre ne peut ni les lire ni deviner leur existence. La synchronisation a lieu pendant que la section est ouverte.",
   "vault.syncConflict":
     "Sur cet appareil, les livres masqués ont un mot de passe distinct et ne peuvent pas rejoindre ceux du dossier. Pour les réunir : réinitialisez les livres masqués ici (Options), puis entrez avec le mot de passe des autres appareils.",
   "vault.cover": "Mot de passe de couverture",
   "vault.coverHint":
-    "Un second mot de passe qui ouvre une autre section, séparée de celle-ci, avec les livres que vous choisirez d'y mettre. Utile si quelqu'un insiste pour voir vos livres masqués : vous lui donnez celui-là.",
+    "Ajoute un second mot de passe qui donne accès à une seconde section masquée, fictive.",
   "vault.coverActive": "Activé : il ouvre une autre section, séparée de celle-ci.",
   "vault.coverCreate": "Créer un mot de passe de couverture",
   "vault.coverDelete": "Supprimer le mot de passe de couverture",
   "vault.coverDeleteConfirm":
     "Supprimer le mot de passe de couverture et les livres de sa section sur cet appareil ?",
   "vault.coverCreated":
-    "C'est fait. Quittez et entrez avec le mot de passe de couverture pour y mettre les livres de façade (« Ajouter des livres »).",
+    "C'est fait. Pour ajouter des livres à la seconde section, sortir et revenir avec le nouveau mot de passe (« Ajouter des livres »).",
   "vault.passwordTaken": "Ce mot de passe ne peut pas être utilisé : choisissez-en un autre.",
   "vault.coverFull": "Impossible de créer d'autres sections.",
   "vault.coverTitle": "Nouveau mot de passe de couverture",
   "vault.coverDesc":
-    "Choisissez un mot de passe différent de celui-ci. Il ouvrira une section séparée : mettez-y des livres anodins à montrer si quelqu'un insiste.",
+    "Choisir un mot de passe différent de celui-ci : il donnera accès à une seconde section, séparée.",
   "vault.addBooks": "Ajouter des livres",
   "vault.addBooksTitle": "Ajouter à cette section",
   "vault.addBooksDesc": "Les livres choisis quittent la bibliothèque et sont chiffrés ici.",
@@ -485,7 +485,7 @@ export const fr: Record<string, string> = {
   "vault.goBack": "Retour",
   "vault.sections": "Sections",
   "vault.sectionsHint":
-    "Ceci est la section principale : d'ici vous voyez et gérez toutes les autres sections de cet appareil, y compris celles créées par d'autres avec un mot de passe que vous ne connaissez pas.",
+    "Ceci est la section principale : d'ici, toutes les sections de cet appareil sont affichées et gérées, même celles dont le mot de passe est inconnu.",
   "vault.sectionBorn": "Créée le {date}",
   "vault.sectionOld": "Créée auparavant",
   "vault.sectionBooks": "Livres : {n}",
@@ -498,10 +498,10 @@ export const fr: Record<string, string> = {
   "vault.sectionWrong": "Mot de passe incorrect",
   "vault.sectionDelete": "Supprimer la section",
   "vault.sectionDeleteConfirm": "Supprimer cette section et ses livres de cet appareil ?",
-  "vault.makeMain": "Faire de celle-ci la section principale",
+  "vault.makeMain": "Définir comme principale",
   "vault.makeMainHint":
-    "La section principale voit et gère toutes les autres. Choisissez-la une seule fois, depuis votre vraie section : pas depuis une section de couverture.",
-  "vault.makeMainConfirm": "Faire de celle-ci la section principale ? Ce choix est définitif.",
+    "La section principale affiche et gère toutes les autres. À choisir une seule fois, et uniquement depuis la vraie section.",
+  "vault.makeMainConfirm": "Définir cette section comme principale ? Ce choix sera définitif.",
   "vault.mainSet": "C'est maintenant la section principale",
   "vault.sectionCover": "Section de couverture",
   "vault.hideEnter": "Saisissez le mot de passe pour masquer « {title} ».",
@@ -511,7 +511,7 @@ export const fr: Record<string, string> = {
     "Il servira à masquer les livres et à les retrouver. Vous recevrez aussi une clé de récupération à conserver.",
   "vault.createHide": "Créer et masquer",
   "vault.unlockHint":
-    "Saisissez le mot de passe, si vous en avez déjà un, ou ajoutez des livres masqués : maintenez un livre appuyé et choisissez « Masquer ».",
+    "Saisir le mot de passe, s'il existe déjà, ou en créer un nouveau en masquant le premier livre.",
   "rs.spread": "Vue sur deux pages",
   "rs.spreadDesc": "En mode paysage ou sur ordinateur",
   "reader.zoomIn": "Agrandir",
@@ -706,4 +706,7 @@ export const fr: Record<string, string> = {
   "vault.hiddenMany": "{n} livres masqués",
   "vault.unhiddenMany": "{n} livres de nouveau dans la bibliothèque",
   "vault.hideEnterMany": "Saisir le mot de passe pour masquer {n} livres.",
+  "err.read": "Impossible de lire le fichier : réessayer.",
+  "err.pdfOpen": "Impossible d'ouvrir le PDF pour le moment : réessayer.",
+  "vault.mainTitle": "Section principale",
 };

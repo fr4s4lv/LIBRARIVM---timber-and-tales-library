@@ -6,6 +6,10 @@
 	<string>$(CAPACITOR_DEBUG)</string>
 	<key>CFBundleAllowMixedLocalizations</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>La fotocamera serve solo per fotografare una copertina, se lo si sceglie.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Le foto servono solo per scegliere l'immagine di una copertina.</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>it</string>
 	<key>CFBundleDisplayName</key>

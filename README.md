@@ -1,6 +1,18 @@
-# Timber And Tales Library
+# Librarium
 
-Ti carico un progetto, che ho creato con chatgpt. Non sono pienamente soddisfatto però comincia a prendere forma. Si tratta di un'app di lettura ebook. Vorrei una libreria stile quella delle prime versioni ibook di Apple, ma con la possibilità di scegliere lo stile e all'interno di ogni stile delle varianti e delle texture di legno (noce, vengé, mogano rosso, ciliegio, rovere, per libreria in stile antico e classico)(tinte unite tipo tortora, bianco, grigio chiatro e scuro, ocra, legno moderno, per quelle in stile moderno). Vorrei che lo stile classico fosse caratterizzato da colonne scanalate con capitelli ionici e un cappello stile architrave classico. Ogni scaffale vorrei potesse contenere un numero selezionabile di libri, variabile da iphone ad ipad. Il lettore vorrei che a differenza di quello attuale non mi aprisse i libri in una nuova finestra, ma aprisse la lettura sostituendo la pagina iniziale. Dovrebbe esserci una buona importazione e dovrebbe essere compatibile con tutti i formati di ebook conosciuti. Vorrei che lo scroll delle pagine fosse orizzontale per pagine e, a scelta anche vertivcale. Vorrei un buon indice e dei segnalibri.
+Lettore di ebook per iPhone, iPad, Mac e Windows, con la libreria in legno ispirata alle prime versioni di iBooks. Gratuito, senza pubblicità e senza account.
+
+## Come è nata
+
+Ideata e seguita da [@fr4s4lv](https://github.com/fr4s4lv), sviluppata con l'aiuto dell'intelligenza artificiale:
+
+- **ChatGPT** (OpenAI): prima versione del progetto;
+- **Lovable**: impostazione dell'app web e primi perfezionamenti;
+- **Claude** (Anthropic): gran parte dello sviluppo successivo, cioè app per iPhone e iPad, programmi per Windows e Mac, stili della libreria, lettore PDF con annotazioni, libri nascosti, sincronizzazione, traduzioni in 14 lingue.
+
+### La richiesta iniziale
+
+> Ti carico un progetto, che ho creato con chatgpt. Non sono pienamente soddisfatto però comincia a prendere forma. Si tratta di un'app di lettura ebook. Vorrei una libreria stile quella delle prime versioni ibook di Apple, ma con la possibilità di scegliere lo stile e all'interno di ogni stile delle varianti e delle texture di legno (noce, vengé, mogano rosso, ciliegio, rovere, per libreria in stile antico e classico)(tinte unite tipo tortora, bianco, grigio chiatro e scuro, ocra, legno moderno, per quelle in stile moderno). Vorrei che lo stile classico fosse caratterizzato da colonne scanalate con capitelli ionici e un cappello stile architrave classico. Ogni scaffale vorrei potesse contenere un numero selezionabile di libri, variabile da iphone ad ipad. Il lettore vorrei che a differenza di quello attuale non mi aprisse i libri in una nuova finestra, ma aprisse la lettura sostituendo la pagina iniziale. Dovrebbe esserci una buona importazione e dovrebbe essere compatibile con tutti i formati di ebook conosciuti. Vorrei che lo scroll delle pagine fosse orizzontale per pagine e, a scelta anche vertivcale. Vorrei un buon indice e dei segnalibri.
 
 This project was built with [Lovable](https://lovable.dev).
 

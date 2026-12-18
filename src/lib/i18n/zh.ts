@@ -667,4 +667,13 @@ export const zh: Record<string, string> = {
   "err.read": "无法读取该文件，请重试。",
   "err.pdfOpen": "暂时无法打开该 PDF，请重试。",
   "vault.mainTitle": "主分区",
+  "cat.variant.corinzio2-foto": "科林斯式 2",
+  "cat.variant.corinzio2-foto.d": "根据真实书柜的照片，三种木材",
+  "cat.finish.mogano-sapelli": "沙比利桃花心木",
+  "lib.filter": "筛选",
+  "opt.barTheme": "工具栏外观",
+  "opt.barTheme.auto": "自动",
+  "opt.barTheme.light": "浅色",
+  "opt.barTheme.dark": "深色",
+  "opt.barThemeHint": "自动：跟随设备的浅色或深色主题。",
 };

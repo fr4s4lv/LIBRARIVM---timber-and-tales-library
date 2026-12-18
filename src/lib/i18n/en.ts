@@ -693,4 +693,13 @@ export const en: Record<string, string> = {
   "err.read": "The file could not be read: please try again.",
   "err.pdfOpen": "The PDF could not be opened right now: please try again.",
   "vault.mainTitle": "Main section",
+  "cat.variant.corinzio2-foto": "Corinthian 2",
+  "cat.variant.corinzio2-foto.d": "From the photograph of a real bookcase, in three woods",
+  "cat.finish.mogano-sapelli": "Sapele mahogany",
+  "lib.filter": "Filter",
+  "opt.barTheme": "Bar appearance",
+  "opt.barTheme.auto": "Automatic",
+  "opt.barTheme.light": "Light",
+  "opt.barTheme.dark": "Dark",
+  "opt.barThemeHint": "Automatic follows the device's light or dark theme.",
 };

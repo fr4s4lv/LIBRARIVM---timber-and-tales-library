@@ -1220,80 +1220,195 @@
 /* ------------------------------------------------------------------ */
 .toolbar-surface {
   position: relative;
-  background-color: var(--wood-color);
-  background-image:
-    linear-gradient(to bottom, oklch(0.12 0.02 50 / 0.55), oklch(0.08 0.02 50 / 0.72)),
-    var(--wood-h);
-  background-size:
-    100% 100%,
-    var(--tex) var(--tex);
-  color: var(--on-dark);
-  box-shadow: 0 1px 0 oklch(1 0 0 / 0.12) inset;
+  /* chiaro o scuro: dark per impostazione, light con il tema chiaro (data-bar-theme) */
+  --bar-bg: linear-gradient(oklch(0.2 0.03 55 / 0.86), oklch(0.15 0.025 50 / 0.9));
+  --bar-border: oklch(0.88 0.06 80 / 0.28);
+  --bar-hi: oklch(0.95 0.04 80 / 0.14);
+  --bar-fg: oklch(0.94 0.03 85);
+  --tile-bg: linear-gradient(oklch(0.92 0.05 75 / 0.14), oklch(0.92 0.05 75 / 0.04));
+  --tile-border: oklch(0.92 0.05 75 / 0.12);
+  --tile-hi: oklch(0.95 0.04 80 / 0.1);
+  --tile-on: linear-gradient(oklch(0.92 0.05 75 / 0.3), oklch(0.92 0.05 75 / 0.12));
+  --seg-bg: oklch(0 0 0 / 0.3);
+  --seg-fg: oklch(0.86 0.04 80);
+  --seg-on-fg: oklch(0.97 0.02 85);
+  background: none;
+  color: var(--bar-fg);
+  padding-inline: 10px;
+  padding-bottom: 4px;
 }
-.bookcase-shell[data-tone="light"] .toolbar-surface {
-  background-image:
-    linear-gradient(to bottom, oklch(1 0 0 / 0.55), oklch(1 0 0 / 0.3)), var(--wood-h);
-  color: var(--on-light);
+.bookcase-shell[data-bar-theme="light"] .toolbar-surface {
+  --bar-bg: linear-gradient(oklch(0.975 0.012 85 / 0.88), oklch(0.93 0.025 80 / 0.9));
+  --bar-border: oklch(1 0 0 / 0.6);
+  --bar-hi: oklch(1 0 0 / 0.75);
+  --bar-fg: oklch(0.27 0.04 50);
+  --tile-bg: linear-gradient(oklch(1 0 0 / 0.75), oklch(0.88 0.035 80 / 0.55));
+  --tile-border: oklch(0.45 0.06 55 / 0.14);
+  --tile-hi: oklch(1 0 0 / 0.9);
+  --tile-on: linear-gradient(oklch(1 0 0), oklch(0.9 0.04 80));
+  --seg-bg: oklch(0.45 0.06 55 / 0.1);
+  --seg-fg: oklch(0.38 0.05 55);
+  --seg-on-fg: oklch(0.22 0.04 50);
+}
+/* la fascia: staccata dal legno, con un filo di luce sopra e un'ombra sotto */
+.toolbar-surface > div {
+  border-radius: 18px;
+}
+.toolbar-surface > .toolbar-row1 {
+  margin-top: 10px;
+  height: 3.5rem;
+  padding-inline: 0.5rem;
+  background: var(--bar-bg);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  border: 1px solid var(--bar-border);
+  box-shadow:
+    inset 0 1px 0 var(--bar-hi),
+    0 10px 26px oklch(0 0 0 / 0.55),
+    0 2px 6px oklch(0 0 0 / 0.4);
+}
+@media (min-width: 640px) {
+  .toolbar-surface > .toolbar-row1 {
+    height: 4rem;
+    padding-inline: 0.6rem;
+  }
 }
 .toolbar-btn {
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  height: 2.25rem;
-  min-width: 2.25rem;
-  padding-inline: 0.65rem;
-  border-radius: 999px;
+  gap: 0.35rem;
+  height: 2.5rem;
+  min-width: 2.5rem;
+  padding-inline: 0.45rem;
+  border-radius: 12px;
   font-size: 0.875rem;
   font-weight: 600;
   color: inherit;
-  background: oklch(1 0 0 / 0.08);
-  border: 1px solid oklch(1 0 0 / 0.14);
-  transition: background 0.2s;
+  background: var(--tile-bg, oklch(1 0 0 / 0.08));
+  border: 1px solid var(--tile-border, oklch(1 0 0 / 0.14));
+  box-shadow:
+    inset 0 1px 0 var(--tile-hi, transparent),
+    0 1px 2px oklch(0 0 0 / 0.3);
+  transition:
+    background 0.2s,
+    transform 0.1s;
+}
+.toolbar-btn svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  stroke-width: 1.8;
+}
+@media (min-width: 640px) {
+  .toolbar-btn {
+    height: 2.9rem;
+    min-width: 2.9rem;
+  }
+  .toolbar-btn svg {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
 }
 .toolbar-btn:hover,
 .toolbar-btn[data-active="true"] {
-  background: oklch(1 0 0 / 0.18);
+  background: var(--tile-on, oklch(1 0 0 / 0.18));
 }
-.bookcase-shell[data-tone="light"] .toolbar-btn {
-  background: oklch(0 0 0 / 0.05);
-  border-color: oklch(0 0 0 / 0.12);
+.toolbar-btn:active {
+  transform: translateY(1px);
 }
-.bookcase-shell[data-tone="light"] .toolbar-btn:hover,
-.bookcase-shell[data-tone="light"] .toolbar-btn[data-active="true"] {
-  background: oklch(0 0 0 / 0.1);
+/* i menu che scendono dalla barra: nello stesso tono, chiaro o scuro */
+.bar-menu {
+  border-radius: 14px;
+  padding: 6px;
+  border: 1px solid oklch(0.88 0.06 80 / 0.28);
+  background: oklch(0.18 0.028 52 / 0.94);
+  color: oklch(0.93 0.03 85);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 14px 30px oklch(0 0 0 / 0.6);
+}
+.bar-menu[data-bar-theme="light"] {
+  border-color: oklch(0.45 0.06 55 / 0.18);
+  background: oklch(0.975 0.012 85 / 0.96);
+  color: oklch(0.27 0.04 50);
+  box-shadow: 0 14px 30px oklch(0 0 0 / 0.35);
+}
+.bar-menu [role^="menuitem"] {
+  border-radius: 9px;
+  padding-block: 0.55rem;
+  font-size: 0.95rem;
+}
+.bar-menu [role^="menuitem"]:focus,
+.bar-menu [role^="menuitem"][data-state="checked"] {
+  background: oklch(0.92 0.05 75 / 0.14);
+  color: inherit;
+}
+.bar-menu[data-bar-theme="light"] [role^="menuitem"]:focus,
+.bar-menu[data-bar-theme="light"] [role^="menuitem"][data-state="checked"] {
+  background: oklch(0.45 0.06 55 / 0.1);
+}
+/* filtri: in fila sugli schermi larghi, a tendina sul telefono */
+.segmented.bar-tabs {
+  display: none;
+}
+@media (min-width: 640px) {
+  .segmented.bar-tabs {
+    display: inline-flex;
+  }
+  .toolbar-btn.toolbar-pick {
+    display: none;
+  }
+}
+/* il filtro a tendina (telefono): il nome del filtro e la freccia */
+.toolbar-pick {
+  padding-inline: 0.8rem 0.6rem;
+  font-size: 0.95rem;
+  background: var(--tile-on);
+  color: var(--seg-on-fg);
+}
+.toolbar-pick .toolbar-chev {
+  width: 1rem;
+  height: 1rem;
+  stroke-width: 2.4;
 }
 .segmented {
   display: inline-flex;
   padding: 3px;
-  border-radius: 999px;
-  background: oklch(0 0 0 / 0.25);
-  border: 1px solid oklch(1 0 0 / 0.1);
-}
-.bookcase-shell[data-tone="light"] .segmented {
-  background: oklch(0 0 0 / 0.07);
-  border-color: oklch(0 0 0 / 0.08);
+  gap: 2px;
+  border-radius: 13px;
+  background: var(--seg-bg, oklch(0 0 0 / 0.25));
+  box-shadow: inset 0 1px 2px oklch(0 0 0 / 0.35);
 }
 .segmented button {
-  padding: 0.3rem 0.85rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  opacity: 0.8;
+  padding: 0.5rem 0.95rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--seg-fg, inherit);
+  border: 1px solid transparent;
 }
 .segmented button[data-active="true"] {
-  opacity: 1;
-  background: var(--gilt);
-  color: var(--gilt-foreground);
-  box-shadow: 0 1px 3px oklch(0 0 0 / 0.35);
+  font-weight: 650;
+  color: var(--seg-on-fg);
+  background: var(--tile-on);
+  border-color: var(--tile-border);
+  box-shadow:
+    inset 0 1px 0 var(--tile-hi),
+    0 1px 2px oklch(0 0 0 / 0.35);
+}
+@media (max-width: 760px) {
+  .segmented button {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.84rem;
+  }
 }
 
-/* tab del selettore: più compatti sugli schermi stretti (4 voci) */
-@media (max-width: 400px) {
-  .segmented button {
-    padding: 0.3rem 0.6rem;
-    font-size: 0.76rem;
-  }
+/* tema chiaro: ai lati del mobile fotografato lo stesso legno, schiarito */
+.bookcase-shell[data-style="fotorealistico"][data-bar-theme="light"] {
+  background-image:
+    linear-gradient(oklch(0.97 0.02 80 / 0.34), oklch(0.97 0.02 80 / 0.34)), var(--wood-h);
 }
 
 /* raccolte */
@@ -4129,6 +4244,81 @@ html.reorder-dragging * {
   pointer-events: none;
   z-index: 3;
 }
+/* LIBRARIVM inciso nel fregio liscio (Corinzio 2): lettere dorate, incavate nel legno */
+.bc-whole-title {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  font-family: "Cinzel", "Trajan Pro", "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: 0.38em;
+  padding-left: 0.38em;
+  line-height: 1;
+  color: transparent;
+  background: linear-gradient(#fff0c2, #e2b85e 40%, #a9782c 70%, #f0d08a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 -1px 0 rgb(20 8 0 / 0.9)) drop-shadow(0 1px 0 rgb(255 230 180 / 0.35))
+    drop-shadow(0 0 1px rgb(0 0 0 / 0.6));
+}
+/* Mobile composto: cornice e zoccolo da un capo all'altro (i capi della foto, in mezzo un tratto
+   ripetuto che sfuma nei capi) */
+.bc-whole-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.bc-whole-band i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.bc-whole-band .l,
+.bc-whole-band .r {
+  background: var(--frame) no-repeat;
+  background-size: var(--fw) var(--fh);
+}
+.bc-whole-band .l {
+  left: 0;
+  width: var(--end-l);
+  background-position: 0 var(--fy);
+}
+.bc-whole-band .r {
+  right: 0;
+  width: var(--end-r);
+  background-position: right 0 top var(--fy);
+}
+.bc-whole-band .m {
+  left: calc(var(--end-l) - 30px);
+  right: calc(var(--end-r) - 30px);
+  z-index: 1;
+  background: var(--band) center top / var(--bw) 100% repeat-x;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 30px,
+    #000 calc(100% - 30px),
+    transparent
+  );
+  mask-image: linear-gradient(90deg, transparent, #000 30px, #000 calc(100% - 30px), transparent);
+}
+/* Mobile composto a campate (finestra più larga della foto): ogni campata ha lo stesso interno,
+   fondo e mensola; tra una campata e l'altra la colonna copre lo spazio lasciato vuoto */
+.bookcase[data-whole][data-bands][data-span] .bc-interior {
+  background-repeat:
+    space no-repeat,
+    space repeat;
+  background-size:
+    var(--pb-bay) auto,
+    var(--pb-bay) calc(var(--pb-backh) * var(--u));
+}
+.bookcase[data-whole][data-bands][data-span] .bc-row::after {
+  background: var(--pb-shelf) 0 0 / var(--pb-bay) 100% space no-repeat;
+}
 .bc-whole-crown {
   position: absolute;
   inset-inline: 0;
@@ -4693,11 +4883,7 @@ html.reorder-dragging * {
   bottom: 2px;
   height: 3px;
   border-radius: 50%;
-  background: linear-gradient(
-    to bottom,
-    oklch(1 0 0 / 0.16),
-    var(--antique-edge-lo)
-  );
+  background: linear-gradient(to bottom, oklch(1 0 0 / 0.16), var(--antique-edge-lo));
   box-shadow: 0 1px 1px oklch(0.05 0.02 50 / 0.32);
   opacity: 0.72;
 }
@@ -4721,7 +4907,12 @@ html.reorder-dragging * {
 }
 .bookcase[data-style="antico"] .crown-line {
   height: 1px;
-  background: linear-gradient(90deg, var(--antique-edge-lo), var(--antique-edge-hi) 28%, var(--antique-edge-lo));
+  background: linear-gradient(
+    90deg,
+    var(--antique-edge-lo),
+    var(--antique-edge-hi) 28%,
+    var(--antique-edge-lo)
+  );
   box-shadow: 0 1px 1px oklch(0.05 0.02 50 / 0.4);
   opacity: 0.9;
 }
@@ -4798,9 +4989,7 @@ html.reorder-dragging * {
     0 2px 3px oklch(0.05 0.02 50 / 0.35);
 }
 .bookcase[data-style="antico"] .capital-svg {
-  filter:
-    drop-shadow(0 1px 0 oklch(1 0 0 / 0.13))
-    drop-shadow(0 5px 4px oklch(0.05 0.02 50 / 0.56));
+  filter: drop-shadow(0 1px 0 oklch(1 0 0 / 0.13)) drop-shadow(0 5px 4px oklch(0.05 0.02 50 / 0.56));
 }
 .bookcase[data-style="antico"] :is(.col-twist, .col-solomonic, .col-baroque, .col-stem) {
   border-radius: 45% / 1.5%;

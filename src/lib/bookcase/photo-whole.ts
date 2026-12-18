@@ -44,9 +44,21 @@ export interface WholeFormat {
   sh: number;
   stand: number;
   th: number;
+  /** the plain frieze under the cornice (top, bottom): LIBRARIVM is cut into it by the page */
+  frieze?: [number, number] | undefined;
+  /** two bays photographed: the pieces of one bay, to build a bookcase of any number of bays
+   *  that fills a wide window (interior, back and shelf of the first bay alone) */
+  bay?: { top: string; back: string; shelf: string; cornice: string; plinth: string } | undefined;
+  /** with the pieces of one bay: where the plinth below the columns starts, and the width of the
+   *  repeatable stretch of cornice and plinth (photo pixels) */
+  base?: number | undefined;
+  band?: number | undefined;
 }
 
-type Size = Omit<WholeFormat, "id" | "frame" | "interior" | "tile" | "top_" | "back" | "shelf">;
+type Size = Omit<
+  WholeFormat,
+  "id" | "frame" | "interior" | "tile" | "top_" | "back" | "shelf" | "bay"
+>;
 const SIZES: Record<string, Size> = {
   "ada-alto": {
     W: 1417,
@@ -812,6 +824,73 @@ const SIZES: Record<string, Size> = {
   },
 };
 
+/** Corinzio 2: one photograph per format and wood, the same bookcase in every wood (built by
+ *  strumenti/corinzio2.py, which prints these measures). No shelves in the photos: the shelf is
+ *  made from the bookcase's own floor, so they stand wherever the books need them. */
+export const C2_WOODS = ["ciliegio-americano", "mogano-sapelli", "noce"] as const;
+const C2: Record<"alto" | "medio" | "doppio", Size> = {
+  alto: {
+    W: 1202,
+    H: 2325,
+    x0: 170,
+    x1: 1032,
+    top: 231,
+    deck: 1993,
+    h: 1762,
+    p: 587,
+    rows: [587, 587, 587],
+    bays: [[0, 862]],
+    th: 49,
+    sh: 93,
+    stand: 0,
+    topH: 1762,
+    backH: 1762,
+    frieze: [158, 230],
+  },
+  medio: {
+    W: 1477,
+    H: 2059,
+    x0: 182,
+    x1: 1296,
+    top: 209,
+    deck: 1863,
+    h: 1654,
+    p: 551,
+    rows: [551, 551, 551],
+    bays: [[0, 1114]],
+    th: 47,
+    sh: 87,
+    stand: 0,
+    topH: 1654,
+    backH: 1654,
+    frieze: [138, 206],
+  },
+  doppio: {
+    W: 1504,
+    H: 1312,
+    x0: 117,
+    x1: 1385,
+    top: 129,
+    deck: 1123,
+    h: 994,
+    p: 331,
+    rows: [331, 331, 331],
+    bays: [
+      [0, 595],
+      [673, 1268],
+    ],
+    th: 40,
+    sh: 85,
+    stand: 0,
+    topH: 994,
+    backH: 994,
+    frieze: [90, 128],
+    base: 1174,
+    band: 298,
+  },
+};
+for (const w of C2_WOODS) for (const [f, size] of Object.entries(C2)) SIZES[`c2-${w}-${f}`] = size;
+
 const fmt = (file: string): WholeFormat => ({
   id: file,
   frame: pic(file, "cornice"),
@@ -820,6 +899,15 @@ const fmt = (file: string): WholeFormat => ({
   top_: pic(file, "alto"),
   back: pic(file, "sfondo"),
   shelf: pic(file, "mensola"),
+  bay: pic(file, "alto-campata")
+    ? {
+        top: pic(file, "alto-campata"),
+        back: pic(file, "sfondo-campata"),
+        shelf: pic(file, "mensola-campata"),
+        cornice: pic(file, "fascia-alta"),
+        plinth: pic(file, "fascia-bassa"),
+      }
+    : undefined,
   ...SIZES[file]!,
 });
 
@@ -839,6 +927,9 @@ const MODELS: Record<string, string[]> = {
   "luigi-xvi": ["lui-alto", "lui-doppio"],
   regency: ["reg-alto", "reg-doppio"],
   adam: ["ada-alto", "ada-doppio"],
+  ...Object.fromEntries(
+    C2_WOODS.map((w) => [`corinzio2-${w}`, [`c2-${w}-alto`, `c2-${w}-medio`, `c2-${w}-doppio`]]),
+  ),
 };
 
 export function wholeFor(model: string): WholeFormat[] | undefined {

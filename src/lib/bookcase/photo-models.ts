@@ -5,7 +5,7 @@
 import type { Finish } from "./catalog";
 import type { PhotoSet } from "./photo-woods";
 import { bandsFor, wideFor } from "./photo-bands";
-import { wholeFor } from "./photo-whole";
+import { C2_WOODS, wholeFor } from "./photo-whole";
 import { twinFor } from "./photo-twins";
 
 const files = import.meta.glob("../../assets/photo-models/*.webp", {
@@ -457,3 +457,38 @@ export function redoneIonic(id: string):
     },
   };
 }
+
+const wholeFiles = import.meta.glob("../../assets/photo-whole/c2-*-campione.webp", {
+  eager: true,
+  import: "default",
+}) as Record<string, string>;
+
+/** Corinzio 2: the same bookcase photographed in three woods, used whole in every format */
+const C2_COLORS: Record<(typeof C2_WOODS)[number], [string, string]> = {
+  "ciliegio-americano": ["Ciliegio americano", "#8a4f2c"],
+  "mogano-sapelli": ["Mogano Sapelli", "#6a2e1c"],
+  noce: ["Noce", "#6b4227"],
+};
+export const CORINZIO2_WOODS: (Finish & { photo: PhotoSet })[] = C2_WOODS.map((w) => {
+  const sample = wholeFiles[`../../assets/photo-whole/c2-${w}-campione.webp`] ?? "";
+  return {
+    id: w,
+    label: C2_COLORS[w][0],
+    color: C2_COLORS[w][1],
+    tone: "dark",
+    texV: sample,
+    texH: sample,
+    photo: {
+      // only the whole photographs are used: every window has a format
+      crown: "",
+      column: "",
+      columnRight: "",
+      base: "",
+      back: "",
+      shelf: "",
+      geometry: LIST[0]!.g,
+      ink: "light",
+      whole: wholeFor(`corinzio2-${w}`),
+    },
+  };
+});

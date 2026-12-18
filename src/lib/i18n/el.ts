@@ -701,4 +701,13 @@ export const el: Record<string, string> = {
   "err.read": "Δεν ήταν δυνατή η ανάγνωση του αρχείου: δοκιμάστε ξανά.",
   "err.pdfOpen": "Δεν ήταν δυνατό το άνοιγμα του PDF αυτή τη στιγμή: δοκιμάστε ξανά.",
   "vault.mainTitle": "Κύρια ενότητα",
+  "cat.variant.corinzio2-foto": "Κορινθιακό 2",
+  "cat.variant.corinzio2-foto.d": "Από φωτογραφία πραγματικού επίπλου, σε τρία ξύλα",
+  "cat.finish.mogano-sapelli": "Μαόνι σαπέλι",
+  "lib.filter": "Φίλτρο",
+  "opt.barTheme": "Εμφάνιση γραμμής",
+  "opt.barTheme.auto": "Αυτόματα",
+  "opt.barTheme.light": "Ανοιχτή",
+  "opt.barTheme.dark": "Σκοτεινή",
+  "opt.barThemeHint": "Το Αυτόματα ακολουθεί το ανοιχτό ή σκοτεινό θέμα της συσκευής.",
 };

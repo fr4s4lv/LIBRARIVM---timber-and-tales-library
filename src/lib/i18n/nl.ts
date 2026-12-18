@@ -701,4 +701,13 @@ export const nl: Record<string, string> = {
   "err.read": "Het bestand kon niet worden gelezen: opnieuw proberen.",
   "err.pdfOpen": "De pdf kon nu niet worden geopend: opnieuw proberen.",
   "vault.mainTitle": "Hoofdsectie",
+  "cat.variant.corinzio2-foto": "Korinthisch 2",
+  "cat.variant.corinzio2-foto.d": "Naar de foto van een echte boekenkast, in drie houtsoorten",
+  "cat.finish.mogano-sapelli": "Sapeli-mahonie",
+  "lib.filter": "Filter",
+  "opt.barTheme": "Uiterlijk van de balk",
+  "opt.barTheme.auto": "Automatisch",
+  "opt.barTheme.light": "Licht",
+  "opt.barTheme.dark": "Donker",
+  "opt.barThemeHint": "Automatisch volgt het lichte of donkere thema van het apparaat.",
 };

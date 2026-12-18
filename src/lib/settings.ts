@@ -61,6 +61,8 @@ export interface Settings {
    * the title of the architrave brings it back for a moment)
    */
   toolbar?: ToolbarMode | undefined;
+  /** the bar above the bookcase light or dark; "auto" (or unset): as the device's theme */
+  barTheme?: "auto" | "light" | "dark" | undefined;
   /** computers: the Realistico bookcases two side by side, when the window is wide */
   doubleBay?: boolean | undefined;
   /** Realistico: the photographed bookcase stretched a little to fill the window */

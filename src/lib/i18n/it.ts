@@ -703,4 +703,13 @@ export const it = {
   "err.read": "Non è stato possibile leggere il file: riprovare.",
   "err.pdfOpen": "Non è stato possibile aprire il PDF in questo momento: riprovare.",
   "vault.mainTitle": "Sezione principale",
+  "cat.variant.corinzio2-foto": "Corinzio 2",
+  "cat.variant.corinzio2-foto.d": "Dalla fotografia di un vero mobile, in tre legni",
+  "cat.finish.mogano-sapelli": "Mogano Sapelli",
+  "lib.filter": "Filtro",
+  "opt.barTheme": "Aspetto della barra",
+  "opt.barTheme.auto": "Automatico",
+  "opt.barTheme.light": "Chiaro",
+  "opt.barTheme.dark": "Scuro",
+  "opt.barThemeHint": "Automatico segue il tema chiaro o scuro del dispositivo.",
 } as const;

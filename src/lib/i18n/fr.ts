@@ -709,4 +709,13 @@ export const fr: Record<string, string> = {
   "err.read": "Impossible de lire le fichier : réessayer.",
   "err.pdfOpen": "Impossible d'ouvrir le PDF pour le moment : réessayer.",
   "vault.mainTitle": "Section principale",
+  "cat.variant.corinzio2-foto": "Corinthien 2",
+  "cat.variant.corinzio2-foto.d": "D'après la photo d'un vrai meuble, en trois bois",
+  "cat.finish.mogano-sapelli": "Acajou sapelli",
+  "lib.filter": "Filtre",
+  "opt.barTheme": "Apparence de la barre",
+  "opt.barTheme.auto": "Automatique",
+  "opt.barTheme.light": "Clair",
+  "opt.barTheme.dark": "Sombre",
+  "opt.barThemeHint": "Automatique suit le thème clair ou sombre de l'appareil.",
 };

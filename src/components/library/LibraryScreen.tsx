@@ -13,7 +13,8 @@ import {
   Check,
   ChevronLeft,
   MoreHorizontal,
-  Paintbrush,
+  Landmark,
+  ChevronDown,
   Pencil,
   Plus,
   Search,
@@ -97,6 +98,28 @@ function useWideWindow() {
   return wide;
 }
 
+/** the bar light or dark: as chosen, or as the device's theme (and following it when it changes) */
+function useBarTheme(choice: "auto" | "light" | "dark" | undefined): "light" | "dark" {
+  const query = "(prefers-color-scheme: dark)";
+  // read after the first render: the page is prepared without knowing the device's theme
+  const [dark, setDark] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (!window.matchMedia) return;
+    const mq = window.matchMedia(query);
+    const on = () => setDark(mq.matches);
+    on();
+    mq.addEventListener?.("change", on);
+    return () => mq.removeEventListener?.("change", on);
+  }, []);
+  return choice === "light"
+    ? "light"
+    : choice === "dark"
+      ? "dark"
+      : dark === false
+        ? "light"
+        : "dark";
+}
+
 /** the window's shape, as the bookcase sees it (it may change photo, or bays, when it changes) */
 function useWindowShape() {
   const [shape, setShape] = useState(windowShape);
@@ -142,13 +165,19 @@ export function LibraryScreen() {
     p: number;
     th: number;
     gap: number;
+    /** the most books a bay takes with covers still of a readable size */
+    cap: number;
   } | null>(null);
   const photoShelves =
     settings.style === "fotorealistico" && !!(finish.photo?.bands || finish.photo?.whole);
   // the photographed formats usable in this window (as the bookcase chooses them)
   const whole =
     settings.style === "fotorealistico" &&
-    usableFormats(finish.photo?.whole, shape, allowDouble).length > 0;
+    usableFormats(
+      finish.photo?.whole,
+      shape,
+      allowDouble || !!finish.photo?.whole?.some((f) => f.bay),
+    ).length > 0;
   // no photo with two bays: two photographed pieces joined, in a wide window
   const twin =
     allowDouble && settings.style === "fotorealistico" && !whole && shape === "wide" && wide;
@@ -157,7 +186,8 @@ export function LibraryScreen() {
   // allow: a cover is never taller than its compartment
   // the chosen number of books per shelf (per bay); with fewer than fit, a cover never grows taller
   // than its compartment (see --book-max-w)
-  const perBay = booksPerShelfFor(settings, device);
+  // (never so many that the covers get tiny: a narrow bay of a bookcase built to fill the window)
+  const perBay = Math.min(booksPerShelfFor(settings, device), band?.cap ?? 99);
   const bays = whole ? (band?.bays ?? 1) : twin ? 2 : 1;
   const perShelf = perBay * bays;
   // the spines on the photo's shelves: as tall as the books of a compartment; with two bays, a
@@ -169,6 +199,12 @@ export function LibraryScreen() {
   const photoKey = `${settings.style}/${variant.id}/${finish.id}`;
 
   const [filter, setFilter] = useState<Filter>("all");
+  const filters: [Filter, string][] = [
+    ["all", t("lib.tab.all")],
+    ["reading", t("lib.tab.reading")],
+    ["favorites", t("lib.tab.favorites")],
+    ["collections", t("lib.tab.collections")],
+  ];
   const sort: Sort = settings.librarySort ?? "recent";
   const setSort = setLibrarySort;
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set<string>());
@@ -309,6 +345,7 @@ export function LibraryScreen() {
             p,
             th,
             gap: num("--pb-gap") || 0,
+            cap: Math.max(2, Math.floor((num("--pb-w") * u - pad + gap) / (84 + gap))),
           });
           setMinRows(Math.max(2, Math.ceil((h - s0 * u) / (p * u)) + 1));
           return;
@@ -513,6 +550,7 @@ export function LibraryScreen() {
   };
 
   const shellVars = finishCssVars(finish) as CSSProperties;
+  const barTheme = useBarTheme(settings.barTheme);
   const empty = ready && libBooks.length === 0 && !inVault;
   const noMatches =
     ready && !inVault && libBooks.length > 0 && visible.length === 0 && !showCollectionList;
@@ -524,6 +562,7 @@ export function LibraryScreen() {
       data-bar-hidden={barHidden || undefined}
       data-tone={finish.tone}
       data-style={settings.style}
+      data-bar-theme={barTheme}
       style={shellVars}
       onDragOver={(e) => {
         if (e.dataTransfer.types.includes("Files")) {
@@ -551,7 +590,7 @@ export function LibraryScreen() {
             className="toolbar-surface safe-top relative z-20"
             data-shelf={`${settings.style}-${variant.id}`}
           >
-            <div className="toolbar-row1 flex h-14 items-center gap-2 px-3 sm:px-5">
+            <div className="toolbar-row1 flex items-center gap-2">
               {searching ? (
                 <div className="flex flex-1 items-center gap-2">
                   <Search className="size-4 opacity-70" />
@@ -635,32 +674,119 @@ export function LibraryScreen() {
                   </div>
                 </div>
               ) : (
-                <div className="grid min-w-0 flex-1 grid-cols-[1fr_auto_1fr] items-center gap-2">
-                  {/* a sinistra: opzioni e stile; al centro il titolo; a destra: modifica e importa */}
-                  <div className="flex min-w-0 items-center justify-start gap-2">
-                    <button
-                      type="button"
-                      className="toolbar-btn"
-                      onClick={() => setOptionsOpen(true)}
-                      aria-label={t("lib.options")}
-                    >
-                      <SlidersHorizontal className="size-4" />
-                    </button>
-                    <button
-                      type="button"
-                      className="toolbar-btn"
-                      onClick={() => setStyleOpen(true)}
-                      aria-label={t("lib.styleAria")}
-                    >
-                      <Paintbrush className="size-4" />
-                      <span className="hidden sm:inline">{t("lib.style")}</span>
-                    </button>
-                  </div>
-                  <h1 className="truncate text-center font-display text-[1.65rem] font-semibold tracking-wide">
-                    Librarium
-                  </h1>
-                  <div className="flex min-w-0 items-center justify-end gap-2">
+                <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
+                  {/* una riga sola: opzioni e stile, i filtri al centro, poi ricerca, ordine,
+                      modifica e aggiungi (il nome è inciso sul mobile) */}
+                  <button
+                    type="button"
+                    className="toolbar-btn"
+                    onClick={() => setOptionsOpen(true)}
+                    aria-label={t("lib.options")}
+                  >
+                    <SlidersHorizontal className="size-4" />
+                  </button>
+                  <button
+                    type="button"
+                    className="toolbar-btn"
+                    onClick={() => setStyleOpen(true)}
+                    aria-label={t("lib.styleAria")}
+                  >
+                    <Landmark className="size-4" />
+                  </button>
+                  <div className="flex min-w-0 flex-1 justify-center">
                     {libBooks.length > 0 ? (
+                      <>
+                        <div className="segmented bar-tabs" role="tablist">
+                          {filters.map(([id, label]) => (
+                            <button
+                              key={id}
+                              type="button"
+                              role="tab"
+                              aria-selected={filter === id}
+                              data-active={filter === id}
+                              onClick={() => {
+                                setFilter(id);
+                                setOpenCollectionId(null);
+                              }}
+                            >
+                              {label}
+                            </button>
+                          ))}
+                        </div>
+                        {/* sul telefono i filtri in un menu a tendina */}
+                        <DropdownMenu>
+                          <DropdownMenuTrigger
+                            className="toolbar-btn toolbar-pick"
+                            aria-label={t("lib.filter")}
+                          >
+                            {filters.find(([id]) => id === filter)?.[1]}
+                            <ChevronDown className="toolbar-chev" />
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent
+                            align="center"
+                            className="bar-menu min-w-[11rem]"
+                            data-bar-theme={barTheme}
+                          >
+                            <DropdownMenuRadioGroup
+                              value={filter}
+                              onValueChange={(v) => {
+                                setFilter(v as Filter);
+                                setOpenCollectionId(null);
+                              }}
+                            >
+                              {filters.map(([id, label]) => (
+                                <DropdownMenuRadioItem key={id} value={id}>
+                                  {label}
+                                </DropdownMenuRadioItem>
+                              ))}
+                            </DropdownMenuRadioGroup>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </>
+                    ) : null}
+                  </div>
+                  {libBooks.length > 0 ? (
+                    <>
+                      <button
+                        type="button"
+                        className="toolbar-btn"
+                        onClick={() => setSearching(true)}
+                        aria-label={t("lib.search")}
+                      >
+                        <Search className="size-4" />
+                      </button>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger className="toolbar-btn" aria-label={t("lib.sort")}>
+                          <ArrowDownUp className="size-4" />
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent
+                          align="end"
+                          className="bar-menu"
+                          data-bar-theme={barTheme}
+                        >
+                          <DropdownMenuLabel>{t("lib.sortBy")}</DropdownMenuLabel>
+                          <DropdownMenuRadioGroup
+                            value={sort}
+                            onValueChange={(v) => setSort(v as Sort)}
+                          >
+                            <DropdownMenuRadioItem value="recent">
+                              {t("lib.sort.recent")}
+                            </DropdownMenuRadioItem>
+                            <DropdownMenuRadioItem value="added">
+                              {t("lib.sort.added")}
+                            </DropdownMenuRadioItem>
+                            <DropdownMenuRadioItem value="title">
+                              {t("lib.sort.title")}
+                            </DropdownMenuRadioItem>
+                            <DropdownMenuRadioItem value="author">
+                              {t("lib.sort.author")}
+                            </DropdownMenuRadioItem>
+                            <DropdownMenuRadioItem value="manual">
+                              {t("lib.sort.manual")}
+                            </DropdownMenuRadioItem>
+                          </DropdownMenuRadioGroup>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
                       <button
                         type="button"
                         className="toolbar-btn"
@@ -669,97 +795,27 @@ export function LibraryScreen() {
                         aria-label={editing ? t("lib.endEdit") : t("lib.edit")}
                       >
                         {editing ? <Check className="size-4" /> : <Pencil className="size-4" />}
-                        <span className="hidden sm:inline">
-                          {editing ? t("lib.done") : t("lib.edit")}
-                        </span>
                       </button>
-                    ) : null}
-                    <DropdownMenu>
-                      <DropdownMenuTrigger className="toolbar-btn" aria-label={t("lib.importAria")}>
-                        <Plus className="size-4" />
-                        <span className="hidden sm:inline">{t("lib.import")}</span>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem onSelect={() => openImport()}>
-                          <BookPlus className="size-4" /> {t("lib.importBooks")}
-                        </DropdownMenuItem>
-                        <DropdownMenuItem
-                          onSelect={() => window.setTimeout(() => setNewDiaryOpen(true), 0)}
-                        >
-                          <BookHeart className="size-4" /> {t("diary.new")}
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </div>
-                </div>
-              )}
-            </div>
-            {libBooks.length > 0 && !inVault ? (
-              <div className="toolbar-row2 flex items-center justify-between gap-2 px-3 pb-2.5 sm:px-5">
-                <button
-                  type="button"
-                  className="toolbar-btn flex-none"
-                  onClick={() => setSearching(true)}
-                  aria-label={t("lib.search")}
-                >
-                  <Search className="size-4" />
-                </button>
-                <div className="segmented" role="tablist">
-                  {(
-                    [
-                      ["all", t("lib.tab.all")],
-                      ["reading", t("lib.tab.reading")],
-                      ["favorites", t("lib.tab.favorites")],
-                      ["collections", t("lib.tab.collections")],
-                    ] as [Filter, string][]
-                  ).map(([id, label]) => (
-                    <button
-                      key={id}
-                      type="button"
-                      role="tab"
-                      aria-selected={filter === id}
-                      data-active={filter === id}
-                      onClick={() => {
-                        setFilter(id);
-                        setOpenCollectionId(null);
-                      }}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-                <div className="flex flex-none items-center gap-1">
+                    </>
+                  ) : null}
                   <DropdownMenu>
-                    <DropdownMenuTrigger className="toolbar-btn" aria-label={t("lib.sort")}>
-                      <ArrowDownUp className="size-4" />
+                    <DropdownMenuTrigger className="toolbar-btn" aria-label={t("lib.importAria")}>
+                      <Plus className="size-4" />
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuLabel>{t("lib.sortBy")}</DropdownMenuLabel>
-                      <DropdownMenuRadioGroup
-                        value={sort}
-                        onValueChange={(v) => setSort(v as Sort)}
+                    <DropdownMenuContent align="end" className="bar-menu" data-bar-theme={barTheme}>
+                      <DropdownMenuItem onSelect={() => openImport()}>
+                        <BookPlus className="size-4" /> {t("lib.importBooks")}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        onSelect={() => window.setTimeout(() => setNewDiaryOpen(true), 0)}
                       >
-                        <DropdownMenuRadioItem value="recent">
-                          {t("lib.sort.recent")}
-                        </DropdownMenuRadioItem>
-                        <DropdownMenuRadioItem value="added">
-                          {t("lib.sort.added")}
-                        </DropdownMenuRadioItem>
-                        <DropdownMenuRadioItem value="title">
-                          {t("lib.sort.title")}
-                        </DropdownMenuRadioItem>
-                        <DropdownMenuRadioItem value="author">
-                          {t("lib.sort.author")}
-                        </DropdownMenuRadioItem>
-                        <DropdownMenuRadioItem value="manual">
-                          {t("lib.sort.manual")}
-                        </DropdownMenuRadioItem>
-                      </DropdownMenuRadioGroup>
+                        <BookHeart className="size-4" /> {t("diary.new")}
+                      </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </div>
-              </div>
-            ) : null}
+              )}
+            </div>
             {filter === "collections" && openCollection ? (
               <div className="flex items-center gap-1 px-3 pb-2.5 sm:px-5">
                 <button

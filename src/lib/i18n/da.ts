@@ -690,4 +690,13 @@ export const da: Record<string, string> = {
   "err.read": "Filen kunne ikke læses: prøv igen.",
   "err.pdfOpen": "PDF'en kunne ikke åbnes lige nu: prøv igen.",
   "vault.mainTitle": "Hovedsektion",
+  "cat.variant.corinzio2-foto": "Korintisk 2",
+  "cat.variant.corinzio2-foto.d": "Efter fotoet af en rigtig reol, i tre træsorter",
+  "cat.finish.mogano-sapelli": "Sapeli-mahogni",
+  "lib.filter": "Filter",
+  "opt.barTheme": "Bjælkens udseende",
+  "opt.barTheme.auto": "Automatisk",
+  "opt.barTheme.light": "Lys",
+  "opt.barTheme.dark": "Mørk",
+  "opt.barThemeHint": "Automatisk følger enhedens lyse eller mørke tema.",
 };

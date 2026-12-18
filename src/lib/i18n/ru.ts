@@ -693,4 +693,13 @@ export const ru: Record<string, string> = {
   "err.read": "Не удалось прочитать файл: повторите попытку.",
   "err.pdfOpen": "Сейчас не удалось открыть PDF: повторите попытку.",
   "vault.mainTitle": "Основной раздел",
+  "cat.variant.corinzio2-foto": "Коринфский 2",
+  "cat.variant.corinzio2-foto.d": "По фотографии настоящего шкафа, в трёх породах дерева",
+  "cat.finish.mogano-sapelli": "Красное дерево сапеле",
+  "lib.filter": "Фильтр",
+  "opt.barTheme": "Вид панели",
+  "opt.barTheme.auto": "Авто",
+  "opt.barTheme.light": "Светлая",
+  "opt.barTheme.dark": "Тёмная",
+  "opt.barThemeHint": "Авто: как светлая или тёмная тема устройства.",
 };

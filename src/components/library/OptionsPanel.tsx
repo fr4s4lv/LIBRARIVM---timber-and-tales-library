@@ -185,6 +185,29 @@ export function OptionsPanel({ open, onOpenChange, onOpenStyle, onOpenInfo }: Pr
           </section>
 
           <section>
+            <SectionTitle>{t("opt.barTheme")}</SectionTitle>
+            <div className="grid grid-cols-3 gap-2">
+              {(["auto", "light", "dark"] as const).map((m) => {
+                const active = (settings.barTheme ?? "auto") === m;
+                return (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => updateSettings((s) => ({ ...s, barTheme: m }))}
+                    className={cn(
+                      "rounded-lg border py-2.5 text-sm font-semibold transition",
+                      active ? "border-primary bg-accent text-primary" : "hover:bg-muted",
+                    )}
+                  >
+                    {t(`opt.barTheme.${m}`)}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground">{t("opt.barThemeHint")}</p>
+          </section>
+
+          <section>
             <SectionTitle>{t("opt.paper")}</SectionTitle>
             <PaperPicker
               value={settings.reader.paper}

@@ -696,4 +696,14 @@ export const pl: Record<string, string> = {
   "err.read": "Nie udało się odczytać pliku: spróbuj ponownie.",
   "err.pdfOpen": "Nie udało się teraz otworzyć pliku PDF: spróbuj ponownie.",
   "vault.mainTitle": "Sekcja główna",
+  "cat.variant.corinzio2-foto": "Koryncki 2",
+  "cat.variant.corinzio2-foto.d":
+    "Na podstawie zdjęcia prawdziwego mebla, w trzech gatunkach drewna",
+  "cat.finish.mogano-sapelli": "Mahoń sapeli",
+  "lib.filter": "Filtr",
+  "opt.barTheme": "Wygląd paska",
+  "opt.barTheme.auto": "Automatycznie",
+  "opt.barTheme.light": "Jasny",
+  "opt.barTheme.dark": "Ciemny",
+  "opt.barThemeHint": "Automatycznie: zgodnie z jasnym lub ciemnym motywem urządzenia.",
 };

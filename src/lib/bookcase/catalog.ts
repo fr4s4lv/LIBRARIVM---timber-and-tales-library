@@ -44,7 +44,7 @@ import ulivoNH from "@/assets/wood-ulivo-nuovo-h.jpg";
 import radicaNV from "@/assets/wood-radica-nuova.jpg";
 import radicaNH from "@/assets/wood-radica-nuova-h.jpg";
 
-import { PHOTO_MODELS } from "./photo-models";
+import { CORINZIO2_WOODS, PHOTO_MODELS } from "./photo-models";
 import { PHOTO_WOODS, PHOTO_WOODS_SIMPLE, type PhotoSet } from "./photo-woods";
 
 export type ShelfStyle = "antico" | "classico" | "moderno" | "fotorealistico";
@@ -370,12 +370,25 @@ export const STYLES: StyleDef[] = [
         description: "Intagliato, dalle fotografie di un vero mobile",
       },
       // the others in historical order of their style
-      ...PHOTO_MODELS.map((m) => ({
-        id: `${m.id}-foto`,
-        label: m.label,
-        description: "Dalla fotografia di un vero mobile",
-        finishes: [m.finish],
-      })),
+      ...PHOTO_MODELS.flatMap((m) => [
+        {
+          id: `${m.id}-foto`,
+          label: m.label,
+          description: "Dalla fotografia di un vero mobile",
+          finishes: [m.finish],
+        },
+        // the new Corinzio, next to the first one until one of the two is chosen
+        ...(m.id === "corinzio"
+          ? [
+              {
+                id: "corinzio2-foto",
+                label: "Corinzio 2",
+                description: "Dalla fotografia di un vero mobile, in tre legni",
+                finishes: CORINZIO2_WOODS,
+              },
+            ]
+          : []),
+      ]),
     ],
     finishes: PHOTO_WOODS,
   },

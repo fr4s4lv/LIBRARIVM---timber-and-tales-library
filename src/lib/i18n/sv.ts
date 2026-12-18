@@ -690,4 +690,13 @@ export const sv: Record<string, string> = {
   "err.read": "Filen kunde inte läsas: försök igen.",
   "err.pdfOpen": "PDF:en kunde inte öppnas just nu: försök igen.",
   "vault.mainTitle": "Huvudavsnitt",
+  "cat.variant.corinzio2-foto": "Korintisk 2",
+  "cat.variant.corinzio2-foto.d": "Efter fotot av en riktig bokhylla, i tre träslag",
+  "cat.finish.mogano-sapelli": "Sapelli-mahogny",
+  "lib.filter": "Filter",
+  "opt.barTheme": "Fältets utseende",
+  "opt.barTheme.auto": "Automatiskt",
+  "opt.barTheme.light": "Ljust",
+  "opt.barTheme.dark": "Mörkt",
+  "opt.barThemeHint": "Automatiskt följer enhetens ljusa eller mörka tema.",
 };

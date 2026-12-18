@@ -694,4 +694,13 @@ export const ro: Record<string, string> = {
   "err.read": "Fișierul nu a putut fi citit: reîncercați.",
   "err.pdfOpen": "PDF-ul nu a putut fi deschis acum: reîncercați.",
   "vault.mainTitle": "Secțiune principală",
+  "cat.variant.corinzio2-foto": "Corintic 2",
+  "cat.variant.corinzio2-foto.d": "După fotografia unui mobilier real, în trei esențe",
+  "cat.finish.mogano-sapelli": "Mahon sapelli",
+  "lib.filter": "Filtru",
+  "opt.barTheme": "Aspectul barei",
+  "opt.barTheme.auto": "Automat",
+  "opt.barTheme.light": "Luminos",
+  "opt.barTheme.dark": "Întunecat",
+  "opt.barThemeHint": "Automat urmează tema luminoasă sau întunecată a dispozitivului.",
 };

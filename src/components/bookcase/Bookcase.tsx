@@ -252,21 +252,42 @@ const WholeBookcase = forwardRef<
   const f =
     (room && room.w && room.h ? pickFormat(formats, room.w, room.h, allowDouble) : undefined) ??
     formats[0]!;
-  const u = room && room.w && room.h ? Math.min(room.w / f.W, room.h / f.H) : 0;
-  // fitted: the free side stretched up to 12%, the books with it (the page lays them out unstretched)
-  const stretch =
-    fit && u > 0 && room
-      ? ([Math.min(1.12, room.w / (f.W * u)), Math.min(1.12, room.h / (f.H * u))] as const)
-      : undefined;
   const b1 = f.bays[0]!;
   const b2 = f.bays[1];
+  // A window wider than the photo, with a format that has the pieces of one bay: the bookcase is
+  // built as wide as the window, as many bays as fit (each a little wider or narrower than in the
+  // photo), the photo's columns between them and its two ends at the sides.
+  const span = (() => {
+    if (!room || !room.w || !room.h || !f.bay || !b2) return undefined;
+    if (room.w / room.h <= (f.W / f.H) * 1.02) return undefined;
+    const u = room.h / f.H;
+    const endL = f.x0;
+    const endR = f.W - f.x1;
+    const bay = b1[1] - b1[0];
+    const col = b2[0] - b1[1];
+    const avail = room.w / u - endL - endR;
+    let n = Math.max(2, Math.round((avail + col) / (bay + col)));
+    const stretchOf = (k: number) => (avail - (k - 1) * col) / (k * bay);
+    if (stretchOf(n) > 1.22) n += 1;
+    if (stretchOf(n) < 0.82 && n > 2) n -= 1;
+    return { u, n, s: stretchOf(n), endL, endR, bay, col, inner: avail };
+  })();
+  const u = span ? span.u : room && room.w && room.h ? Math.min(room.w / f.W, room.h / f.H) : 0;
+  // fitted: the free side stretched up to 12%, the books with it (the page lays them out unstretched)
+  const stretch =
+    !span && fit && u > 0 && room
+      ? ([Math.min(1.12, room.w / (f.W * u)), Math.min(1.12, room.h / (f.H * u))] as const)
+      : undefined;
+  const nBays = span ? span.n : f.bays.length;
+  const bayW = span ? span.bay * span.s : b1[1] - b1[0];
+  const gapW = span ? span.col : b2 ? b2[0] - b1[1] : 0;
   // the shelves: equally spaced, as many as give the chosen books a compartment of their size
   // (the covers as wide as the bay allows, a little room above them)
-  const inW = (f.x1 - f.x0) * u;
+  const inW = (span ? span.inner : f.x1 - f.x0) * u;
   const pad = inW >= 600 ? 56 : 28;
   const gap = inW >= 600 ? 22 : 14;
   const per = Math.max(1, perBay ?? 3);
-  const bayPx = (b1[1] - b1[0]) * u - (b2 ? pad / 2 : pad);
+  const bayPx = bayW * u - (nBays > 1 ? pad / 2 : pad);
   const coverH = (Math.max(20, bayPx - gap * (per - 1)) / per) * 1.5;
   const want = coverH / 0.84 + f.stand * u;
   const hPx = f.h * u;
@@ -274,13 +295,14 @@ const WholeBookcase = forwardRef<
   let n = u > 0 ? Math.max(2, Math.round(hPx / want)) : 2;
   if (n > 2 && hPx / n < want * 0.8) n -= 1;
   const p = f.h / n;
+  const bayImgs = span && f.bay ? f.bay : undefined;
   const vars = {
     ...(finishCssVars(finish) as CSSProperties),
     ...(u > 0 && {
       "--u": `${u}px`,
-      "--pb-alto": `url(${f.top_})`,
-      "--pb-back": `url(${f.back})`,
-      "--pb-shelf": `url(${f.shelf})`,
+      "--pb-alto": `url(${bayImgs?.top ?? f.top_})`,
+      "--pb-back": `url(${bayImgs?.back ?? f.back})`,
+      "--pb-shelf": `url(${bayImgs?.shelf ?? f.shelf})`,
       "--pb-backh": f.backH,
       "--pb-sh": f.sh,
       "--pb-stand": f.stand,
@@ -288,18 +310,40 @@ const WholeBookcase = forwardRef<
       "--pb-p": p,
       "--pb-s0": p,
       "--pb-th": f.stand,
-      "--pb-w": b1[1] - b1[0],
-      "--pb-gap": b2 ? b2[0] - b1[1] : 0,
+      "--pb-w": bayW,
+      "--pb-gap": nBays > 1 ? gapW : 0,
+      "--pb-bay": `${bayW * u}px`,
     }),
   } as CSSProperties;
-  // with two bays, half of the books in each, the middle column in between
+  // with more bays, the books shared out among them, a column in between each two
   const sel = ".bookcase[data-whole][data-bands]";
   let css = "";
-  if (b2 && perBay) {
-    const col = (w: number) => `repeat(${perBay}, minmax(0, ${w}fr))`;
-    css += `\n${sel} .bc-books { grid-template-columns: ${col(b1[1] - b1[0])} calc(${b2[0] - b1[1]} * var(--u) + 2 * var(--row-pad, 14px) - 2 * var(--book-gap, 14px)) ${col(b2[1] - b2[0])}; }
-${sel} .bc-books > :nth-child(${perBay + 1}) { grid-column-start: ${perBay + 2}; }`;
+  if (nBays > 1 && perBay) {
+    const col = `repeat(${perBay}, minmax(0, ${bayW}fr))`;
+    const between = `calc(${gapW} * var(--u) + 2 * var(--row-pad, 14px) - 2 * var(--book-gap, 14px))`;
+    css += `\n${sel} .bc-books { grid-template-columns: ${Array.from({ length: nBays }, () => col).join(` ${between} `)}; }`;
+    for (let k = 1; k < nBays; k++)
+      css += `\n${sel} .bc-books > :nth-child(${k * perBay + 1}) { grid-column-start: ${k * (perBay + 1) + 1}; }`;
   }
+  const frame = (left: number, width: number, from: number, sx = 1) => (
+    <div
+      key={left}
+      className="bc-whole-frame"
+      aria-hidden
+      style={{
+        left: left * u,
+        width: width * u,
+        right: "auto",
+        top: f.top * u - 1,
+        bottom: "auto",
+        height: ((f.base ?? f.H) - f.top) * u + 2,
+        backgroundImage: `url(${f.frame})`,
+        backgroundSize: `${f.W * u * sx}px ${f.H * u}px`,
+        backgroundPosition: `${-from * u * sx}px ${-f.top * u + 1}px`,
+      }}
+    />
+  );
+  const width = span ? room!.w : f.W * u;
   return (
     <div
       ref={ref}
@@ -309,14 +353,15 @@ ${sel} .bc-books > :nth-child(${perBay + 1}) { grid-column-start: ${perBay + 2};
       data-tone={finish.tone}
       data-bands
       data-whole
-      data-bays={f.bays.length}
+      data-span={span ? "" : undefined}
+      data-bays={nBays}
       style={vars}
     >
       {u > 0 && css ? <style>{css}</style> : null}
       <div
         className="bc-whole"
         style={{
-          width: f.W * u,
+          width,
           height: f.H * u,
           ...(stretch && { transform: `scale(${stretch[0]}, ${stretch[1]})` }),
         }}
@@ -324,9 +369,9 @@ ${sel} .bc-books > :nth-child(${perBay + 1}) { grid-column-start: ${perBay + 2};
         <div
           className="bc-whole-in"
           style={{
-            left: f.x0 * u,
+            left: (span ? span.endL : f.x0) * u,
             top: f.top * u,
-            width: (f.x1 - f.x0) * u,
+            width: inW,
             height: (f.deck - f.top) * u,
           }}
         >
@@ -334,11 +379,69 @@ ${sel} .bc-books > :nth-child(${perBay + 1}) { grid-column-start: ${perBay + 2};
             {children}
           </div>
         </div>
-        <div
-          className="bc-whole-frame"
-          aria-hidden
-          style={{ backgroundImage: `url(${f.frame})` }}
-        />
+        {span && f.bay ? (
+          <>
+            {/* between cornice and plinth: the ends, the bays and the columns of the photo */}
+            {frame(0, span.endL, 0)}
+            {Array.from({ length: span.n }, (_, i) => {
+              const x = span.endL + i * (bayW + span.col);
+              return [
+                frame(x, bayW, f.x0, span.s),
+                i < span.n - 1 ? frame(x + bayW, span.col, f.x0 + b1[1]) : null,
+              ];
+            })}
+            {frame(span.endL + span.inner, span.endR, f.x1)}
+            {/* cornice and plinth: one piece across, the photo's ends at the sides */}
+            {(
+              [
+                ["cornice", 0, f.top],
+                ["plinth", f.base ?? f.deck, f.H],
+              ] as const
+            ).map(([part, y0, y1]) => (
+              <div
+                key={part}
+                className="bc-whole-band"
+                aria-hidden
+                style={{
+                  top: y0 * u,
+                  height: (y1 - y0) * u,
+                  ["--band" as string]: `url(${f.bay![part]})`,
+                  ["--frame" as string]: `url(${f.frame})`,
+                  ["--bw" as string]: `${(f.band ?? 300) * 2 * u}px`,
+                  ["--end-l" as string]: `${(f.x0 + 40) * u}px`,
+                  ["--end-r" as string]: `${(f.W - f.x1 + 40) * u}px`,
+                  ["--fw" as string]: `${f.W * u}px`,
+                  ["--fh" as string]: `${f.H * u}px`,
+                  ["--fy" as string]: `${-y0 * u}px`,
+                }}
+              >
+                <i className="l" />
+                <i className="m" />
+                <i className="r" />
+              </div>
+            ))}
+          </>
+        ) : (
+          <div
+            className="bc-whole-frame"
+            aria-hidden
+            style={{ backgroundImage: `url(${f.frame})` }}
+          />
+        )}
+        {f.frieze && u > 0 ? (
+          <div
+            className="bc-whole-title"
+            aria-hidden
+            style={{
+              top: f.frieze[0] * u,
+              height: (f.frieze[1] - f.frieze[0]) * u,
+              fontSize: (f.frieze[1] - f.frieze[0]) * u * 0.6,
+              ...(span ? { left: 0, right: 0 } : { left: f.x0 * u, width: (f.x1 - f.x0) * u }),
+            }}
+          >
+            LIBRARIVM
+          </div>
+        ) : null}
         {onCrownTap ? (
           <button
             type="button"
@@ -387,7 +490,9 @@ export const Bookcase = forwardRef<HTMLDivElement, Props>(function Bookcase(
   // a format for phones held upright (9:16) only there: elsewhere it would stand narrow in the
   // middle, and the pieces (or another format) fill better
   const shape = useWindowShape();
-  const whole = usableFormats(finish.photo?.whole, shape, allowDouble);
+  // a bookcase that can be built bay by bay always fills a wide window (as many bays as fit)
+  const fill = allowDouble || !!finish.photo?.whole?.some((f) => f.bay);
+  const whole = usableFormats(finish.photo?.whole, shape, fill);
   if (style === "fotorealistico" && whole.length) {
     return (
       <WholeBookcase
@@ -395,7 +500,7 @@ export const Bookcase = forwardRef<HTMLDivElement, Props>(function Bookcase(
         formats={whole}
         finish={finish}
         variant={variant}
-        allowDouble={allowDouble}
+        allowDouble={fill}
         fit={fitScreen}
         perBay={perBay}
         onCrownTap={onCrownTap}

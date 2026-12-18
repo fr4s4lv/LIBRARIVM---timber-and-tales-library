@@ -91,16 +91,22 @@ def cutout(img):
     return a.astype(np.uint8)
 
 
-def fill_from_inside(img, mask, cols):
-    """pixels of capitals/bases inside the vano get the wall next to them (they scroll)"""
+def fill_from_inside(img, f, area):
+    """pixels of capitals/bases inside the vano get the wall next to them, mirrored (they scroll
+    with the books, so they must look like the wall, not like a piece of capital): one polygon at
+    a time, mirrored on its edge towards the vano"""
     out = img.copy()
-    ys, xs = np.where(mask)
-    for x, side in cols:
-        sel = (xs - x) * side >= 0
-        for y in np.unique(ys[sel]):
-            row = xs[sel][ys[sel] == y]
-            edge = (row.max() + 2) if side > 0 else (row.min() - 2)
-            out[y, row] = img[y, edge]
+    W = img.shape[1]
+    sides = [side for _, side in f["cols"] for _ in (0, 1)]  # capital and base of each column
+    for poly, side in zip(polygons(f), sides):
+        m = np.zeros(img.shape[:2], np.uint8)
+        cv2.fillPoly(m, [poly], 1)
+        m &= area
+        ys, xs = np.where(m > 0)
+        for y in np.unique(ys):
+            row = xs[ys == y]
+            edge = (row.max() + 1) if side > 0 else (row.min() - 1)
+            out[y, row] = img[y, np.clip(2 * edge - row, 0, W - 1)]
     return out
 
 
@@ -165,8 +171,9 @@ def build(fid, f, wood, measures, crop):
     frame = np.dstack([img, alpha])
     frame[hole > 0, 3] = 0
 
-    inner = fill_from_inside(img, (solid > 0) & (np.arange(W0)[None, :] >= x0) & (np.arange(W0)[None, :] < x1)
-                             & (np.arange(H0)[:, None] >= top) & (np.arange(H0)[:, None] < deck), f["cols"])
+    area = ((np.arange(W0)[None, :] >= x0) & (np.arange(W0)[None, :] < x1)
+            & (np.arange(H0)[:, None] >= top) & (np.arange(H0)[:, None] < deck)).astype(np.uint8)
+    inner = fill_from_inside(img, f, area)
     interior = inner[top:deck, x0:x1]
     half = interior[h // 2 :]
     back = np.vstack([half[::-1], half])  # mirrored: seamless below the photographed part and with itself

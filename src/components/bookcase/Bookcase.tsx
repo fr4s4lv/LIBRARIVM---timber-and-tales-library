@@ -266,9 +266,11 @@ const WholeBookcase = forwardRef<
     const bay = b1[1] - b1[0];
     const col = b2[0] - b1[1];
     const avail = room.w / u - endL - endR;
-    let n = Math.max(2, Math.round((avail + col) / (bay + col)));
+    // two or three bays (four only on very wide windows): on a short window, such as a phone held
+    // sideways, the bays get wider rather than more
     const stretchOf = (k: number) => (avail - (k - 1) * col) / (k * bay);
-    if (stretchOf(n) > 1.22) n += 1;
+    let n = Math.min(3, Math.max(2, Math.round((avail + col) / (bay + col))));
+    if (stretchOf(n) > 2) n += 1;
     if (stretchOf(n) < 0.82 && n > 2) n -= 1;
     return { u, n, s: stretchOf(n), endL, endR, bay, col, inner: avail };
   })();
@@ -344,6 +346,26 @@ const WholeBookcase = forwardRef<
     />
   );
   const width = span ? room!.w : f.W * u;
+  // built bay by bay: interior, back and shelves drawn once for each bay, exactly where it is
+  if (span && bayImgs && u > 0) {
+    const xs = Array.from({ length: span.n }, (_, i) => `${i * (bayW + span.col) * u}px`);
+    const each = (v: string) => xs.map(() => v).join(", ");
+    const bw = `${bayW * u}px`;
+    css += `\n${sel}[data-span] .bc-interior {
+  background-image: ${each(`url(${bayImgs.top})`)}, ${each(`url(${bayImgs.back})`)};
+  background-repeat: ${each("no-repeat")}, ${each("repeat-y")};
+  background-size: ${each(`${bw} auto`)}, ${each(`${bw} ${f.backH * u}px`)};
+  background-position: ${xs.map((x) => `${x} 0`).join(", ")}, ${xs.map((x) => `${x} 0`).join(", ")};
+  background-attachment: ${each("local")}, ${each("local")};
+}
+${sel}[data-span] .bc-row::after {
+  background: none;
+  background-image: ${each(`url(${bayImgs.shelf})`)};
+  background-repeat: ${each("no-repeat")};
+  background-size: ${each(`${bw} 100%`)};
+  background-position: ${xs.map((x) => `${x} 0`).join(", ")};
+}`;
+  }
   return (
     <div
       ref={ref}

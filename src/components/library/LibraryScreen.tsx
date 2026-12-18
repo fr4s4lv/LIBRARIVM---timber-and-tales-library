@@ -345,7 +345,12 @@ export function LibraryScreen() {
             p,
             th,
             gap: num("--pb-gap") || 0,
-            cap: Math.max(2, Math.floor((num("--pb-w") * u - pad + gap) / (84 + gap))),
+            // only in a bookcase built bay by bay to fill a wide window, whose bays can be narrow;
+            // elsewhere the number chosen is kept as it is
+            cap:
+              box?.dataset["span"] !== undefined
+                ? Math.max(2, Math.floor((num("--pb-w") * u - pad + gap) / (72 + gap)))
+                : 99,
           });
           setMinRows(Math.max(2, Math.ceil((h - s0 * u) / (p * u)) + 1));
           return;

@@ -124,9 +124,20 @@ function useBarTheme(choice: "auto" | "light" | "dark" | undefined): "light" | "
 function useWindowShape() {
   const [shape, setShape] = useState(windowShape);
   useEffect(() => {
-    const on = () => setShape(windowShape());
+    // on iPhone and iPad the window's size can arrive late after a rotation: looked at again shortly after
+    let late = 0;
+    const on = () => {
+      setShape(windowShape());
+      window.clearTimeout(late);
+      late = window.setTimeout(() => setShape(windowShape()), 350);
+    };
     window.addEventListener("resize", on);
-    return () => window.removeEventListener("resize", on);
+    window.addEventListener("orientationchange", on);
+    return () => {
+      window.clearTimeout(late);
+      window.removeEventListener("resize", on);
+      window.removeEventListener("orientationchange", on);
+    };
   }, []);
   return shape;
 }
@@ -568,6 +579,7 @@ export function LibraryScreen() {
       data-tone={finish.tone}
       data-style={settings.style}
       data-bar-theme={barTheme}
+      data-wall={settings.wall === "solid" ? "solid" : undefined}
       style={shellVars}
       onDragOver={(e) => {
         if (e.dataTransfer.types.includes("Files")) {
@@ -698,6 +710,40 @@ export function LibraryScreen() {
                   >
                     <Landmark className="size-4" />
                   </button>
+                  {libBooks.length > 0 ? (
+                    <DropdownMenu>
+                      <DropdownMenuTrigger className="toolbar-btn" aria-label={t("lib.sort")}>
+                        <ArrowDownUp className="size-4" />
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent
+                        align="start"
+                        className="bar-menu"
+                        data-bar-theme={barTheme}
+                      >
+                        <DropdownMenuLabel>{t("lib.sortBy")}</DropdownMenuLabel>
+                        <DropdownMenuRadioGroup
+                          value={sort}
+                          onValueChange={(v) => setSort(v as Sort)}
+                        >
+                          <DropdownMenuRadioItem value="recent">
+                            {t("lib.sort.recent")}
+                          </DropdownMenuRadioItem>
+                          <DropdownMenuRadioItem value="added">
+                            {t("lib.sort.added")}
+                          </DropdownMenuRadioItem>
+                          <DropdownMenuRadioItem value="title">
+                            {t("lib.sort.title")}
+                          </DropdownMenuRadioItem>
+                          <DropdownMenuRadioItem value="author">
+                            {t("lib.sort.author")}
+                          </DropdownMenuRadioItem>
+                          <DropdownMenuRadioItem value="manual">
+                            {t("lib.sort.manual")}
+                          </DropdownMenuRadioItem>
+                        </DropdownMenuRadioGroup>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  ) : null}
                   <div className="flex min-w-0 flex-1 justify-center">
                     {libBooks.length > 0 ? (
                       <>
@@ -760,38 +806,7 @@ export function LibraryScreen() {
                       >
                         <Search className="size-4" />
                       </button>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger className="toolbar-btn" aria-label={t("lib.sort")}>
-                          <ArrowDownUp className="size-4" />
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent
-                          align="end"
-                          className="bar-menu"
-                          data-bar-theme={barTheme}
-                        >
-                          <DropdownMenuLabel>{t("lib.sortBy")}</DropdownMenuLabel>
-                          <DropdownMenuRadioGroup
-                            value={sort}
-                            onValueChange={(v) => setSort(v as Sort)}
-                          >
-                            <DropdownMenuRadioItem value="recent">
-                              {t("lib.sort.recent")}
-                            </DropdownMenuRadioItem>
-                            <DropdownMenuRadioItem value="added">
-                              {t("lib.sort.added")}
-                            </DropdownMenuRadioItem>
-                            <DropdownMenuRadioItem value="title">
-                              {t("lib.sort.title")}
-                            </DropdownMenuRadioItem>
-                            <DropdownMenuRadioItem value="author">
-                              {t("lib.sort.author")}
-                            </DropdownMenuRadioItem>
-                            <DropdownMenuRadioItem value="manual">
-                              {t("lib.sort.manual")}
-                            </DropdownMenuRadioItem>
-                          </DropdownMenuRadioGroup>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
+
                       <button
                         type="button"
                         className="toolbar-btn"

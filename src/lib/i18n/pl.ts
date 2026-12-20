@@ -706,4 +706,8 @@ export const pl: Record<string, string> = {
   "opt.barTheme.light": "Jasny",
   "opt.barTheme.dark": "Ciemny",
   "opt.barThemeHint": "Automatycznie: zgodnie z jasnym lub ciemnym motywem urządzenia.",
+  "opt.wall": "Tło",
+  "opt.wall.wood": "Drewno",
+  "opt.wall.solid": "Jednolity kolor",
+  "opt.wallHint": "Jednolity kolor jest beżowy w dzień i ciemny wieczorem, jak pasek.",
 };

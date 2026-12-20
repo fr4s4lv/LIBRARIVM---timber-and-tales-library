@@ -718,4 +718,8 @@ export const de: Record<string, string> = {
   "opt.barTheme.light": "Hell",
   "opt.barTheme.dark": "Dunkel",
   "opt.barThemeHint": "Automatisch folgt dem hellen oder dunklen Design des Geräts.",
+  "opt.wall": "Hintergrund",
+  "opt.wall.wood": "Holz",
+  "opt.wall.solid": "Einfarbig",
+  "opt.wallHint": "Einfarbig ist tagsüber beige und abends dunkel, wie die Leiste.",
 };

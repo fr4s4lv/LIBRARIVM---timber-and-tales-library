@@ -968,7 +968,11 @@ export function usableFormats(
   shape: WindowShape,
   allowDouble: boolean,
 ): WholeFormat[] {
-  return (list ?? []).filter((f) =>
+  const ok = (list ?? []).filter((f) =>
     f.bays.length > 1 ? allowDouble && shape === "wide" : f.H / f.W > 1.5 ? shape === "tall" : true,
   );
+  // a model photographed only for the phone (and in two bays): upright, as on an iPad, the phone's
+  // photo rather than nothing (with the wall at its sides)
+  if (!ok.length && shape !== "wide") return (list ?? []).filter((f) => f.bays.length === 1);
+  return ok;
 }

@@ -63,6 +63,8 @@ export interface Settings {
   toolbar?: ToolbarMode | undefined;
   /** the bar above the bookcase light or dark; "auto" (or unset): as the device's theme */
   barTheme?: "auto" | "light" | "dark" | undefined;
+  /** around the bookcase: wood (default) or a plain colour in tone, light or dark with the bar */
+  wall?: "wood" | "solid" | undefined;
   /** computers: the Realistico bookcases two side by side, when the window is wide */
   doubleBay?: boolean | undefined;
   /** Realistico: the photographed bookcase stretched a little to fill the window */

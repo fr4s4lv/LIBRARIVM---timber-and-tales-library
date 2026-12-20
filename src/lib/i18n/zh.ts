@@ -676,4 +676,8 @@ export const zh: Record<string, string> = {
   "opt.barTheme.light": "浅色",
   "opt.barTheme.dark": "深色",
   "opt.barThemeHint": "自动：跟随设备的浅色或深色主题。",
+  "opt.wall": "背景",
+  "opt.wall.wood": "木纹",
+  "opt.wall.solid": "纯色",
+  "opt.wallHint": "纯色背景白天为米色，夜间为深色，与工具栏一致。",
 };

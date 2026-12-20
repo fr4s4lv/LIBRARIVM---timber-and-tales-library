@@ -710,4 +710,8 @@ export const nl: Record<string, string> = {
   "opt.barTheme.light": "Licht",
   "opt.barTheme.dark": "Donker",
   "opt.barThemeHint": "Automatisch volgt het lichte of donkere thema van het apparaat.",
+  "opt.wall": "Achtergrond",
+  "opt.wall.wood": "Hout",
+  "opt.wall.solid": "Effen kleur",
+  "opt.wallHint": "De effen kleur is overdag beige en 's avonds donker, zoals de balk.",
 };

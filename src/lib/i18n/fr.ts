@@ -718,4 +718,8 @@ export const fr: Record<string, string> = {
   "opt.barTheme.light": "Clair",
   "opt.barTheme.dark": "Sombre",
   "opt.barThemeHint": "Automatique suit le thème clair ou sombre de l'appareil.",
+  "opt.wall": "Fond",
+  "opt.wall.wood": "Bois",
+  "opt.wall.solid": "Couleur unie",
+  "opt.wallHint": "La couleur unie est beige le jour et sombre le soir, comme la barre.",
 };

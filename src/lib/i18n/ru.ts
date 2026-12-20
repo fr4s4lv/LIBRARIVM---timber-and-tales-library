@@ -702,4 +702,8 @@ export const ru: Record<string, string> = {
   "opt.barTheme.light": "Светлая",
   "opt.barTheme.dark": "Тёмная",
   "opt.barThemeHint": "Авто: как светлая или тёмная тема устройства.",
+  "opt.wall": "Фон",
+  "opt.wall.wood": "Дерево",
+  "opt.wall.solid": "Однотонный",
+  "opt.wallHint": "Однотонный фон днём бежевый, вечером тёмный, как панель.",
 };

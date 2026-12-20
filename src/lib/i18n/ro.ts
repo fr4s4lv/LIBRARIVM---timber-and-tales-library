@@ -703,4 +703,8 @@ export const ro: Record<string, string> = {
   "opt.barTheme.light": "Luminos",
   "opt.barTheme.dark": "Întunecat",
   "opt.barThemeHint": "Automat urmează tema luminoasă sau întunecată a dispozitivului.",
+  "opt.wall": "Fundal",
+  "opt.wall.wood": "Lemn",
+  "opt.wall.solid": "Culoare uniformă",
+  "opt.wallHint": "Culoarea uniformă este bej ziua și închisă seara, ca bara.",
 };

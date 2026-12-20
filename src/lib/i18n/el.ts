@@ -710,4 +710,8 @@ export const el: Record<string, string> = {
   "opt.barTheme.light": "Ανοιχτή",
   "opt.barTheme.dark": "Σκοτεινή",
   "opt.barThemeHint": "Το Αυτόματα ακολουθεί το ανοιχτό ή σκοτεινό θέμα της συσκευής.",
+  "opt.wall": "Φόντο",
+  "opt.wall.wood": "Ξύλο",
+  "opt.wall.solid": "Μονόχρωμο",
+  "opt.wallHint": "Το μονόχρωμο είναι μπεζ τη μέρα και σκούρο το βράδυ, όπως η γραμμή.",
 };

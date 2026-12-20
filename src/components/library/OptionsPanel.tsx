@@ -208,6 +208,29 @@ export function OptionsPanel({ open, onOpenChange, onOpenStyle, onOpenInfo }: Pr
           </section>
 
           <section>
+            <SectionTitle>{t("opt.wall")}</SectionTitle>
+            <div className="grid grid-cols-2 gap-2">
+              {(["wood", "solid"] as const).map((m) => {
+                const active = (settings.wall ?? "wood") === m;
+                return (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => updateSettings((s) => ({ ...s, wall: m }))}
+                    className={cn(
+                      "rounded-lg border py-2.5 text-sm font-semibold transition",
+                      active ? "border-primary bg-accent text-primary" : "hover:bg-muted",
+                    )}
+                  >
+                    {t(`opt.wall.${m}`)}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground">{t("opt.wallHint")}</p>
+          </section>
+
+          <section>
             <SectionTitle>{t("opt.paper")}</SectionTitle>
             <PaperPicker
               value={settings.reader.paper}

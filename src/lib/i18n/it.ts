@@ -712,4 +712,8 @@ export const it = {
   "opt.barTheme.light": "Chiaro",
   "opt.barTheme.dark": "Scuro",
   "opt.barThemeHint": "Automatico segue il tema chiaro o scuro del dispositivo.",
+  "opt.wall": "Sfondo",
+  "opt.wall.wood": "Legno",
+  "opt.wall.solid": "Tinta unita",
+  "opt.wallHint": "La tinta unita è beige di giorno e scura di sera, come la barra.",
 } as const;

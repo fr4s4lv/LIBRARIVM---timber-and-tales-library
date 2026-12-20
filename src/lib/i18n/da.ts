@@ -699,4 +699,8 @@ export const da: Record<string, string> = {
   "opt.barTheme.light": "Lys",
   "opt.barTheme.dark": "Mørk",
   "opt.barThemeHint": "Automatisk følger enhedens lyse eller mørke tema.",
+  "opt.wall": "Baggrund",
+  "opt.wall.wood": "Træ",
+  "opt.wall.solid": "Ensfarvet",
+  "opt.wallHint": "Ensfarvet er beige om dagen og mørk om aftenen, som bjælken.",
 };

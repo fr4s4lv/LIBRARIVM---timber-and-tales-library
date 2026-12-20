@@ -699,4 +699,8 @@ export const sv: Record<string, string> = {
   "opt.barTheme.light": "Ljust",
   "opt.barTheme.dark": "Mörkt",
   "opt.barThemeHint": "Automatiskt följer enhetens ljusa eller mörka tema.",
+  "opt.wall": "Bakgrund",
+  "opt.wall.wood": "Trä",
+  "opt.wall.solid": "Enfärgad",
+  "opt.wallHint": "Enfärgad är beige på dagen och mörk på kvällen, som fältet.",
 };

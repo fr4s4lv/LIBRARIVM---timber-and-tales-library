@@ -210,9 +210,20 @@ function usePhotoFit(photo: Finish["photo"], joinedWidth?: number) {
 function useWindowShape() {
   const [shape, setShape] = useState(windowShape);
   useEffect(() => {
-    const on = () => setShape(windowShape());
+    // on iPhone and iPad the window's size can arrive late after a rotation: looked at again shortly after
+    let late = 0;
+    const on = () => {
+      setShape(windowShape());
+      window.clearTimeout(late);
+      late = window.setTimeout(() => setShape(windowShape()), 350);
+    };
     window.addEventListener("resize", on);
-    return () => window.removeEventListener("resize", on);
+    window.addEventListener("orientationchange", on);
+    return () => {
+      window.clearTimeout(late);
+      window.removeEventListener("resize", on);
+      window.removeEventListener("orientationchange", on);
+    };
   }, []);
   return shape;
 }

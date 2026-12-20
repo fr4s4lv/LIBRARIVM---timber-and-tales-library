@@ -710,4 +710,8 @@ export const es: Record<string, string> = {
   "opt.barTheme.light": "Claro",
   "opt.barTheme.dark": "Oscuro",
   "opt.barThemeHint": "Automático sigue el tema claro u oscuro del dispositivo.",
+  "opt.wall": "Fondo",
+  "opt.wall.wood": "Madera",
+  "opt.wall.solid": "Color liso",
+  "opt.wallHint": "El color liso es beige de día y oscuro de noche, como la barra.",
 };

@@ -18,8 +18,11 @@ function GiltDefs({ id }: { id: string }) {
     <defs>
       <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" style={{ stopColor: "oklch(0.92 0.09 88)" }} />
-        <stop offset="0.35" style={{ stopColor: "var(--gilt)" }} />
-        <stop offset="1" style={{ stopColor: "var(--gilt-deep)" }} />
+        <stop offset="0.22" style={{ stopColor: "var(--gilt)" }} />
+        <stop offset="0.38" style={{ stopColor: "var(--gold-polished, var(--gilt))" }} />
+        <stop offset="0.52" style={{ stopColor: "var(--gilt-deep)" }} />
+        <stop offset="0.72" style={{ stopColor: "var(--gilt)" }} />
+        <stop offset="1" style={{ stopColor: "var(--gold-aged, var(--gilt-deep))" }} />
       </linearGradient>
     </defs>
   );

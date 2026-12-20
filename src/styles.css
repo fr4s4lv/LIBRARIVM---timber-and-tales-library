@@ -4796,26 +4796,43 @@ html.reorder-dragging * {
   }
 }
 
-/* I fianchi restano massicci; il vano è illuminato dall'alto e più scuro in profondità. */
+/* Spallette centrate sotto le colonne, non un pannello pieno fino ai bordi. */
 .bookcase[data-style="antico"] .bc-body {
+  background: none;
+  box-shadow: none;
+}
+.bookcase[data-style="antico"] .bc-body::before,
+.bookcase[data-style="antico"] .bc-body::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--col-w) * 1.14);
+  pointer-events: none;
   background-color: var(--wood-color);
   background-image:
     linear-gradient(
       90deg,
-      oklch(0.05 0.02 50 / 0.58),
-      oklch(1 0 0 / 0.1) 5px,
-      oklch(0.05 0.02 50 / 0.2) var(--col-inset),
-      transparent var(--col-inset),
-      transparent calc(100% - var(--col-inset)),
-      oklch(0.05 0.02 50 / 0.2) calc(100% - var(--col-inset)),
-      oklch(1 0 0 / 0.06) calc(100% - 5px),
-      oklch(0.05 0.02 50 / 0.58)
+      oklch(0.05 0.02 50 / 0.62),
+      oklch(1 0 0 / 0.16) 1px,
+      oklch(0.05 0.02 50 / 0.16) 4px,
+      transparent 22%,
+      transparent 78%,
+      oklch(0.05 0.02 50 / 0.16) calc(100% - 4px),
+      oklch(1 0 0 / 0.16) calc(100% - 1px),
+      oklch(0.05 0.02 50 / 0.62)
     ),
     var(--wood-v);
   background-size:
     100% 100%,
     var(--tex) var(--tex);
-  box-shadow: inset 0 0 8px oklch(0.05 0.02 50 / 0.45);
+  box-shadow: 0 2px 3px oklch(0.05 0.02 50 / 0.4);
+}
+.bookcase[data-style="antico"] .bc-body::before {
+  left: calc(var(--col-inset) - var(--col-w) * 0.07);
+}
+.bookcase[data-style="antico"] .bc-body::after {
+  right: calc(var(--col-inset) - var(--col-w) * 0.07);
 }
 .bookcase[data-style="antico"] .bc-interior {
   background-image:
@@ -5039,4 +5056,71 @@ html.reorder-dragging * {
     inset 0 1px 0 color-mix(in oklab, var(--gilt) 55%, var(--light)),
     inset 0 -2px 2px var(--gilt-deep),
     0 2px 3px oklch(0.05 0.02 50 / 0.42);
+}
+
+/* La sagoma del mobile è più stretta della stanza; la base resta il suo ingombro massimo. */
+.bookcase[data-style="antico"] {
+  margin-inline: clamp(12px, 2.2vw, 32px);
+  background: transparent;
+  --gold-polished: color-mix(in oklab, var(--gilt) 48%, var(--light));
+  --gold-aged: color-mix(in oklab, var(--gilt-deep) 80%, var(--shade));
+  --bq-gold: linear-gradient(112deg, var(--gold-aged), var(--gilt) 22%, var(--gold-polished) 38%, var(--gilt-deep) 49%, var(--gilt) 65%, var(--gold-aged));
+}
+.bookcase[data-style="antico"] > .crown,
+.bookcase[data-style="antico"] > div > .crown {
+  margin-inline: 1px;
+  max-width: calc(100% - 2px);
+}
+.bookcase[data-style="antico"] .crown-band {
+  background-image:
+    linear-gradient(90deg, oklch(0.05 0.02 50 / 0.22), transparent 4%, transparent 96%, oklch(0.05 0.02 50 / 0.22)),
+    linear-gradient(to bottom, oklch(1 0 0 / var(--hl, 0.18)), transparent 24%, oklch(0.05 0.02 50 / 0.12) 46%, oklch(1 0 0 / 0.09) 64%, oklch(0.05 0.02 50 / var(--sh, 0.3))),
+    var(--wood-h);
+  background-size: 100% 100%, 100% 100%, var(--tex) var(--tex);
+}
+.bookcase[data-style="antico"] .cornice-edge {
+  border-bottom: 1px solid var(--antique-recess);
+  box-shadow: inset 0 2px 1px oklch(1 0 0 / 0.18), inset 0 -3px 3px oklch(0.05 0.02 50 / 0.42), 0 3px 3px oklch(0.05 0.02 50 / 0.45);
+}
+.bookcase[data-style="antico"] .orn-wrap {
+  filter: drop-shadow(0 -0.5px 0 var(--orn-hi)) drop-shadow(0 1px 0 var(--antique-recess)) drop-shadow(0 2px 1px oklch(0.05 0.02 50 / 0.48));
+}
+.bookcase[data-style="antico"][data-gilt="true"] :is(.orn, .col-cand-orn, .col-stem-vine),
+.bookcase[data-style="antico"] :is(.bq-girali, .bq-vine, .bq-gadroons) {
+  background-image: var(--bq-gold);
+}
+.bookcase[data-style="antico"][data-gilt="true"] .orn-beads {
+  mask-image: none;
+  background: radial-gradient(circle at 44% 40%, var(--gold-polished) 0 10%, var(--gilt) 24%, var(--gilt-deep) 41%, var(--gold-aged) 46%, transparent 49%) 0 0 / auto 100% repeat-x;
+  background-size: 8px 8px;
+  filter: drop-shadow(0 1px 1px var(--antique-recess));
+}
+@media (min-width: 640px) {
+  .bookcase[data-style="antico"][data-gilt="true"] .orn-beads { background-size: 12px 12px; }
+}
+.bookcase[data-style="antico"][data-gilt="true"] .egg-dart {
+  background-image:
+    radial-gradient(ellipse calc(var(--egg) * 0.32) 44% at 45% 38%, var(--gold-polished), var(--gilt) 36%, var(--gilt-deep) 68%, var(--gold-aged) 76%, transparent 81%),
+    linear-gradient(to bottom, oklch(0.05 0.02 50 / 0.32), transparent 36%, oklch(0.05 0.02 50 / 0.5)), var(--wood-h);
+}
+.bookcase[data-style="antico"] .inscription-text {
+  text-shadow: 0 -0.6px 0 var(--antique-recess), 0 0.7px 0 var(--antique-edge-hi), 0 2px 1px oklch(0.05 0.02 50 / 0.4);
+}
+.bookcase[data-style="antico"][data-gilt="true"] .inscription-text {
+  color: var(--gilt);
+  background: linear-gradient(to bottom, var(--gold-polished), var(--gilt) 38%, var(--gilt-deep) 70%, var(--gilt));
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 var(--gold-aged));
+  text-shadow: none;
+}
+.bookcase[data-style="antico"][data-gilt="true"] .inscription-dot {
+  background: radial-gradient(circle at 34% 28%, var(--gold-polished), var(--gilt) 36%, var(--gilt-deep) 66%, var(--gold-aged));
+  box-shadow: 0 1px 1px var(--antique-recess);
+}
+.bookcase[data-style="antico"] :is(.bq-arm-cyma, .bq-arm-fascia) {
+  filter: drop-shadow(0 1px 0 var(--antique-edge-hi)) drop-shadow(0 3px 2px var(--antique-recess));
+}
+.bookcase[data-style="antico"] :is(.bq-arm-bead, .bq-arm-fillet) {
+  filter: drop-shadow(0 1px 1px var(--gold-aged));
 }

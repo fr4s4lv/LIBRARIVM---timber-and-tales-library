@@ -5058,13 +5058,22 @@ html.reorder-dragging * {
     0 2px 3px oklch(0.05 0.02 50 / 0.42);
 }
 
-/* La sagoma del mobile è più stretta della stanza; la base resta il suo ingombro massimo. */
+/* Il mobile a filo dei bordi (più spazio per gli scaffali): cornicione e base toccano i lati,
+   accanto alle spallette resta l'incavo scuro. */
 .bookcase[data-style="antico"] {
-  margin-inline: clamp(12px, 2.2vw, 32px);
+  margin-inline: 0;
   background: transparent;
   --gold-polished: color-mix(in oklab, var(--gilt) 48%, var(--light));
   --gold-aged: color-mix(in oklab, var(--gilt-deep) 80%, var(--shade));
-  --bq-gold: linear-gradient(112deg, var(--gold-aged), var(--gilt) 22%, var(--gold-polished) 38%, var(--gilt-deep) 49%, var(--gilt) 65%, var(--gold-aged));
+  --bq-gold: linear-gradient(
+    112deg,
+    var(--gold-aged),
+    var(--gilt) 22%,
+    var(--gold-polished) 38%,
+    var(--gilt-deep) 49%,
+    var(--gilt) 65%,
+    var(--gold-aged)
+  );
 }
 .bookcase[data-style="antico"] > .crown,
 .bookcase[data-style="antico"] > div > .crown {
@@ -5073,17 +5082,37 @@ html.reorder-dragging * {
 }
 .bookcase[data-style="antico"] .crown-band {
   background-image:
-    linear-gradient(90deg, oklch(0.05 0.02 50 / 0.22), transparent 4%, transparent 96%, oklch(0.05 0.02 50 / 0.22)),
-    linear-gradient(to bottom, oklch(1 0 0 / var(--hl, 0.18)), transparent 24%, oklch(0.05 0.02 50 / 0.12) 46%, oklch(1 0 0 / 0.09) 64%, oklch(0.05 0.02 50 / var(--sh, 0.3))),
+    linear-gradient(
+      90deg,
+      oklch(0.05 0.02 50 / 0.22),
+      transparent 4%,
+      transparent 96%,
+      oklch(0.05 0.02 50 / 0.22)
+    ),
+    linear-gradient(
+      to bottom,
+      oklch(1 0 0 / var(--hl, 0.18)),
+      transparent 24%,
+      oklch(0.05 0.02 50 / 0.12) 46%,
+      oklch(1 0 0 / 0.09) 64%,
+      oklch(0.05 0.02 50 / var(--sh, 0.3))
+    ),
     var(--wood-h);
-  background-size: 100% 100%, 100% 100%, var(--tex) var(--tex);
+  background-size:
+    100% 100%,
+    100% 100%,
+    var(--tex) var(--tex);
 }
 .bookcase[data-style="antico"] .cornice-edge {
   border-bottom: 1px solid var(--antique-recess);
-  box-shadow: inset 0 2px 1px oklch(1 0 0 / 0.18), inset 0 -3px 3px oklch(0.05 0.02 50 / 0.42), 0 3px 3px oklch(0.05 0.02 50 / 0.45);
+  box-shadow:
+    inset 0 2px 1px oklch(1 0 0 / 0.18),
+    inset 0 -3px 3px oklch(0.05 0.02 50 / 0.42),
+    0 3px 3px oklch(0.05 0.02 50 / 0.45);
 }
 .bookcase[data-style="antico"] .orn-wrap {
-  filter: drop-shadow(0 -0.5px 0 var(--orn-hi)) drop-shadow(0 1px 0 var(--antique-recess)) drop-shadow(0 2px 1px oklch(0.05 0.02 50 / 0.48));
+  filter: drop-shadow(0 -0.5px 0 var(--orn-hi)) drop-shadow(0 1px 0 var(--antique-recess))
+    drop-shadow(0 2px 1px oklch(0.05 0.02 50 / 0.48));
 }
 .bookcase[data-style="antico"][data-gilt="true"] :is(.orn, .col-cand-orn, .col-stem-vine),
 .bookcase[data-style="antico"] :is(.bq-girali, .bq-vine, .bq-gadroons) {
@@ -5091,31 +5120,69 @@ html.reorder-dragging * {
 }
 .bookcase[data-style="antico"][data-gilt="true"] .orn-beads {
   mask-image: none;
-  background: radial-gradient(circle at 44% 40%, var(--gold-polished) 0 10%, var(--gilt) 24%, var(--gilt-deep) 41%, var(--gold-aged) 46%, transparent 49%) 0 0 / auto 100% repeat-x;
+  background: radial-gradient(
+      circle at 44% 40%,
+      var(--gold-polished) 0 10%,
+      var(--gilt) 24%,
+      var(--gilt-deep) 41%,
+      var(--gold-aged) 46%,
+      transparent 49%
+    )
+    0 0 / auto 100% repeat-x;
   background-size: 8px 8px;
   filter: drop-shadow(0 1px 1px var(--antique-recess));
 }
 @media (min-width: 640px) {
-  .bookcase[data-style="antico"][data-gilt="true"] .orn-beads { background-size: 12px 12px; }
+  .bookcase[data-style="antico"][data-gilt="true"] .orn-beads {
+    background-size: 12px 12px;
+  }
 }
 .bookcase[data-style="antico"][data-gilt="true"] .egg-dart {
   background-image:
-    radial-gradient(ellipse calc(var(--egg) * 0.32) 44% at 45% 38%, var(--gold-polished), var(--gilt) 36%, var(--gilt-deep) 68%, var(--gold-aged) 76%, transparent 81%),
-    linear-gradient(to bottom, oklch(0.05 0.02 50 / 0.32), transparent 36%, oklch(0.05 0.02 50 / 0.5)), var(--wood-h);
+    radial-gradient(
+      ellipse calc(var(--egg) * 0.32) 44% at 45% 38%,
+      var(--gold-polished),
+      var(--gilt) 36%,
+      var(--gilt-deep) 68%,
+      var(--gold-aged) 76%,
+      transparent 81%
+    ),
+    linear-gradient(
+      to bottom,
+      oklch(0.05 0.02 50 / 0.32),
+      transparent 36%,
+      oklch(0.05 0.02 50 / 0.5)
+    ),
+    var(--wood-h);
 }
 .bookcase[data-style="antico"] .inscription-text {
-  text-shadow: 0 -0.6px 0 var(--antique-recess), 0 0.7px 0 var(--antique-edge-hi), 0 2px 1px oklch(0.05 0.02 50 / 0.4);
+  text-shadow:
+    0 -0.6px 0 var(--antique-recess),
+    0 0.7px 0 var(--antique-edge-hi),
+    0 2px 1px oklch(0.05 0.02 50 / 0.4);
 }
 .bookcase[data-style="antico"][data-gilt="true"] .inscription-text {
   color: var(--gilt);
-  background: linear-gradient(to bottom, var(--gold-polished), var(--gilt) 38%, var(--gilt-deep) 70%, var(--gilt));
+  background: linear-gradient(
+    to bottom,
+    var(--gold-polished),
+    var(--gilt) 38%,
+    var(--gilt-deep) 70%,
+    var(--gilt)
+  );
   background-clip: text;
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 1px 0 var(--gold-aged));
   text-shadow: none;
 }
 .bookcase[data-style="antico"][data-gilt="true"] .inscription-dot {
-  background: radial-gradient(circle at 34% 28%, var(--gold-polished), var(--gilt) 36%, var(--gilt-deep) 66%, var(--gold-aged));
+  background: radial-gradient(
+    circle at 34% 28%,
+    var(--gold-polished),
+    var(--gilt) 36%,
+    var(--gilt-deep) 66%,
+    var(--gold-aged)
+  );
   box-shadow: 0 1px 1px var(--antique-recess);
 }
 .bookcase[data-style="antico"] :is(.bq-arm-cyma, .bq-arm-fascia) {

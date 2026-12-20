@@ -5075,10 +5075,32 @@ html.reorder-dragging * {
     var(--gold-aged)
   );
 }
+/* a filo dei bordi: cornicione, fregio e architrave arrivano fino al lato dello schermo,
+   senza lasciar vedere lo sfondo; la base invece si ferma sul filo esterno delle spallette */
 .bookcase[data-style="antico"] > .crown,
 .bookcase[data-style="antico"] > div > .crown {
-  margin-inline: 1px;
-  max-width: calc(100% - 2px);
+  margin-inline: 0;
+  max-width: none;
+}
+.bookcase[data-style="antico"] .crown [class*="mx-["],
+.bookcase[data-style="antico"]
+  :is(.bq-modillions, .bq-eggs, .bq-frieze, .bq-fascia-1, .bq-beads, .bq-fascia-2),
+.bookcase.bc-ionic[data-style="antico"] .arch-block {
+  margin-inline: 0;
+}
+.bookcase[data-style="antico"] {
+  --col-inset: 10px;
+}
+@media (min-width: 640px) {
+  .bookcase[data-style="antico"] {
+    --col-inset: 18px;
+  }
+}
+.bookcase.bc-ionic[data-style="antico"] {
+  --col-inset: calc(var(--arch) + var(--col-w) * 0.25);
+}
+.bookcase[data-style="antico"] > .bc-body + * {
+  margin-inline: calc(var(--col-inset) - var(--col-w) * 0.07);
 }
 .bookcase[data-style="antico"] .crown-band {
   background-image:

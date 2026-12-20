@@ -5075,19 +5075,20 @@ html.reorder-dragging * {
     var(--gold-aged)
   );
 }
-/* a filo dei bordi: cornicione, fregio e architrave arrivano fino al lato dello schermo,
-   senza lasciar vedere lo sfondo; la base invece si ferma sul filo esterno delle spallette */
+/* Il cornicione conserva le rientranze delle sue modanature; dietro l'architrave
+   il legno resta continuo, senza strisce dello sfondo ai lati di fregio e dentelli. */
 .bookcase[data-style="antico"] > .crown,
 .bookcase[data-style="antico"] > div > .crown {
-  margin-inline: 0;
-  max-width: none;
+  margin-inline: 1px;
+  max-width: calc(100% - 2px);
 }
-.bookcase[data-style="antico"] .crown [class*="mx-["],
-.bookcase[data-style="antico"]
-  :is(.bq-modillions, .bq-eggs, .bq-frieze, .bq-fascia-1, .bq-beads, .bq-fascia-2),
 .bookcase.bc-ionic[data-style="antico"] .arch-block {
-  margin-inline: 0;
+  margin-inline: 1px;
+  background-color: var(--wood-color);
+  background-image: var(--wood-h);
+  background-size: var(--tex) var(--tex);
 }
+/* La base si ferma sul filo esterno delle spallette, senza sporgere oltre. */
 .bookcase[data-style="antico"] {
   --col-inset: 10px;
 }

@@ -5075,20 +5075,31 @@ html.reorder-dragging * {
     var(--gold-aged)
   );
 }
-/* Il cornicione conserva le rientranze delle sue modanature; dietro l'architrave
-   il legno resta continuo, senza strisce dello sfondo ai lati di fregio e dentelli. */
+/* Il cornicione resta appena staccato dai bordi, con le rientranze di fregio e architrave. */
 .bookcase[data-style="antico"] > .crown,
 .bookcase[data-style="antico"] > div > .crown {
-  margin-inline: 1px;
-  max-width: calc(100% - 2px);
+  margin-inline: 2px;
+  max-width: calc(100% - 4px);
 }
+/* Accanto al cornicione si vede lo sfondo pulito: nell'Ionico l'architrave resta rientrato,
+   senza le linee scure disegnate sullo sfondo ai suoi lati; negli altri modelli fregi e fasce
+   arrivano al filo del cornicione. */
 .bookcase.bc-ionic[data-style="antico"] .arch-block {
-  margin-inline: 1px;
-  background-color: var(--wood-color);
-  background-image: var(--wood-h);
-  background-size: var(--tex) var(--tex);
+  margin-inline: 0;
+  box-shadow:
+    inset 1px 0 0 oklch(1 0 0 / 0.14),
+    inset -1px 0 0 oklch(1 0 0 / 0.14),
+    0 1.5px 0 oklch(0.05 0.02 50 / 0.75);
 }
-/* La base si ferma sul filo esterno delle spallette, senza sporgere oltre. */
+.bookcase[data-style="antico"] .crown [class*="mx-["],
+.bookcase[data-style="antico"]
+  :is(.bq-modillions, .bq-eggs, .bq-frieze, .bq-fascia-1, .bq-beads, .bq-fascia-2) {
+  margin-inline: 0;
+}
+/* Il mobile poggia sul fondo dello schermo, senza la fascia di sfondo sotto la base. */
+.bookcase-shell:has(.bookcase[data-style="antico"]) {
+  padding-bottom: 0;
+}
 .bookcase[data-style="antico"] {
   --col-inset: 10px;
 }
@@ -5101,7 +5112,8 @@ html.reorder-dragging * {
   --col-inset: calc(var(--arch) + var(--col-w) * 0.25);
 }
 .bookcase[data-style="antico"] > .bc-body + * {
-  margin-inline: calc(var(--col-inset) - var(--col-w) * 0.07);
+  /* la base sporge di 4 punti oltre le basi delle colonne, ma resta ad almeno 1 punto dal bordo */
+  margin-inline: max(1px, calc(var(--col-inset) - var(--col-w) * 0.07 - 4px));
 }
 .bookcase[data-style="antico"] .crown-band {
   background-image:

@@ -1,0 +1,120 @@
+# Crea Librarium per Windows, Mac e iPhone/iPad sui computer di GitHub.
+# Si avvia a mano: scheda Actions → "Crea Librarium" → Run workflow.
+# Alla fine i file sono nella pagina Releases del progetto.
+name: Crea Librarium
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Windows (installabile e portatile)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Installa le dipendenze
+        run: npm ci || npm install
+      - name: Crea i programmi per Windows
+        run: bash crea-windows.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: dist-windows/*.exe
+          if-no-files-found: error
+
+  mac:
+    name: Mac (Intel e Apple Silicon)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Installa le dipendenze
+        run: npm ci || npm install
+      - name: Crea il dmg per Mac Intel
+        run: |
+          ARCH=x64 bash crea-mac.sh
+          mkdir -p uscita && cp dist-mac/*.dmg uscita/
+      - name: Crea il dmg per Mac Apple Silicon
+        run: |
+          rm -rf dist-mac
+          ARCH=arm64 bash crea-mac.sh
+          cp dist-mac/*.dmg uscita/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac
+          path: uscita/*.dmg
+          if-no-files-found: error
+
+  ios:
+    name: iPhone e iPad (IPA non firmato)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Installa le dipendenze
+        run: npm ci || npm install
+      - name: Prepara l'app
+        run: |
+          npm run build:mobile
+          npx cap sync ios
+      - name: Compila senza firma
+        run: |
+          xcodebuild archive \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath build-ios/Librarium.xcarchive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            | grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)" || true
+          test -d build-ios/Librarium.xcarchive/Products/Applications
+      - name: Crea il file .ipa
+        run: |
+          mkdir -p build-ios/Payload uscita
+          cp -R build-ios/Librarium.xcarchive/Products/Applications/*.app build-ios/Payload/
+          (cd build-ios && zip -qry ../uscita/Librarium-non-firmato.ipa Payload)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios
+          path: uscita/*.ipa
+          if-no-files-found: error
+
+  pubblica:
+    name: Pubblica nella pagina Releases
+    needs: [windows, mac, ios]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: file
+          merge-multiple: true
+      - name: Crea la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la file
+          [ -n "$(ls file 2>/dev/null)" ] || { echo "Nessun file da pubblicare"; exit 1; }
+          TITOLO="$(git log -1 --format=%s)"
+          DATA="$(TZ=Europe/Rome date '+%d/%m/%Y %H:%M')"
+          cat > note.md <<NOTE
+          Compilata il $DATA da: $TITOLO
+
+          - **Windows:** Librarium-Installa (da installare) e Librarium-Portatile (senza installazione).
+          - **Mac:** il .dmg "x64" è per i Mac Intel, "arm64" per i Mac con chip Apple. La prima volta: clic destro → Apri.
+          - **iPhone/iPad:** Librarium-non-firmato.ipa, da installare con Sideloadly o AltStore (firmano con il tuo ID Apple).
+          NOTE
+          gh release create "build-${{ github.run_number }}" file/* \
+            --title "Librarium – compilazione ${{ github.run_number }}" \
+            --notes-file note.md --latest

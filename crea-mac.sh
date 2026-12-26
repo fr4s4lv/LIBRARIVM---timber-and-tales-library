@@ -5,7 +5,10 @@ set -e
 cd "$(dirname "$0")"
 
 # il Mac su cui gira: Intel (x64) o chip Apple (arm64)
-if [ "$(uname -m)" = "arm64" ]; then ARCH=arm64; else ARCH=x64; fi
+# (su GitHub si può scegliere con ARCH=x64 o ARCH=arm64)
+if [ -z "$ARCH" ]; then
+  if [ "$(uname -m)" = "arm64" ]; then ARCH=arm64; else ARCH=x64; fi
+fi
 
 echo "▶ Preparo l'app (la stessa dell'iPhone)"
 npm run build:mobile

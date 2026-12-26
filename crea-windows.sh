@@ -35,7 +35,7 @@ EDIT=false
 if command -v wine >/dev/null 2>&1 || command -v wine64 >/dev/null 2>&1; then EDIT=true; fi
 
 echo "▶ Creo i programmi per Windows (Electron $EV)"
-npx electron-builder --win --x64 --config electron/builder.config.cjs \
+npx electron-builder --win --x64 --config electron/builder.config.cjs --publish never \
   -c.electronVersion="$EV" -c.win.signAndEditExecutable=$EDIT
 
 echo ""

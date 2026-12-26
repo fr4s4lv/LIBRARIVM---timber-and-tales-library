@@ -37,7 +37,7 @@ JSON
 
 echo "▶ Creo l'app per Mac ($ARCH, Electron $EV)"
 CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --mac dmg --$ARCH \
-  --config electron/builder.config.cjs \
+  --config electron/builder.config.cjs --publish never \
   -c.electronVersion="$EV" -c.directories.output=dist-mac
 
 echo ""

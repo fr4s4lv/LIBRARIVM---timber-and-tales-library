@@ -12,10 +12,13 @@ permissions:
 jobs:
   windows:
     name: Windows (installabile e portatile)
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Installa le dipendenze
@@ -30,10 +33,10 @@ jobs:
 
   mac:
     name: Mac (Intel e Apple Silicon)
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Installa le dipendenze
@@ -55,10 +58,10 @@ jobs:
 
   ios:
     name: iPhone e iPad (IPA non firmato)
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Installa le dipendenze
@@ -95,7 +98,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
         with:
           path: file

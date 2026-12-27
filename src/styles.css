@@ -5102,16 +5102,21 @@ html.reorder-dragging * {
 .bookcase-shell.safe-bottom {
   padding-bottom: 0;
 }
+/* spallette, colonne e capitelli 3 punti più verso l'esterno (la base li segue) */
 .bookcase[data-style="antico"] {
-  --col-inset: 10px;
+  --col-inset: 7px;
 }
 @media (min-width: 640px) {
   .bookcase[data-style="antico"] {
-    --col-inset: 18px;
+    --col-inset: 15px;
   }
 }
 .bookcase.bc-ionic[data-style="antico"] {
-  --col-inset: calc(var(--arch) + var(--col-w) * 0.25);
+  --col-inset: calc(var(--arch) + var(--col-w) * 0.25 - 3px);
+}
+.bookcase[data-style="antico"] .bc-body,
+.bookcase.bc-ionic[data-style="antico"] .bc-body {
+  --col-inset: inherit;
 }
 .bookcase[data-style="antico"] > .bc-body + * {
   /* la base sporge di 4 punti oltre le basi delle colonne, ma resta ad almeno 1 punto dal bordo */

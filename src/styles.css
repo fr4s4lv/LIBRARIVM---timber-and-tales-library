@@ -5251,3 +5251,60 @@ html.reorder-dragging * {
 .bookcase[data-style="antico"] :is(.bq-arm-bead, .bq-arm-fillet) {
   filter: drop-shadow(0 1px 1px var(--gold-aged));
 }
+
+/* Ionico dorato: foglia d'oro sui rilievi, legno a vista nel fregio e nei fusti.
+   Solo finiture: le proporzioni e le rientranze del mobile restano invariate. */
+.bookcase[data-variant="ionico-dorato"] {
+  --ionic-gold-highlight: color-mix(in oklab, var(--gilt) 55%, var(--light));
+  --ionic-gold-leaf: linear-gradient(
+    to bottom,
+    var(--gilt-deep),
+    var(--ionic-gold-highlight) 18%,
+    var(--gilt) 38%,
+    var(--gilt-deep) 57%,
+    var(--gilt) 74%,
+    var(--gilt-deep)
+  );
+}
+.bookcase[data-variant="ionico-dorato"] :is(.crown-band:not(.crown-frieze), .col-ring) {
+  background-color: var(--gilt);
+  background-image: var(--ionic-gold-leaf);
+  background-size: 100% 100%;
+  box-shadow:
+    inset 0 1px 0 var(--ionic-gold-highlight),
+    inset 0 -1px 0 var(--gilt-deep),
+    0 2px 3px oklch(0.05 0.02 50 / 0.42);
+}
+.bookcase[data-variant="ionico-dorato"] .col-ring {
+  border-color: var(--gilt-deep);
+}
+.bookcase[data-variant="ionico-dorato"] .crown-line {
+  background: var(--ionic-gold-leaf);
+  opacity: 1;
+}
+.bookcase[data-variant="ionico-dorato"] .crown-dentils {
+  background-color: var(--gilt);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      var(--ionic-gold-highlight) 0 1px,
+      transparent 1px calc(var(--dent) * 0.6),
+      var(--gilt-deep) calc(var(--dent) * 0.6) calc(var(--dent) * 0.78),
+      oklch(0.05 0.02 50 / 0.9) calc(var(--dent) * 0.78) var(--dent)
+    ),
+    var(--ionic-gold-leaf);
+  background-size: 100% 100%;
+}
+.bookcase[data-variant="ionico-dorato"] .bc-plank-front {
+  border-top-color: var(--gilt);
+  border-bottom-color: var(--gilt-deep);
+}
+.bookcase[data-variant="ionico-dorato"] .bc-plank-front::after {
+  background: var(--ionic-gold-leaf);
+  opacity: 1;
+}
+.bookcase[data-variant="ionico-dorato"] .col-block {
+  box-shadow:
+    inset 0 1px 0 var(--gilt),
+    inset 0 -2px 0 var(--gilt-deep);
+}

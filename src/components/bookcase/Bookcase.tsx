@@ -77,10 +77,10 @@ function ClassicCrown({ variant, title }: { variant: Variant; title: string }) {
   );
 }
 
-function ClassicColumn({ texture }: { texture?: string | undefined }) {
+function ClassicColumn({ texture, gilded = false }: { texture?: string | undefined; gilded?: boolean }) {
   return (
     <div className="col">
-      <IonicCapital texture={texture} />
+      <IonicCapital texture={texture} gilded={gilded} />
       <div className="col-ring -mt-[2px] h-[4px] w-[84%] sm:h-[6px]" />
       <div className="col-classic-shaft" />
       <div className="col-ring h-[5px] w-[86%] sm:h-[8px]" />
@@ -601,8 +601,8 @@ export const Bookcase = forwardRef<HTMLDivElement, Props>(function Bookcase(
     base = <ClassicBase />;
   } else if (classical) {
     crown = <ClassicCrown variant={variant} title={title} />;
-    left = <ClassicColumn texture={finish.texV} />;
-    right = <ClassicColumn texture={finish.texV} />;
+    left = <ClassicColumn texture={finish.texV} gilded={variant.id === "ionico-dorato"} />;
+    right = <ClassicColumn texture={finish.texV} gilded={variant.id === "ionico-dorato"} />;
     base = <ClassicBase />;
   } else if (style === "antico" && isAntiqueExtra(variant.id)) {
     crown = <AntiqueExtraCrown kind={variant.id} title={title} />;

@@ -5102,17 +5102,22 @@ html.reorder-dragging * {
 .bookcase-shell.safe-bottom {
   padding-bottom: 0;
 }
-/* spallette, colonne e capitelli 3 punti più verso l'esterno (la base li segue) */
+/* colonne a filo dei bordi dello schermo: la parte più larga (il capitello, o la spalletta dove il
+   capitello è piatto) tocca il bordo senza essere tagliata; la base segue le colonne */
 .bookcase[data-style="antico"] {
-  --col-inset: 7px;
+  --col-inset: calc(var(--col-w) * 0.25);
 }
-@media (min-width: 640px) {
-  .bookcase[data-style="antico"] {
-    --col-inset: 15px;
-  }
+.bookcase[data-style="antico"][data-variant="barocco"] {
+  --col-inset: calc(var(--col-w) * 0.3);
 }
-.bookcase.bc-ionic[data-style="antico"] {
-  --col-inset: calc(var(--arch) + var(--col-w) * 0.25 - 3px);
+.bookcase[data-style="antico"]:is(
+    [data-variant="tortile"],
+    [data-variant="intarsiato"],
+    [data-variant="biblioteca"],
+    [data-variant="inciso"],
+    [data-variant="scanalato"]
+  ) {
+  --col-inset: calc(var(--col-w) * 0.07);
 }
 .bookcase[data-style="antico"] .bc-body,
 .bookcase.bc-ionic[data-style="antico"] .bc-body {

@@ -286,10 +286,15 @@ const WholeBookcase = forwardRef<
     return { u, n, s: stretchOf(n), endL, endR, bay, col, inner: avail };
   })();
   const u = span ? span.u : room && room.w && room.h ? Math.min(room.w / f.W, room.h / f.H) : 0;
-  // fitted: the free side stretched up to 12%, the books with it (the page lays them out unstretched)
+  // the free side stretched up to 12%, the books with it (the page lays them out unstretched):
+  // the height always, so that the bookcase stands on the bottom of the screen; the width when
+  // fitted to the screen
   const stretch =
-    !span && fit && u > 0 && room
-      ? ([Math.min(1.12, room.w / (f.W * u)), Math.min(1.12, room.h / (f.H * u))] as const)
+    !span && u > 0 && room
+      ? ([
+          fit ? Math.min(1.12, room.w / (f.W * u)) : 1,
+          Math.min(1.12, room.h / (f.H * u)),
+        ] as const)
       : undefined;
   const nBays = span ? span.n : f.bays.length;
   const bayW = span ? span.bay * span.s : b1[1] - b1[0];
@@ -396,7 +401,10 @@ ${sel}[data-span] .bc-row::after {
         style={{
           width,
           height: f.H * u,
-          ...(stretch && { transform: `scale(${stretch[0]}, ${stretch[1]})` }),
+          ...(stretch && {
+            transform: `scale(${stretch[0]}, ${stretch[1]})`,
+            transformOrigin: "50% 100%",
+          }),
         }}
       >
         <div
@@ -534,7 +542,8 @@ export const Bookcase = forwardRef<HTMLDivElement, Props>(function Bookcase(
         finish={finish}
         variant={variant}
         allowDouble={fill}
-        fit={fitScreen}
+        // Corinzio 2 is photographed a little narrower than an iPad: always fitted to the screen
+        fit={fitScreen || variant.id === "corinzio2-foto"}
         perBay={perBay}
         onCrownTap={onCrownTap}
       >

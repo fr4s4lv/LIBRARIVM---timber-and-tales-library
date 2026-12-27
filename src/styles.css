@@ -4242,7 +4242,8 @@ html.reorder-dragging * {
    la cornice (la foto con l'interno trasparente) */
 .bookcase[data-whole] {
   align-items: center;
-  justify-content: center;
+  /* appoggiato sul fondo dello schermo: l'eventuale spazio resta sopra, sotto la barra */
+  justify-content: flex-end;
   background: none;
   overflow: hidden;
 }
@@ -5096,8 +5097,9 @@ html.reorder-dragging * {
   :is(.bq-modillions, .bq-eggs, .bq-frieze, .bq-fascia-1, .bq-beads, .bq-fascia-2) {
   margin-inline: 0;
 }
-/* Il mobile poggia sul fondo dello schermo, senza la fascia di sfondo sotto la base. */
-.bookcase-shell:has(.bookcase[data-style="antico"]) {
+/* Il mobile poggia sul fondo dello schermo (tutti gli stili, iPhone e iPad), senza la fascia di
+   sfondo sotto la base: la barra Home ci passa sopra. */
+.bookcase-shell.safe-bottom {
   padding-bottom: 0;
 }
 .bookcase[data-style="antico"] {

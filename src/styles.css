@@ -4829,11 +4829,18 @@ html.reorder-dragging * {
     var(--tex) var(--tex);
   box-shadow: 0 2px 3px oklch(0.05 0.02 50 / 0.4);
 }
+/* le spallette partono dal bordo dello schermo e sono simmetriche rispetto alla colonna: il vano
+   comincia dove finisce la spalletta, così si vede intera anche dal lato interno */
+.bookcase[data-style="antico"] .bc-body > .bc-back {
+  margin-inline: var(--col-inset);
+}
 .bookcase[data-style="antico"] .bc-body::before {
-  left: calc(var(--col-inset) - var(--col-w) * 0.07);
+  left: 0;
+  width: calc(var(--col-inset) * 2 + var(--col-w));
 }
 .bookcase[data-style="antico"] .bc-body::after {
-  right: calc(var(--col-inset) - var(--col-w) * 0.07);
+  right: 0;
+  width: calc(var(--col-inset) * 2 + var(--col-w));
 }
 .bookcase[data-style="antico"] .bc-interior {
   background-image:
@@ -5079,8 +5086,8 @@ html.reorder-dragging * {
 /* Il cornicione resta appena staccato dai bordi, con le rientranze di fregio e architrave. */
 .bookcase[data-style="antico"] > .crown,
 .bookcase[data-style="antico"] > div > .crown {
-  margin-inline: 2px;
-  max-width: calc(100% - 4px);
+  margin-inline: 0;
+  max-width: none;
 }
 /* Accanto al cornicione si vede lo sfondo pulito: nell'Ionico l'architrave resta rientrato,
    senza le linee scure disegnate sullo sfondo ai suoi lati; negli altri modelli fregi e fasce
@@ -5107,10 +5114,16 @@ html.reorder-dragging * {
 .bookcase[data-style="antico"] {
   --col-inset: calc(var(--col-w) * 0.25);
 }
+/* Corinzio: il capitello disegnato è più stretto della sua scatola, quindi la colonna
+   va più all'esterno perché il capitello tocchi davvero il bordo */
+.bookcase[data-style="antico"]:is([data-variant="corinzio"]) {
+  --col-inset: calc(var(--col-w) * 0.14);
+}
 .bookcase[data-style="antico"][data-variant="barocco"] {
   --col-inset: calc(var(--col-w) * 0.3);
 }
 .bookcase[data-style="antico"]:is(
+    [data-variant="impero"],
     [data-variant="tortile"],
     [data-variant="intarsiato"],
     [data-variant="biblioteca"],
@@ -5124,8 +5137,8 @@ html.reorder-dragging * {
   --col-inset: inherit;
 }
 .bookcase[data-style="antico"] > .bc-body + * {
-  /* la base sporge di 4 punti oltre le basi delle colonne, ma resta ad almeno 1 punto dal bordo */
-  margin-inline: max(1px, calc(var(--col-inset) - var(--col-w) * 0.07 - 4px));
+  /* la base arriva fino ai bordi dello schermo, come il cornicione */
+  margin-inline: 0;
 }
 .bookcase[data-style="antico"] .crown-band {
   background-image:

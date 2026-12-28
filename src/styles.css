@@ -5308,3 +5308,75 @@ html.reorder-dragging * {
     inset 0 1px 0 var(--gilt),
     inset 0 -2px 0 var(--gilt-deep);
 }
+
+/* ---- libri su richiesta: solo nella cartella condivisa, scaricati quando si aprono ---------- */
+.book-cloud {
+  position: absolute;
+  left: 6%;
+  bottom: 9px;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  color: oklch(0.98 0.01 80);
+  background: oklch(0.2 0.02 60 / 0.72);
+  box-shadow: 0 1px 3px oklch(0 0 0 / 0.45);
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  .book-cloud {
+    width: 24px;
+    height: 24px;
+  }
+}
+.book-cloud[data-busy="true"] svg,
+.spine-cloud[data-busy="true"] {
+  animation: dl-pulse 1s ease-in-out infinite alternate;
+}
+.spine-cloud {
+  position: absolute;
+  left: 50%;
+  top: calc(3% + 6px);
+  width: min(11px, 46%);
+  height: min(11px, 46%);
+  transform: translateX(-50%);
+  color: oklch(0.97 0.01 80);
+  filter: drop-shadow(0 0 1px oklch(0 0 0 / 0.7));
+  pointer-events: none;
+}
+@keyframes dl-pulse {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* barra del download nel lettore (il file arriva tutto insieme: avanzamento continuo) */
+.dl-bar {
+  position: relative;
+  display: block;
+  width: 160px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: color-mix(in oklab, currentColor 18%, transparent);
+}
+.dl-bar > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  border-radius: 3px;
+  background: currentColor;
+  animation: dl-slide 1.1s ease-in-out infinite;
+}
+@keyframes dl-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}

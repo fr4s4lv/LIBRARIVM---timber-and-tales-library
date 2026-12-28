@@ -1,4 +1,14 @@
-import { BookOpen, Check, FolderPlus, Heart, Lock, Trash2, TriangleAlert } from "lucide-react";
+import {
+  BookOpen,
+  Check,
+  CloudDownload,
+  FolderPlus,
+  Heart,
+  Lock,
+  Trash2,
+  TriangleAlert,
+} from "lucide-react";
+import { useOnDemand } from "@/lib/sync/ondemand";
 import {
   Fragment,
   useCallback,
@@ -93,6 +103,7 @@ function Spine({
   const surname = spineAuthor(book.author);
   const { selected, lifted } = useReorderState();
   const isSelected = editing && selected.has(book.id);
+  const od = useOnDemand();
   return (
     <ContextMenu>
       <ContextMenuTrigger asChild disabled={editing}>
@@ -130,6 +141,13 @@ function Spine({
           {book.favorite ? <Heart className="spine-heart" aria-hidden /> : null}
           {book.damage ? <span className="spine-damage" aria-hidden /> : null}
           {book.diary?.lock ? <Lock className="spine-lock" aria-hidden /> : null}
+          {od.remote.includes(book.id) || od.downloading.includes(book.id) ? (
+            <CloudDownload
+              className="spine-cloud"
+              data-busy={od.downloading.includes(book.id)}
+              aria-hidden
+            />
+          ) : null}
           {isSelected ? (
             <span className="spine-check" aria-hidden>
               <Check strokeWidth={3} />

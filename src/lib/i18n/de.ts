@@ -722,4 +722,40 @@ export const de: Record<string, string> = {
   "opt.wall.wood": "Holz",
   "opt.wall.solid": "Einfarbig",
   "opt.wallHint": "Einfarbig ist tagsüber beige und abends dunkel, wie die Leiste.",
+  "reader.errRemote":
+    "Dieses Buch liegt im freigegebenen Ordner, ist aber noch nicht auf dieses Gerät geladen. Mit dem Internet (und dem freigegebenen Ordner) verbinden und erneut versuchen.",
+  "reader.downloading": "Wird aus dem freigegebenen Ordner geladen…",
+  "dl.inCloud": "Nur im freigegebenen Ordner",
+  "dl.downloading": "Wird geladen…",
+  "dl.download": "Auf das Gerät laden",
+  "dl.remove": "Download entfernen",
+  "dl.pin": "Immer auf dem Gerät behalten",
+  "dl.unpin": "Nicht mehr immer behalten",
+  "dl.failed": "Download fehlgeschlagen: Verbindung und freigegebenen Ordner prüfen.",
+  "dl.changedConfirm":
+    "Dieses PDF wurde auf diesem Gerät geändert (Anmerkungen), der freigegebene Ordner enthält die frühere Fassung. Beim Entfernen des Downloads gehen die Änderungen verloren. Fortfahren?",
+  "dl.noFolder": "Freigegebener Ordner nicht verbunden: Der Download kann nicht entfernt werden.",
+  "dl.notInFolder":
+    "Die Datei ist noch nicht im freigegebenen Ordner: Der Download bleibt auf dem Gerät.",
+  "dl.failedSome": "Nicht geladen: {n}",
+  "dl.doneSome": "Geladen: {n}",
+  "dl.removedSome": "Downloads entfernt: {n}",
+  "dl.removedSomeNot": "Auf dem Gerät geblieben (noch nicht im Ordner oder hier geändert): {n}",
+  "dl.unlinkWarn":
+    "Bücher nur im freigegebenen Ordner: {n}. Auf diesem Gerät bleiben sie sichtbar, öffnen sich aber erst wieder, wenn der Ordner erneut verbunden ist.",
+  "dl.mode": "Bücher auf diesem Gerät",
+  "dl.mode.all": "Alle laden",
+  "dl.mode.demand": "Nur bei Bedarf",
+  "dl.modeHint.all": "Jedes Buch des Ordners wird sofort auf dieses Gerät geladen.",
+  "dl.modeHint.demand":
+    "Nur Angaben und Cover kommen an; ein Buch wird beim Öffnen geladen. Einstellung dieses Geräts, nicht synchronisiert.",
+  "dl.evict": "Downloads entfernen nach",
+  "dl.evict.1d": "1 Tag",
+  "dl.evict.3d": "3 Tagen",
+  "dl.evict.1w": "1 Woche",
+  "dl.evict.1m": "1 Monat",
+  "dl.evict.never": "Nie",
+  "dl.evictHint":
+    "Zeit seit dem letzten Öffnen. Bücher, die gerade gelesen werden, immer behaltene Bücher und hier geänderte PDFs werden nie entfernt; das Buch bleibt in der Bibliothek und wird beim Öffnen erneut geladen.",
+  "dl.count": "Jetzt nur im Ordner: {n}",
 };

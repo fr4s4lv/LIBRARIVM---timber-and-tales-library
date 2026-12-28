@@ -28,6 +28,7 @@ import {
   useLibrary,
 } from "@/lib/library/store";
 import { keyAtHand, useVault } from "@/lib/library/vault";
+import { fetchIfRemote, isRemote, setOpenBook } from "@/lib/sync/ondemand";
 import {
   buildDiaryEpub,
   DIARY_STYLE_KEYS,
@@ -151,6 +152,12 @@ export function ReaderScreen({ bookId }: { bookId: string }) {
     };
   }, [prefs.paper, paper?.id]);
 
+  const [fetching, setFetching] = useState(false);
+  // the book open here is never removed by the cleanup of the downloads
+  useEffect(() => {
+    setOpenBook(bookId);
+    return () => setOpenBook(null);
+  }, [bookId]);
   useEffect(() => {
     let alive = true;
     (async () => {
@@ -163,7 +170,15 @@ export function ReaderScreen({ bookId }: { bookId: string }) {
         void updateBook(bookId, { lastOpenedAt: Date.now() });
         return; // its pages are made into a book below
       }
-      const file = await getAnyBookFile(bookId);
+      let file = await getAnyBookFile(bookId);
+      if (!file && isRemote(bookId)) {
+        // a book on request: its file comes now from the shared folder
+        setFetching(true);
+        file = (await fetchIfRemote(bookId)) ?? undefined;
+        if (!alive) return;
+        setFetching(false);
+        if (!file) return setError(translateNow("reader.errRemote"));
+      }
       if (!alive) return;
       if (!file) return setError(translateNow("reader.errFileMissing"));
       setBlob(file);
@@ -460,6 +475,14 @@ export function ReaderScreen({ bookId }: { bookId: string }) {
           <div className="flex flex-col items-center gap-3 opacity-70">
             <Loader2 className="size-6 animate-spin" />
             <p className="font-display text-lg">{book?.title ?? t("reader.opening")}</p>
+            {fetching ? (
+              <>
+                <p className="text-sm">{t("reader.downloading")}</p>
+                <span className="dl-bar" aria-hidden>
+                  <span />
+                </span>
+              </>
+            ) : null}
           </div>
         </div>
       ) : null}

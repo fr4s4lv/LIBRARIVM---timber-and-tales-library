@@ -710,4 +710,40 @@ export const pl: Record<string, string> = {
   "opt.wall.wood": "Drewno",
   "opt.wall.solid": "Jednolity kolor",
   "opt.wallHint": "Jednolity kolor jest beżowy w dzień i ciemny wieczorem, jak pasek.",
+  "reader.errRemote":
+    "Ta książka jest w folderze udostępnionym, ale nie została jeszcze pobrana na to urządzenie. Połączyć się z internetem (i folderem udostępnionym) i spróbować ponownie.",
+  "reader.downloading": "Pobieranie z folderu udostępnionego…",
+  "dl.inCloud": "Tylko w folderze udostępnionym",
+  "dl.downloading": "Pobieranie…",
+  "dl.download": "Pobierz na urządzenie",
+  "dl.remove": "Usuń pobrany plik",
+  "dl.pin": "Zawsze trzymaj na urządzeniu",
+  "dl.unpin": "Przestań zawsze trzymać",
+  "dl.failed": "Pobieranie nie powiodło się: sprawdzić połączenie i folder udostępniony.",
+  "dl.changedConfirm":
+    "Ten PDF został zmieniony na tym urządzeniu (adnotacje), a folder udostępniony ma wcześniejszą wersję. Po usunięciu pobranego pliku zmiany zostaną utracone. Kontynuować?",
+  "dl.noFolder": "Folder udostępniony nie jest połączony: nie można usunąć pobranego pliku.",
+  "dl.notInFolder":
+    "Pliku nie ma jeszcze w folderze udostępnionym: pobrany plik zostaje na urządzeniu.",
+  "dl.failedSome": "Niepobrane: {n}",
+  "dl.doneSome": "Pobrane: {n}",
+  "dl.removedSome": "Usunięte pobrania: {n}",
+  "dl.removedSomeNot": "Zostały na urządzeniu (jeszcze nie w folderze lub zmienione tutaj): {n}",
+  "dl.unlinkWarn":
+    "Książki tylko w folderze udostępnionym: {n}. Na tym urządzeniu pozostaną widoczne, ale nie otworzą się, dopóki folder nie zostanie ponownie połączony.",
+  "dl.mode": "Książki na tym urządzeniu",
+  "dl.mode.all": "Pobieraj wszystkie",
+  "dl.mode.demand": "Tylko na żądanie",
+  "dl.modeHint.all": "Każda książka z folderu jest od razu pobierana na to urządzenie.",
+  "dl.modeHint.demand":
+    "Przychodzą tylko dane i okładki; książka pobiera się przy otwarciu. Ustawienie tego urządzenia, niesynchronizowane.",
+  "dl.evict": "Usuwaj pobrane po",
+  "dl.evict.1d": "1 dniu",
+  "dl.evict.3d": "3 dniach",
+  "dl.evict.1w": "1 tygodniu",
+  "dl.evict.1m": "1 miesiącu",
+  "dl.evict.never": "Nigdy",
+  "dl.evictHint":
+    "Czas od ostatniego otwarcia. Książki w trakcie czytania, zawsze trzymane na urządzeniu i zmienione tutaj PDF-y nigdy nie są usuwane; książka zostaje w bibliotece i pobiera się ponownie przy otwarciu.",
+  "dl.count": "Teraz tylko w folderze: {n}",
 };

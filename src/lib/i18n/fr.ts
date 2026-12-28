@@ -722,4 +722,40 @@ export const fr: Record<string, string> = {
   "opt.wall.wood": "Bois",
   "opt.wall.solid": "Couleur unie",
   "opt.wallHint": "La couleur unie est beige le jour et sombre le soir, comme la barre.",
+  "reader.errRemote":
+    "Ce livre est dans le dossier partagé mais n'est pas encore téléchargé sur cet appareil. Se connecter à Internet (et au dossier partagé) puis réessayer.",
+  "reader.downloading": "Téléchargement depuis le dossier partagé…",
+  "dl.inCloud": "Uniquement dans le dossier partagé",
+  "dl.downloading": "Téléchargement…",
+  "dl.download": "Télécharger sur l'appareil",
+  "dl.remove": "Supprimer le téléchargement",
+  "dl.pin": "Toujours garder sur l'appareil",
+  "dl.unpin": "Ne plus toujours garder",
+  "dl.failed": "Échec du téléchargement : vérifier la connexion et le dossier partagé.",
+  "dl.changedConfirm":
+    "Ce PDF a été modifié sur cet appareil (annotations) et le dossier partagé contient la version précédente. En supprimant le téléchargement, les modifications seront perdues. Continuer ?",
+  "dl.noFolder": "Dossier partagé non relié : le téléchargement ne peut pas être supprimé.",
+  "dl.notInFolder":
+    "Le fichier n'est pas encore dans le dossier partagé : le téléchargement reste sur l'appareil.",
+  "dl.failedSome": "Non téléchargés : {n}",
+  "dl.doneSome": "Téléchargés : {n}",
+  "dl.removedSome": "Téléchargements supprimés : {n}",
+  "dl.removedSomeNot": "Restés sur l'appareil (pas encore dans le dossier ou modifiés ici) : {n}",
+  "dl.unlinkWarn":
+    "Livres uniquement dans le dossier partagé : {n}. Sur cet appareil, ils resteront visibles mais ne s'ouvriront pas tant que le dossier ne sera pas relié de nouveau.",
+  "dl.mode": "Livres sur cet appareil",
+  "dl.mode.all": "Tout télécharger",
+  "dl.mode.demand": "À la demande",
+  "dl.modeHint.all": "Chaque livre du dossier est téléchargé tout de suite sur cet appareil.",
+  "dl.modeHint.demand":
+    "Seuls les détails et les couvertures arrivent ; le livre se télécharge à l'ouverture. Réglage de cet appareil, non synchronisé.",
+  "dl.evict": "Supprimer les téléchargements après",
+  "dl.evict.1d": "1 jour",
+  "dl.evict.3d": "3 jours",
+  "dl.evict.1w": "1 semaine",
+  "dl.evict.1m": "1 mois",
+  "dl.evict.never": "Jamais",
+  "dl.evictHint":
+    "Temps écoulé depuis la dernière ouverture. Les livres en cours de lecture, ceux toujours gardés sur l'appareil et les PDF modifiés ici ne sont jamais supprimés ; le livre reste dans la bibliothèque et se télécharge de nouveau à l'ouverture.",
+  "dl.count": "Maintenant uniquement dans le dossier : {n}",
 };

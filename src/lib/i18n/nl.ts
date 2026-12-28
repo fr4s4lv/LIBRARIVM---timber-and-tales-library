@@ -714,4 +714,40 @@ export const nl: Record<string, string> = {
   "opt.wall.wood": "Hout",
   "opt.wall.solid": "Effen kleur",
   "opt.wallHint": "De effen kleur is overdag beige en 's avonds donker, zoals de balk.",
+  "reader.errRemote":
+    "Dit boek staat in de gedeelde map maar is nog niet op dit apparaat gedownload. Verbinding maken met internet (en de gedeelde map) en opnieuw proberen.",
+  "reader.downloading": "Downloaden uit de gedeelde map…",
+  "dl.inCloud": "Alleen in de gedeelde map",
+  "dl.downloading": "Bezig met downloaden…",
+  "dl.download": "Downloaden naar apparaat",
+  "dl.remove": "Download verwijderen",
+  "dl.pin": "Altijd op apparaat bewaren",
+  "dl.unpin": "Niet meer altijd bewaren",
+  "dl.failed": "Downloaden mislukt: verbinding en gedeelde map controleren.",
+  "dl.changedConfirm":
+    "Deze pdf is op dit apparaat gewijzigd (aantekeningen) en de gedeelde map heeft de eerdere versie. Bij het verwijderen van de download gaan de wijzigingen verloren. Doorgaan?",
+  "dl.noFolder": "Gedeelde map niet gekoppeld: de download kan niet worden verwijderd.",
+  "dl.notInFolder":
+    "Het bestand staat nog niet in de gedeelde map: de download blijft op het apparaat.",
+  "dl.failedSome": "Niet gedownload: {n}",
+  "dl.doneSome": "Gedownload: {n}",
+  "dl.removedSome": "Downloads verwijderd: {n}",
+  "dl.removedSomeNot": "Op het apparaat gebleven (nog niet in de map of hier gewijzigd): {n}",
+  "dl.unlinkWarn":
+    "Boeken alleen in de gedeelde map: {n}. Op dit apparaat blijven ze zichtbaar maar openen ze pas weer als de map opnieuw is gekoppeld.",
+  "dl.mode": "Boeken op dit apparaat",
+  "dl.mode.all": "Alles downloaden",
+  "dl.mode.demand": "Alleen op verzoek",
+  "dl.modeHint.all": "Elk boek uit de map wordt meteen naar dit apparaat gedownload.",
+  "dl.modeHint.demand":
+    "Alleen gegevens en omslagen komen binnen; een boek wordt gedownload bij het openen. Instelling van dit apparaat, niet gesynchroniseerd.",
+  "dl.evict": "Downloads verwijderen na",
+  "dl.evict.1d": "1 dag",
+  "dl.evict.3d": "3 dagen",
+  "dl.evict.1w": "1 week",
+  "dl.evict.1m": "1 maand",
+  "dl.evict.never": "Nooit",
+  "dl.evictHint":
+    "Tijd sinds het boek voor het laatst is geopend. Boeken die gelezen worden, boeken die altijd bewaard blijven en hier gewijzigde pdf's worden nooit verwijderd; het boek blijft in de bibliotheek en wordt bij het openen opnieuw gedownload.",
+  "dl.count": "Nu alleen in de map: {n}",
 };

@@ -49,6 +49,11 @@ export function deleteCover(key: string) {
   return del(key, s().covers);
 }
 
+/** removes the file of a book from this device (books on request: it stays in the shared folder) */
+export async function deleteBookFile(id: string) {
+  await Promise.all([del(id, s().files), del(id + ORIGINAL, s().files)]);
+}
+
 export function getBookFile(id: string) {
   return get<Blob>(id, s().files);
 }

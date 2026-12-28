@@ -6,7 +6,23 @@
 //   covers/<…>.img             the covers (their names change whenever a cover changes)
 // It runs when the app starts, when it comes back to the front, and a few seconds after a change.
 import { useSyncExternalStore } from "react";
-import { getBookFile, getCover, putBookFile, putCover } from "@/lib/library/db";
+import {
+  deleteBookFile,
+  getBookFile,
+  getCover,
+  getOriginalFile,
+  putBookFile,
+  putCover,
+} from "@/lib/library/db";
+import {
+  evictable,
+  getOnDemand,
+  isRemote,
+  markRemote,
+  pruneOnDemand,
+  setDownloading,
+  setRemoteFetcher,
+} from "./ondemand";
 import {
   applySyncedBook,
   applySyncedBookDelete,
@@ -560,13 +576,22 @@ async function syncOnce() {
       setStamps({ books: { [id]: { at: record.at } } });
       if (record.covers) pub.books[id] = { sig: coverSignature(meta), covers: record.covers };
     }
+    const onRequest = getOnDemand().mode === "demand";
     for (const { id, record } of plan.importBooks) {
       const meta = record.meta!;
       const name = bookFileName.get(id);
       if (!name) continue;
-      const blob = await f.readFile(`books/${name}`, MIME[ext(meta)] ?? "application/octet-stream");
-      if (!blob) continue;
-      await putBookFile(id, blob);
+      if (onRequest) {
+        // only the details and the covers: the file stays in the folder until the book is opened
+        markRemote(id, true);
+      } else {
+        const blob = await f.readFile(
+          `books/${name}`,
+          MIME[ext(meta)] ?? "application/octet-stream",
+        );
+        if (!blob) continue;
+        await putBookFile(id, blob);
+      }
       markCovers(meta, record.covers ?? [], await downloadCovers(f, meta, record.covers ?? []));
       await applySyncedBook({ ...meta, hidden: undefined });
       setStamps({ books: { [id]: { at: record.at } } });
@@ -613,6 +638,10 @@ async function syncOnce() {
       if (rec) rec.covers = [name];
     }
 
+    // books on request: everything here again when this device downloads all; otherwise the
+    // downloads not opened for the chosen time go (the file stays in the folder)
+    await settleDownloads(f, new Set(bookFileName.keys()));
+
     // files of books deleted everywhere
     for (const id of plan.removeBookFiles) {
       const name = bookFileName.get(id);
@@ -656,6 +685,90 @@ async function syncOnce() {
     console.warn("sync failed", e);
     setStatus({ busy: false, error: e instanceof Error ? e.message : String(e) });
   }
+}
+
+// ---- books on request -------------------------------------------------------------------------
+
+async function settleDownloads(f: SharedFolder, inFolder: Set<string>) {
+  const snapshot = getLibrarySnapshot();
+  pruneOnDemand(new Set(snapshot.books.map((b) => b.id)));
+  const s = getOnDemand();
+  if (s.mode === "all") {
+    for (const id of s.remote) {
+      if (!inFolder.has(id)) continue;
+      await downloadBook(f, id).catch(() => null);
+    }
+    return;
+  }
+  const now = Date.now();
+  for (const b of snapshot.books) {
+    if (b.hidden || b.engine === "diary" || !inFolder.has(b.id)) continue;
+    if (!evictable(b, s, now)) continue;
+    // a PDF changed on this device (annotations) is not in the folder as it is here: it stays
+    if (await getOriginalFile(b.id)) continue;
+    await deleteBookFile(b.id);
+    markRemote(b.id, true);
+  }
+}
+
+const inFlight = new Map<string, Promise<Blob | null>>();
+
+function downloadBook(f: SharedFolder, id: string): Promise<Blob | null> {
+  const pending = inFlight.get(id);
+  if (pending) return pending;
+  const run = (async () => {
+    const meta = getLibrarySnapshot().books.find((b) => b.id === id);
+    if (!meta) return null;
+    setDownloading(id, true);
+    try {
+      const blob = await f.readFile(bookPath(meta), MIME[ext(meta)] ?? "application/octet-stream");
+      if (!blob) return null;
+      await putBookFile(id, blob);
+      markRemote(id, false);
+      return blob;
+    } finally {
+      setDownloading(id, false);
+      inFlight.delete(id);
+    }
+  })();
+  inFlight.set(id, run);
+  return run;
+}
+
+/** Downloads now the file of a book that is only in the shared folder (null: not possible now). */
+export async function fetchRemoteBook(id: string): Promise<Blob | null> {
+  if (!isRemote(id)) return (await getBookFile(id)) ?? null;
+  const f = sharedFolder();
+  if (!f || !(await f.status().catch(() => ({ linked: false }))).linked) return null;
+  return downloadBook(f, id).catch(() => null);
+}
+setRemoteFetcher(fetchRemoteBook);
+
+export type RemoveDownloadResult = "done" | "notInFolder" | "changedHere" | "noFolder";
+
+/**
+ * Removes the file of a book from this device, keeping the book in the library: only when the
+ * file is in the shared folder. A PDF changed here (annotations) needs `force`: the changes go.
+ */
+export async function removeDownload(id: string, force = false): Promise<RemoveDownloadResult> {
+  if (isRemote(id)) return "done";
+  const meta = getLibrarySnapshot().books.find((b) => b.id === id);
+  if (!meta || meta.hidden || meta.engine === "diary") return "notInFolder";
+  const f = sharedFolder();
+  if (!f || !(await f.status().catch(() => ({ linked: false }))).linked) return "noFolder";
+  const there = (await f.list("books")).some((e) => !e.dir && e.name === bookPath(meta).slice(6));
+  if (!there) return "notInFolder";
+  if (!force && (await getOriginalFile(id))) return "changedHere";
+  await deleteBookFile(id);
+  markRemote(id, true);
+  return "done";
+}
+
+/** Downloads now the files of these books (from the selection); how many arrived. */
+export async function downloadBooks(ids: string[]): Promise<number> {
+  let n = 0;
+  for (const id of ids) if (isRemote(id) && (await fetchRemoteBook(id))) n++;
+  return n;
 }
 
 // ---- linking ----------------------------------------------------------------------------------

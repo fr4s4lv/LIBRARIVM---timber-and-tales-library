@@ -1,5 +1,7 @@
 import {
   Check,
+  CloudDownload,
+  CloudOff,
   Eye,
   EyeOff,
   FolderMinus,
@@ -11,8 +13,13 @@ import {
   Trash2,
   TriangleAlert,
   Lock,
+  Pin,
   X,
 } from "lucide-react";
+import { useOnDemand, setPinned } from "@/lib/sync/ondemand";
+import { useSyncStatus } from "@/lib/sync/engine";
+import { downloadOne, removeOne } from "@/lib/sync/download-ui";
+import { t as translateNow } from "@/lib/i18n";
 import { useReorderState } from "./reorder";
 import { useT } from "@/lib/i18n";
 import type { CSSProperties } from "react";
@@ -96,6 +103,9 @@ export function BookCover({
   const pct = Math.round((book.progress?.fraction ?? 0) * 100);
   const { selected, lifted } = useReorderState();
   const isSelected = editing && selected.has(book.id);
+  const od = useOnDemand();
+  const inCloud = od.remote.includes(book.id);
+  const fetching = od.downloading.includes(book.id);
 
   return (
     <ContextMenu>
@@ -138,6 +148,16 @@ export function BookCover({
             >
               <TriangleAlert className="size-3.5 sm:size-4" strokeWidth={2.4} />
             </button>
+          ) : null}
+          {inCloud || fetching ? (
+            <span
+              className="book-cloud"
+              data-busy={fetching}
+              title={translateNow(fetching ? "dl.downloading" : "dl.inCloud")}
+              aria-label={translateNow(fetching ? "dl.downloading" : "dl.inCloud")}
+            >
+              <CloudDownload className="size-3 sm:size-3.5" strokeWidth={2.4} />
+            </span>
           ) : null}
           {book.diary?.lock ? (
             <Lock className="pointer-events-none absolute bottom-2 left-1.5 z-10 size-3.5 text-gilt drop-shadow sm:size-4" />
@@ -207,6 +227,11 @@ export function BookMenu({
   collectionName,
 }: Omit<BookActions, "editing" | "onShowDamage" | "scope">) {
   const { t } = useT();
+  const od = useOnDemand();
+  const sync = useSyncStatus();
+  const onRequest = sync.linked && !book.hidden && book.engine !== "diary";
+  const inCloud = od.remote.includes(book.id);
+  const pinned = od.pinned.includes(book.id);
   return (
     <ContextMenuContent className="w-56">
       <div className="px-2 py-1.5">
@@ -247,6 +272,22 @@ export function BookMenu({
         <ContextMenuItem onSelect={() => onShowInfo(book)}>
           <Info className="size-4" /> {t("book.info")}
         </ContextMenuItem>
+      ) : null}
+      {onRequest && inCloud ? (
+        <ContextMenuItem onSelect={() => void downloadOne(book.id)}>
+          <CloudDownload className="size-4" /> {t("dl.download")}
+        </ContextMenuItem>
+      ) : null}
+      {onRequest && !inCloud && od.mode === "demand" ? (
+        <>
+          <ContextMenuItem onSelect={() => void removeOne(book.id)}>
+            <CloudOff className="size-4" /> {t("dl.remove")}
+          </ContextMenuItem>
+          <ContextMenuItem onSelect={() => setPinned(book.id, !pinned)}>
+            <Pin className={pinned ? "size-4 fill-current" : "size-4"} />{" "}
+            {pinned ? t("dl.unpin") : t("dl.pin")}
+          </ContextMenuItem>
+        </>
       ) : null}
       <ContextMenuSeparator />
       {book.hidden ? (

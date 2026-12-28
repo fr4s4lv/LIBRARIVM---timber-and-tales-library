@@ -11,6 +11,7 @@
 // Nothing tells whether hidden books exist: a wrong password, a wrong recovery key and an empty
 // section all look the same ("no hidden books"), every password is tried against every slot (so
 // it takes the same time), and the help with the recovery key appears after 10 wrong tries in any case.
+import { fetchIfRemote } from "@/lib/sync/ondemand";
 import { useSyncExternalStore } from "react";
 import { clear, createStore, del, entries, get, set, type UseStore } from "idb-keyval";
 import { biometry } from "./biometry";
@@ -976,7 +977,8 @@ export async function hideBook(book: BookMeta, into: Slot | null = null): Promis
   const slot = into ?? (readConfig("a") ? "a" : existing()[0]);
   const config = slot ? readConfig(slot) : null;
   if (!slot || !config) throw new Error("no vault");
-  const file = await getBookFile(book.id);
+  // a book on request is downloaded from the shared folder first
+  const file = (await getBookFile(book.id)) ?? (await fetchIfRemote(book.id));
   if (!file) throw new Error("file missing");
   const names = ["", "orig", ...Object.keys(book.coverOverrides ?? {})];
   const pics: { name: string; type: string; bytes: Uint8Array }[] = [];

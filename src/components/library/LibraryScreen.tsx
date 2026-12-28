@@ -6,6 +6,8 @@ import {
   ArrowUpToLine,
   BookHeart,
   BookPlus,
+  CloudDownload,
+  CloudOff,
   Eye,
   EyeOff,
   Heart,
@@ -81,7 +83,9 @@ import { activeSlot, hideBook, lockVault, useVault } from "@/lib/library/vault";
 import { refreshDiaryCover } from "@/lib/library/diary";
 import { setStatusBarHidden } from "@/lib/screen-chrome";
 import { NewDiaryDialog } from "./NewDiaryDialog";
-import { chooseFolder, useSyncStatus } from "@/lib/sync/engine";
+import { chooseFolder, downloadBooks, useSyncStatus } from "@/lib/sync/engine";
+import { useOnDemand } from "@/lib/sync/ondemand";
+import { removeOne } from "@/lib/sync/download-ui";
 
 type Filter = "all" | "favorites" | "reading" | "collections";
 type Sort = LibrarySort;
@@ -527,6 +531,24 @@ export function LibraryScreen() {
       else void requestUnhideMany(list);
       setSelected(new Set());
     } else requestHide(list, () => setSelected(new Set()));
+  };
+  // books on request: download the selected ones, or remove their downloads
+  const od = useOnDemand();
+  const selectedFiles = selectedBooks.filter((b) => !b.hidden && b.engine !== "diary");
+  const anyInCloud = selectedFiles.some((b) => od.remote.includes(b.id));
+  const canRemove = od.mode === "demand" && selectedFiles.some((b) => !od.remote.includes(b.id));
+  const downloadSelected = async () => {
+    const ids = selectedFiles.filter((b) => od.remote.includes(b.id)).map((b) => b.id);
+    const n = await downloadBooks(ids);
+    if (n < ids.length) toast.error(t("dl.failedSome", { n: ids.length - n }));
+    else toast.success(t("dl.doneSome", { n }));
+  };
+  const removeSelected = async () => {
+    const list = selectedFiles.filter((b) => !od.remote.includes(b.id));
+    let n = 0;
+    for (const b of list) if (await removeOne(b.id, true)) n++;
+    if (n < list.length) toast.error(t("dl.removedSomeNot", { n: list.length - n }));
+    else toast.success(t("dl.removedSome", { n }));
   };
   const deleteSelected = () => {
     if (!selectedBooks.length) return;
@@ -995,6 +1017,23 @@ export function LibraryScreen() {
               >
                 {inVault ? <Eye className="size-4" /> : <EyeOff className="size-4" />}
               </button>
+              {sync.linked && anyInCloud ? (
+                <button
+                  type="button"
+                  onClick={() => void downloadSelected()}
+                  aria-label={t("dl.download")}
+                >
+                  <CloudDownload className="size-4" />
+                </button>
+              ) : sync.linked && canRemove ? (
+                <button
+                  type="button"
+                  onClick={() => void removeSelected()}
+                  aria-label={t("dl.remove")}
+                >
+                  <CloudOff className="size-4" />
+                </button>
+              ) : null}
               <button
                 type="button"
                 className="text-destructive"

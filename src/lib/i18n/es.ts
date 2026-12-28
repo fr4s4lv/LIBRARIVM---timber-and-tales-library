@@ -714,4 +714,40 @@ export const es: Record<string, string> = {
   "opt.wall.wood": "Madera",
   "opt.wall.solid": "Color liso",
   "opt.wallHint": "El color liso es beige de día y oscuro de noche, como la barra.",
+  "reader.errRemote":
+    "Este libro está en la carpeta compartida pero aún no se ha descargado en este dispositivo. Conectarse a Internet (y a la carpeta compartida) y volver a intentarlo.",
+  "reader.downloading": "Descargando de la carpeta compartida…",
+  "dl.inCloud": "Solo en la carpeta compartida",
+  "dl.downloading": "Descargando…",
+  "dl.download": "Descargar en el dispositivo",
+  "dl.remove": "Quitar descarga",
+  "dl.pin": "Mantener siempre en el dispositivo",
+  "dl.unpin": "Dejar de mantener siempre",
+  "dl.failed": "La descarga no se completó: comprobar la conexión y la carpeta compartida.",
+  "dl.changedConfirm":
+    "Este PDF se modificó en este dispositivo (anotaciones) y la carpeta compartida tiene la versión anterior. Al quitar la descarga se perderán los cambios. ¿Continuar?",
+  "dl.noFolder": "Carpeta compartida no vinculada: la descarga no se puede quitar.",
+  "dl.notInFolder":
+    "El archivo aún no está en la carpeta compartida: la descarga se queda en el dispositivo.",
+  "dl.failedSome": "No descargados: {n}",
+  "dl.doneSome": "Descargados: {n}",
+  "dl.removedSome": "Descargas quitadas: {n}",
+  "dl.removedSomeNot": "Quedan en el dispositivo (aún no en la carpeta o modificados aquí): {n}",
+  "dl.unlinkWarn":
+    "Libros solo en la carpeta compartida: {n}. En este dispositivo seguirán visibles pero no se abrirán hasta volver a vincular la carpeta.",
+  "dl.mode": "Libros en este dispositivo",
+  "dl.mode.all": "Descargar todos",
+  "dl.mode.demand": "Solo a petición",
+  "dl.modeHint.all": "Cada libro de la carpeta se descarga enseguida en este dispositivo.",
+  "dl.modeHint.demand":
+    "Solo llegan los datos y las portadas; el libro se descarga al abrirlo. Ajuste de este dispositivo, no sincronizado.",
+  "dl.evict": "Quitar las descargas después de",
+  "dl.evict.1d": "1 día",
+  "dl.evict.3d": "3 días",
+  "dl.evict.1w": "1 semana",
+  "dl.evict.1m": "1 mes",
+  "dl.evict.never": "Nunca",
+  "dl.evictHint":
+    "Tiempo desde la última apertura. Los libros en lectura, los que se mantienen siempre en el dispositivo y los PDF modificados aquí nunca se quitan; el libro sigue en la biblioteca y se vuelve a descargar al abrirlo.",
+  "dl.count": "Ahora solo en la carpeta: {n}",
 };

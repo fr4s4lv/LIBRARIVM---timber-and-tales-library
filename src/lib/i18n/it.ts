@@ -716,4 +716,40 @@ export const it = {
   "opt.wall.wood": "Legno",
   "opt.wall.solid": "Tinta unita",
   "opt.wallHint": "La tinta unita è beige di giorno e scura di sera, come la barra.",
+  "reader.errRemote":
+    "Questo libro è nella cartella condivisa ma non è ancora scaricato su questo dispositivo. Collegarsi a Internet (e alla cartella condivisa) e riprovare.",
+  "reader.downloading": "Scaricamento dalla cartella condivisa…",
+  "dl.inCloud": "Solo nella cartella condivisa",
+  "dl.downloading": "Scaricamento in corso…",
+  "dl.download": "Scaricare sul dispositivo",
+  "dl.remove": "Rimuovere download",
+  "dl.pin": "Tenere sempre sul dispositivo",
+  "dl.unpin": "Non tenere più sempre",
+  "dl.failed": "Scaricamento non riuscito: controllare la connessione e la cartella condivisa.",
+  "dl.changedConfirm":
+    "Questo PDF è stato modificato su questo dispositivo (annotazioni) e la cartella condivisa ha la versione precedente. Rimuovendo il download, le modifiche andranno perse. Continuare?",
+  "dl.noFolder": "Cartella condivisa non collegata: il download non può essere rimosso.",
+  "dl.notInFolder":
+    "Il file non è ancora nella cartella condivisa: il download resta sul dispositivo.",
+  "dl.failedSome": "Non scaricati: {n}",
+  "dl.doneSome": "Scaricati: {n}",
+  "dl.removedSome": "Download rimossi: {n}",
+  "dl.removedSomeNot": "Rimasti sul dispositivo (non ancora nella cartella o modificati qui): {n}",
+  "dl.unlinkWarn":
+    "Libri solo nella cartella condivisa: {n}. Su questo dispositivo resteranno visibili ma non si apriranno finché la cartella non viene ricollegata.",
+  "dl.mode": "Libri su questo dispositivo",
+  "dl.mode.all": "Scaricare tutti",
+  "dl.mode.demand": "Solo su richiesta",
+  "dl.modeHint.all": "Ogni libro della cartella viene scaricato subito su questo dispositivo.",
+  "dl.modeHint.demand":
+    "Arrivano solo dettagli e copertine; il libro si scarica quando lo si apre. Impostazione di questo dispositivo, non sincronizzata.",
+  "dl.evict": "Eliminare i download dopo",
+  "dl.evict.1d": "1 giorno",
+  "dl.evict.3d": "3 giorni",
+  "dl.evict.1w": "1 settimana",
+  "dl.evict.1m": "1 mese",
+  "dl.evict.never": "Mai",
+  "dl.evictHint":
+    "Tempo dall'ultima apertura. I libri in lettura, quelli tenuti sempre sul dispositivo e i PDF modificati qui non vengono mai rimossi; il libro resta nella libreria e si riscarica quando lo si apre.",
+  "dl.count": "Ora solo nella cartella: {n}",
 } as const;

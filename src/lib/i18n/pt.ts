@@ -709,4 +709,40 @@ export const pt: Record<string, string> = {
   "opt.wall.wood": "Madeira",
   "opt.wall.solid": "Cor lisa",
   "opt.wallHint": "A cor lisa é bege de dia e escura à noite, como a barra.",
+  "reader.errRemote":
+    "Este livro está na pasta partilhada mas ainda não foi transferido para este dispositivo. Ligar à Internet (e à pasta partilhada) e tentar de novo.",
+  "reader.downloading": "A transferir da pasta partilhada…",
+  "dl.inCloud": "Só na pasta partilhada",
+  "dl.downloading": "A transferir…",
+  "dl.download": "Transferir para o dispositivo",
+  "dl.remove": "Remover transferência",
+  "dl.pin": "Manter sempre no dispositivo",
+  "dl.unpin": "Deixar de manter sempre",
+  "dl.failed": "A transferência falhou: verificar a ligação e a pasta partilhada.",
+  "dl.changedConfirm":
+    "Este PDF foi alterado neste dispositivo (anotações) e a pasta partilhada tem a versão anterior. Ao remover a transferência, as alterações perdem-se. Continuar?",
+  "dl.noFolder": "Pasta partilhada não ligada: a transferência não pode ser removida.",
+  "dl.notInFolder":
+    "O ficheiro ainda não está na pasta partilhada: a transferência fica no dispositivo.",
+  "dl.failedSome": "Não transferidos: {n}",
+  "dl.doneSome": "Transferidos: {n}",
+  "dl.removedSome": "Transferências removidas: {n}",
+  "dl.removedSomeNot": "Ficaram no dispositivo (ainda não na pasta ou alterados aqui): {n}",
+  "dl.unlinkWarn":
+    "Livros só na pasta partilhada: {n}. Neste dispositivo continuarão visíveis, mas não abrirão até a pasta voltar a ser ligada.",
+  "dl.mode": "Livros neste dispositivo",
+  "dl.mode.all": "Transferir todos",
+  "dl.mode.demand": "Só a pedido",
+  "dl.modeHint.all": "Cada livro da pasta é transferido logo para este dispositivo.",
+  "dl.modeHint.demand":
+    "Chegam só os dados e as capas; o livro é transferido quando é aberto. Definição deste dispositivo, não sincronizada.",
+  "dl.evict": "Remover transferências após",
+  "dl.evict.1d": "1 dia",
+  "dl.evict.3d": "3 dias",
+  "dl.evict.1w": "1 semana",
+  "dl.evict.1m": "1 mês",
+  "dl.evict.never": "Nunca",
+  "dl.evictHint":
+    "Tempo desde a última abertura. Os livros em leitura, os mantidos sempre no dispositivo e os PDF alterados aqui nunca são removidos; o livro fica na biblioteca e volta a ser transferido quando é aberto.",
+  "dl.count": "Agora só na pasta: {n}",
 };

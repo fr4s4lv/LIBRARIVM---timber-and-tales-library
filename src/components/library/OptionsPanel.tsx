@@ -23,6 +23,13 @@ import { updateReader, updateSettings, useSettings } from "@/lib/settings";
 import { cn } from "@/lib/utils";
 import { showVaultDialog } from "./vault-ui";
 import { chooseFolder, syncNow, unlinkFolder, useSyncStatus } from "@/lib/sync/engine";
+import {
+  EVICT_CHOICES,
+  getOnDemand,
+  setDownloadMode,
+  setEvictAfter,
+  useOnDemand,
+} from "@/lib/sync/ondemand";
 import { localeOf } from "@/lib/i18n";
 
 interface Props {
@@ -39,6 +46,66 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
     <h3 className="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
       {children}
     </h3>
+  );
+}
+
+/** books on request: what this device keeps of the shared folder (this device only) */
+function OnDemandChoices() {
+  const { t } = useT();
+  const od = useOnDemand();
+  const choice = (active: boolean) =>
+    cn(
+      "rounded-lg border py-2 text-sm font-semibold transition",
+      active ? "border-primary bg-accent text-primary" : "hover:bg-muted",
+    );
+  return (
+    <div className="mt-4 border-t pt-3">
+      <p className="text-sm font-semibold">{t("dl.mode")}</p>
+      <div className="mt-2 grid grid-cols-2 gap-2">
+        {(["all", "demand"] as const).map((m) => (
+          <button
+            key={m}
+            type="button"
+            className={choice(od.mode === m)}
+            onClick={() => {
+              setDownloadMode(m);
+              void syncNow();
+            }}
+          >
+            {t(`dl.mode.${m}`)}
+          </button>
+        ))}
+      </div>
+      <p className="mt-2 text-xs text-muted-foreground">
+        {t(od.mode === "demand" ? "dl.modeHint.demand" : "dl.modeHint.all")}
+      </p>
+      {od.mode === "demand" ? (
+        <>
+          <p className="mt-3 text-sm font-semibold">{t("dl.evict")}</p>
+          <div className="mt-2 grid grid-cols-3 gap-2">
+            {EVICT_CHOICES.map((e) => (
+              <button
+                key={e}
+                type="button"
+                className={choice(od.evictAfter === e)}
+                onClick={() => {
+                  setEvictAfter(e);
+                  void syncNow();
+                }}
+              >
+                {t(`dl.evict.${e}`)}
+              </button>
+            ))}
+          </div>
+          <p className="mt-2 text-xs text-muted-foreground">{t("dl.evictHint")}</p>
+          {od.remote.length ? (
+            <p className="mt-1 text-xs text-muted-foreground">
+              {t("dl.count", { n: od.remote.length })}
+            </p>
+          ) : null}
+        </>
+      ) : null}
+    </div>
   );
 }
 
@@ -90,6 +157,7 @@ function SyncSection() {
               : t("sync.alone")}
           </p>
           {sync.error ? <p className="mt-1 text-xs text-destructive">{t("sync.error")}</p> : null}
+          <OnDemandChoices />
           <div className="mt-3 grid grid-cols-2 gap-2">
             <button
               type="button"
@@ -102,7 +170,11 @@ function SyncSection() {
             <button
               type="button"
               onClick={() => {
-                if (window.confirm(t("sync.unlinkConfirm"))) void unlinkFolder();
+                const n = getOnDemand().remote.length;
+                const msg = n
+                  ? `${t("sync.unlinkConfirm")}\n\n${t("dl.unlinkWarn", { n })}`
+                  : t("sync.unlinkConfirm");
+                if (window.confirm(msg)) void unlinkFolder();
               }}
               className="flex items-center justify-center gap-2 rounded-lg border py-2 text-sm font-semibold text-muted-foreground transition hover:bg-muted"
             >

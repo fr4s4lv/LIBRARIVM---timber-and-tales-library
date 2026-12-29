@@ -738,7 +738,8 @@ export const es: Record<string, string> = {
   "dl.mode": "Libros en este dispositivo",
   "dl.mode.all": "Descargar todos",
   "dl.mode.demand": "Solo a petición",
-  "dl.modeHint.all": "Cada libro de la carpeta se descarga enseguida en este dispositivo.",
+  "dl.modeHint.all":
+    "Cada libro de la carpeta se descarga enseguida en este dispositivo. Los libros aligerados a mano (Quitar descarga) se quedan en la carpeta hasta que se abren.",
   "dl.modeHint.demand":
     "Solo llegan los datos y las portadas; el libro se descarga al abrirlo. Ajuste de este dispositivo, no sincronizado.",
   "dl.evict": "Quitar las descargas después de",

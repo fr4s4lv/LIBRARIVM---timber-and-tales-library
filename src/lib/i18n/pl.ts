@@ -734,7 +734,8 @@ export const pl: Record<string, string> = {
   "dl.mode": "Książki na tym urządzeniu",
   "dl.mode.all": "Pobieraj wszystkie",
   "dl.mode.demand": "Tylko na żądanie",
-  "dl.modeHint.all": "Każda książka z folderu jest od razu pobierana na to urządzenie.",
+  "dl.modeHint.all":
+    "Każda książka z folderu jest od razu pobierana na to urządzenie. Książki odciążone ręcznie (Usuń pobrany plik) zostają w folderze, dopóki nie zostaną otwarte.",
   "dl.modeHint.demand":
     "Przychodzą tylko dane i okładki; książka pobiera się przy otwarciu. Ustawienie tego urządzenia, niesynchronizowane.",
   "dl.evict": "Usuwaj pobrane po",

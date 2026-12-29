@@ -726,7 +726,8 @@ export const da: Record<string, string> = {
   "dl.mode": "Bøger på denne enhed",
   "dl.mode.all": "Download alle",
   "dl.mode.demand": "Kun efter behov",
-  "dl.modeHint.all": "Hver bog i mappen downloades straks til denne enhed.",
+  "dl.modeHint.all":
+    "Hver bog i mappen downloades straks til denne enhed. Bøger, der er lettet manuelt (Fjern download), bliver i mappen, indtil de åbnes.",
   "dl.modeHint.demand":
     "Kun oplysninger og omslag kommer; en bog downloades, når den åbnes. Indstilling for denne enhed, synkroniseres ikke.",
   "dl.evict": "Fjern downloads efter",

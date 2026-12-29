@@ -729,7 +729,8 @@ export const en: Record<string, string> = {
   "dl.mode": "Books on this device",
   "dl.mode.all": "Download all",
   "dl.mode.demand": "On request only",
-  "dl.modeHint.all": "Every book in the folder is downloaded to this device right away.",
+  "dl.modeHint.all":
+    "Every book in the folder is downloaded to this device right away. Books lightened by hand (Remove download) stay in the folder until they are opened.",
   "dl.modeHint.demand":
     "Only details and covers arrive; a book is downloaded when it is opened. A setting of this device, not synchronised.",
   "dl.evict": "Remove downloads after",

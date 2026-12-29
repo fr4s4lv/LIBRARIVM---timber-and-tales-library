@@ -730,7 +730,8 @@ export const ro: Record<string, string> = {
   "dl.mode": "Cărți pe acest dispozitiv",
   "dl.mode.all": "Descărcare totală",
   "dl.mode.demand": "Doar la cerere",
-  "dl.modeHint.all": "Fiecare carte din dosar este descărcată imediat pe acest dispozitiv.",
+  "dl.modeHint.all":
+    "Fiecare carte din dosar este descărcată imediat pe acest dispozitiv. Cărțile ușurate manual (Eliminare descărcare) rămân în dosar până la deschidere.",
   "dl.modeHint.demand":
     "Sosesc doar detaliile și copertele; cartea se descarcă la deschidere. Setare a acestui dispozitiv, nesincronizată.",
   "dl.evict": "Eliminare descărcări după",

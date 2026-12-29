@@ -738,7 +738,8 @@ export const nl: Record<string, string> = {
   "dl.mode": "Boeken op dit apparaat",
   "dl.mode.all": "Alles downloaden",
   "dl.mode.demand": "Alleen op verzoek",
-  "dl.modeHint.all": "Elk boek uit de map wordt meteen naar dit apparaat gedownload.",
+  "dl.modeHint.all":
+    "Elk boek uit de map wordt meteen naar dit apparaat gedownload. Met de hand ontlaste boeken (Download verwijderen) blijven in de map tot ze worden geopend.",
   "dl.modeHint.demand":
     "Alleen gegevens en omslagen komen binnen; een boek wordt gedownload bij het openen. Instelling van dit apparaat, niet gesynchroniseerd.",
   "dl.evict": "Downloads verwijderen na",

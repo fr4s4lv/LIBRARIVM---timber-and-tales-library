@@ -740,7 +740,8 @@ export const it = {
   "dl.mode": "Libri su questo dispositivo",
   "dl.mode.all": "Scaricare tutti",
   "dl.mode.demand": "Solo su richiesta",
-  "dl.modeHint.all": "Ogni libro della cartella viene scaricato subito su questo dispositivo.",
+  "dl.modeHint.all":
+    "Ogni libro della cartella viene scaricato subito su questo dispositivo. I libri alleggeriti a mano (Rimuovere download) restano nella cartella finché non si aprono.",
   "dl.modeHint.demand":
     "Arrivano solo dettagli e copertine; il libro si scarica quando lo si apre. Impostazione di questo dispositivo, non sincronizzata.",
   "dl.evict": "Eliminare i download dopo",

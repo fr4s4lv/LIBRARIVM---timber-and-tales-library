@@ -23,6 +23,8 @@ export interface OnDemandState {
   remote: string[];
   /** books kept on this device whatever happens */
   pinned: string[];
+  /** books lightened by hand: they stay in the folder even when this device downloads all */
+  manual: string[];
   /** when the file of a book was last downloaded here */
   fetchedAt: Record<string, number>;
   /** books being downloaded now (not saved) */
@@ -35,6 +37,7 @@ const EMPTY: OnDemandState = {
   evictAfter: "1w",
   remote: [],
   pinned: [],
+  manual: [],
   fetchedAt: {},
   downloading: [],
 };
@@ -50,6 +53,7 @@ function load(): OnDemandState {
         : "1w",
       remote: Array.isArray(raw.remote) ? raw.remote : [],
       pinned: Array.isArray(raw.pinned) ? raw.pinned : [],
+      manual: Array.isArray(raw.manual) ? raw.manual : [],
       fetchedAt: raw.fetchedAt && typeof raw.fetchedAt === "object" ? raw.fetchedAt : {},
       downloading: [],
     };
@@ -114,13 +118,21 @@ export function setPinned(id: string, on: boolean) {
   save({ ...s, pinned: toggle(s.pinned, id, on) });
 }
 
-/** the file of the book is now only in the folder (true) or here too (false) */
-export function markRemote(id: string, on: boolean) {
+/**
+ * The file of the book is now only in the folder (true) or here too (false); `byHand`: removed
+ * by the user, so it stays in the folder even when this device downloads all.
+ */
+export function markRemote(id: string, on: boolean, byHand = false) {
   const s = current();
   const fetchedAt = { ...s.fetchedAt };
   if (on) delete fetchedAt[id];
   else fetchedAt[id] = Date.now();
-  save({ ...s, remote: toggle(s.remote, id, on), fetchedAt });
+  const manual = on
+    ? byHand
+      ? toggle(s.manual, id, true)
+      : s.manual
+    : toggle(s.manual, id, false);
+  save({ ...s, remote: toggle(s.remote, id, on), manual, fetchedAt });
 }
 
 export function setDownloading(id: string, on: boolean) {
@@ -136,10 +148,17 @@ export function pruneOnDemand(known: Set<string>) {
   if (
     keep(s.remote).length === s.remote.length &&
     keep(s.pinned).length === s.pinned.length &&
+    keep(s.manual).length === s.manual.length &&
     Object.keys(fetchedAt).length === Object.keys(s.fetchedAt).length
   )
     return;
-  save({ ...s, remote: keep(s.remote), pinned: keep(s.pinned), fetchedAt });
+  save({
+    ...s,
+    remote: keep(s.remote),
+    pinned: keep(s.pinned),
+    manual: keep(s.manual),
+    fetchedAt,
+  });
 }
 
 // ---- the download itself, done by the synchronisation (registered by engine.ts) ----------------

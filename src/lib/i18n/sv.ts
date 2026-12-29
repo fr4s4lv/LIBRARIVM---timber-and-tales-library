@@ -726,7 +726,8 @@ export const sv: Record<string, string> = {
   "dl.mode": "Böcker på den här enheten",
   "dl.mode.all": "Ladda ned alla",
   "dl.mode.demand": "Bara vid behov",
-  "dl.modeHint.all": "Varje bok i mappen laddas ned direkt till den här enheten.",
+  "dl.modeHint.all":
+    "Varje bok i mappen laddas ned direkt till den här enheten. Böcker som lättats för hand (Ta bort nedladdning) stannar i mappen tills de öppnas.",
   "dl.modeHint.demand":
     "Bara uppgifter och omslag kommer; en bok laddas ned när den öppnas. Inställning för den här enheten, synkroniseras inte.",
   "dl.evict": "Ta bort nedladdningar efter",

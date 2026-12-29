@@ -746,7 +746,8 @@ export const de: Record<string, string> = {
   "dl.mode": "Bücher auf diesem Gerät",
   "dl.mode.all": "Alle laden",
   "dl.mode.demand": "Nur bei Bedarf",
-  "dl.modeHint.all": "Jedes Buch des Ordners wird sofort auf dieses Gerät geladen.",
+  "dl.modeHint.all":
+    "Jedes Buch des Ordners wird sofort auf dieses Gerät geladen. Von Hand entlastete Bücher (Download entfernen) bleiben im Ordner, bis sie geöffnet werden.",
   "dl.modeHint.demand":
     "Nur Angaben und Cover kommen an; ein Buch wird beim Öffnen geladen. Einstellung dieses Geräts, nicht synchronisiert.",
   "dl.evict": "Downloads entfernen nach",

@@ -703,7 +703,8 @@ export const zh: Record<string, string> = {
   "dl.mode": "此设备上的书",
   "dl.mode.all": "全部下载",
   "dl.mode.demand": "仅按需",
-  "dl.modeHint.all": "文件夹中的每本书都会立即下载到此设备。",
+  "dl.modeHint.all":
+    "文件夹中的每本书都会立即下载到此设备。手动移除下载的书会留在文件夹中，直到被打开。",
   "dl.modeHint.demand": "只同步信息和封面；打开书时才下载。此设置仅属于此设备，不会同步。",
   "dl.evict": "在此时间后移除下载",
   "dl.evict.1d": "1 天",

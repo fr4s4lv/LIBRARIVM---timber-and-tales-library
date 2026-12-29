@@ -536,7 +536,7 @@ export function LibraryScreen() {
   const od = useOnDemand();
   const selectedFiles = selectedBooks.filter((b) => !b.hidden && b.engine !== "diary");
   const anyInCloud = selectedFiles.some((b) => od.remote.includes(b.id));
-  const canRemove = od.mode === "demand" && selectedFiles.some((b) => !od.remote.includes(b.id));
+  const canRemove = selectedFiles.some((b) => !od.remote.includes(b.id));
   const downloadSelected = async () => {
     const ids = selectedFiles.filter((b) => od.remote.includes(b.id)).map((b) => b.id);
     const n = await downloadBooks(ids);

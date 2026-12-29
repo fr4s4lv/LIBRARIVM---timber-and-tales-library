@@ -14,6 +14,10 @@ describe("books on request", () => {
     m.markRemote("a", false);
     expect(m.isRemote("a")).toBe(false);
     expect(m.getOnDemand().fetchedAt["a"]).toBeTypeOf("number");
+    m.markRemote("c", true, true);
+    expect(m.getOnDemand().manual).toEqual(["c"]);
+    m.markRemote("c", false);
+    expect(m.getOnDemand().manual).toEqual([]);
     m.setPinned("b", true);
     m.pruneOnDemand(new Set(["a"]));
     expect(m.getOnDemand().pinned).toEqual([]);

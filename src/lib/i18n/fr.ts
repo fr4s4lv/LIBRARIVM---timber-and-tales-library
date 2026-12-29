@@ -746,7 +746,8 @@ export const fr: Record<string, string> = {
   "dl.mode": "Livres sur cet appareil",
   "dl.mode.all": "Tout télécharger",
   "dl.mode.demand": "À la demande",
-  "dl.modeHint.all": "Chaque livre du dossier est téléchargé tout de suite sur cet appareil.",
+  "dl.modeHint.all":
+    "Chaque livre du dossier est téléchargé tout de suite sur cet appareil. Les livres allégés à la main (Supprimer le téléchargement) restent dans le dossier jusqu'à leur ouverture.",
   "dl.modeHint.demand":
     "Seuls les détails et les couvertures arrivent ; le livre se télécharge à l'ouverture. Réglage de cet appareil, non synchronisé.",
   "dl.evict": "Supprimer les téléchargements après",

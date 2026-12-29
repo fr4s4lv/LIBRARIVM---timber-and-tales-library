@@ -733,7 +733,8 @@ export const pt: Record<string, string> = {
   "dl.mode": "Livros neste dispositivo",
   "dl.mode.all": "Transferir todos",
   "dl.mode.demand": "Só a pedido",
-  "dl.modeHint.all": "Cada livro da pasta é transferido logo para este dispositivo.",
+  "dl.modeHint.all":
+    "Cada livro da pasta é transferido logo para este dispositivo. Os livros aliviados à mão (Remover transferência) ficam na pasta até serem abertos.",
   "dl.modeHint.demand":
     "Chegam só os dados e as capas; o livro é transferido quando é aberto. Definição deste dispositivo, não sincronizada.",
   "dl.evict": "Remover transferências após",

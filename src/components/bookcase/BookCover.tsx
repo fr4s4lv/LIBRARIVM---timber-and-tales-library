@@ -106,6 +106,8 @@ export function BookCover({
   const od = useOnDemand();
   const inCloud = od.remote.includes(book.id);
   const fetching = od.downloading.includes(book.id);
+  const sync = useSyncStatus();
+  const canFile = sync.linked && !book.hidden && book.engine !== "diary";
 
   return (
     <ContextMenu>
@@ -149,7 +151,7 @@ export function BookCover({
               <TriangleAlert className="size-3.5 sm:size-4" strokeWidth={2.4} />
             </button>
           ) : null}
-          {inCloud || fetching ? (
+          {(inCloud || fetching) && !(editing && canFile) ? (
             <span
               className="book-cloud"
               data-busy={fetching}
@@ -183,6 +185,22 @@ export function BookCover({
               >
                 <Heart className={book.favorite ? "size-3.5 fill-primary" : "size-3.5"} />
               </button>
+              {canFile ? (
+                <button
+                  type="button"
+                  disabled={fetching}
+                  onClick={() => void (inCloud ? downloadOne(book.id) : removeOne(book.id))}
+                  aria-label={t(inCloud ? "dl.download" : "dl.remove")}
+                  title={t(inCloud ? "dl.download" : "dl.remove")}
+                  className="absolute -bottom-2 -left-2 z-10 grid size-6 place-items-center rounded-full bg-card text-primary shadow-md disabled:opacity-60"
+                >
+                  {inCloud ? (
+                    <CloudDownload className={fetching ? "size-3.5 animate-pulse" : "size-3.5"} />
+                  ) : (
+                    <CloudOff className="size-3.5" />
+                  )}
+                </button>
+              ) : null}
               {onManageCollections ? (
                 <button
                   type="button"
@@ -278,16 +296,16 @@ export function BookMenu({
           <CloudDownload className="size-4" /> {t("dl.download")}
         </ContextMenuItem>
       ) : null}
+      {onRequest && !inCloud ? (
+        <ContextMenuItem onSelect={() => void removeOne(book.id)}>
+          <CloudOff className="size-4" /> {t("dl.remove")}
+        </ContextMenuItem>
+      ) : null}
       {onRequest && !inCloud && od.mode === "demand" ? (
-        <>
-          <ContextMenuItem onSelect={() => void removeOne(book.id)}>
-            <CloudOff className="size-4" /> {t("dl.remove")}
-          </ContextMenuItem>
-          <ContextMenuItem onSelect={() => setPinned(book.id, !pinned)}>
-            <Pin className={pinned ? "size-4 fill-current" : "size-4"} />{" "}
-            {pinned ? t("dl.unpin") : t("dl.pin")}
-          </ContextMenuItem>
-        </>
+        <ContextMenuItem onSelect={() => setPinned(book.id, !pinned)}>
+          <Pin className={pinned ? "size-4 fill-current" : "size-4"} />{" "}
+          {pinned ? t("dl.unpin") : t("dl.pin")}
+        </ContextMenuItem>
       ) : null}
       <ContextMenuSeparator />
       {book.hidden ? (

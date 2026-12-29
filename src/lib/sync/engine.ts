@@ -695,7 +695,8 @@ async function settleDownloads(f: SharedFolder, inFolder: Set<string>) {
   const s = getOnDemand();
   if (s.mode === "all") {
     for (const id of s.remote) {
-      if (!inFolder.has(id)) continue;
+      // the books lightened by hand stay in the folder until they are opened
+      if (!inFolder.has(id) || s.manual.includes(id)) continue;
       await downloadBook(f, id).catch(() => null);
     }
     return;
@@ -760,7 +761,7 @@ export async function removeDownload(id: string, force = false): Promise<RemoveD
   if (!there) return "notInFolder";
   if (!force && (await getOriginalFile(id))) return "changedHere";
   await deleteBookFile(id);
-  markRemote(id, true);
+  markRemote(id, true, true);
   return "done";
 }
 

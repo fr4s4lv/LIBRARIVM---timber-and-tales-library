@@ -129,9 +129,10 @@ jobs:
           npm run build:mobile
           npx cap add android
           # icone e schermata di avvio; per Android anche l'icona adattiva (sfondo + disegno)
-          mkdir -p "$RUNNER_TEMP/icone"
-          cp assets/* android-extra/assets/* "$RUNNER_TEMP/icone/"
-          npx capacitor-assets generate --android --assetPath "$RUNNER_TEMP/icone"
+          mkdir -p icone-android
+          cp assets/* android-extra/assets/* icone-android/
+          npx capacitor-assets generate --android --assetPath icone-android | tee icone.log
+          grep -q "ic_launcher_foreground" icone.log
           # la chiave di firma propria, se è stata messa nei segreti del repository
           if [ -n "$KEYSTORE_B64" ]; then
             echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/librarium.jks"

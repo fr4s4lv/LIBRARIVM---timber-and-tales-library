@@ -85,6 +85,7 @@ import { setStatusBarHidden } from "@/lib/screen-chrome";
 import { NewDiaryDialog } from "./NewDiaryDialog";
 import { chooseFolder, downloadBooks, useSyncStatus } from "@/lib/sync/engine";
 import { useOnDemand } from "@/lib/sync/ondemand";
+import { onAndroidBack } from "@/lib/android-back";
 import { removeOne } from "@/lib/sync/download-ui";
 
 type Filter = "all" | "favorites" | "reading" | "collections";
@@ -226,6 +227,17 @@ export function LibraryScreen() {
   const [query, setQuery] = useState("");
   const [searching, setSearching] = useState(false);
   const [editing, setEditing] = useState(false);
+  // Android: Back leaves the edit mode
+  useEffect(
+    () =>
+      editing
+        ? onAndroidBack(() => {
+            setEditing(false);
+            return true;
+          })
+        : undefined,
+    [editing],
+  );
   // ---- the toolbar: always there, shown/hidden with a touch on LIBRARIVM (manual), or hidden
   // (the bookcase on the whole screen; a touch on LIBRARIVM brings it back for a few seconds) ----
   const rawMode = settings.toolbar as string | undefined;

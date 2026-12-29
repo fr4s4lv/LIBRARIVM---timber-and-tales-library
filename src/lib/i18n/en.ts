@@ -742,4 +742,7 @@ export const en: Record<string, string> = {
   "dl.evictHint":
     "Time since the book was last opened. Books being read, books always kept on the device and PDFs changed here are never removed; the book stays in the library and downloads again when opened.",
   "dl.count": "Now only in the folder: {n}",
+  "vault.bioAndroid": "biometric unlock (fingerprint or face)",
+  "vault.bioUnavailableAndroid":
+    "Biometric unlock (fingerprint or face) is not available on this device: set it up first in Android settings.",
 };

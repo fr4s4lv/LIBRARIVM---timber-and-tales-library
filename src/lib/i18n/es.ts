@@ -751,4 +751,7 @@ export const es: Record<string, string> = {
   "dl.evictHint":
     "Tiempo desde la última apertura. Los libros en lectura, los que se mantienen siempre en el dispositivo y los PDF modificados aquí nunca se quitan; el libro sigue en la biblioteca y se vuelve a descargar al abrirlo.",
   "dl.count": "Ahora solo en la carpeta: {n}",
+  "vault.bioAndroid": "el desbloqueo biométrico (huella o rostro)",
+  "vault.bioUnavailableAndroid":
+    "El desbloqueo biométrico (huella o rostro) no está disponible en este dispositivo: configurarlo primero en los ajustes de Android.",
 };

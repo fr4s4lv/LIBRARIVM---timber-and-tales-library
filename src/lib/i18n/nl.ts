@@ -751,4 +751,7 @@ export const nl: Record<string, string> = {
   "dl.evictHint":
     "Tijd sinds het boek voor het laatst is geopend. Boeken die gelezen worden, boeken die altijd bewaard blijven en hier gewijzigde pdf's worden nooit verwijderd; het boek blijft in de bibliotheek en wordt bij het openen opnieuw gedownload.",
   "dl.count": "Nu alleen in de map: {n}",
+  "vault.bioAndroid": "biometrisch ontgrendelen (vingerafdruk of gezicht)",
+  "vault.bioUnavailableAndroid":
+    "Biometrisch ontgrendelen (vingerafdruk of gezicht) is niet beschikbaar op dit apparaat: eerst instellen in de Android-instellingen.",
 };

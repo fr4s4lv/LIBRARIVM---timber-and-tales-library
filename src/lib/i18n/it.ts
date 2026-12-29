@@ -753,4 +753,7 @@ export const it = {
   "dl.evictHint":
     "Tempo dall'ultima apertura. I libri in lettura, quelli tenuti sempre sul dispositivo e i PDF modificati qui non vengono mai rimossi; il libro resta nella libreria e si riscarica quando lo si apre.",
   "dl.count": "Ora solo nella cartella: {n}",
+  "vault.bioAndroid": "lo sblocco biometrico (impronta o volto)",
+  "vault.bioUnavailableAndroid":
+    "Lo sblocco biometrico (impronta o volto) non è disponibile su questo dispositivo: va prima configurato nelle impostazioni di Android.",
 } as const;

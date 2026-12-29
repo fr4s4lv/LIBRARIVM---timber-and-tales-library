@@ -1,3 +1,4 @@
+import { Capacitor } from "@capacitor/core";
 import {
   Cloud,
   Copy,
@@ -25,6 +26,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { useT } from "@/lib/i18n";
+import { t as translateNow } from "@/lib/i18n";
 import { biometry } from "@/lib/library/biometry";
 import { syncNow, useSyncStatus } from "@/lib/sync/engine";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -69,6 +71,14 @@ import { doHide, showVaultDialog, useVaultDialog } from "./vault-ui";
 const MIN_LENGTH = 4;
 const close = () => showVaultDialog(null);
 
+const isAndroid = () => {
+  try {
+    return Capacitor.getPlatform() === "android";
+  } catch {
+    return false;
+  }
+};
+
 function useBiometryLabel() {
   const [label, setLabel] = useState<string | null>(null);
   useEffect(() => {
@@ -77,11 +87,13 @@ function useBiometryLabel() {
       .then((s) =>
         setLabel(
           s.available
-            ? s.kind === "touchID"
-              ? "Touch ID"
-              : s.kind === "opticID"
-                ? "Optic ID"
-                : "Face ID"
+            ? s.kind === "biometric"
+              ? translateNow("vault.bioAndroid")
+              : s.kind === "touchID"
+                ? "Touch ID"
+                : s.kind === "opticID"
+                  ? "Optic ID"
+                  : "Face ID"
             : null,
         ),
       );
@@ -800,7 +812,9 @@ function SettingsDialog() {
               />
             </label>
             <p className="mt-2 text-xs text-muted-foreground">
-              {bio ? t("vault.bioHint", { bio }) : t("vault.bioUnavailable")}
+              {bio
+                ? t("vault.bioHint", { bio })
+                : t(isAndroid() ? "vault.bioUnavailableAndroid" : "vault.bioUnavailable")}
             </p>
           </div>
           <div className="rounded-lg border p-3">

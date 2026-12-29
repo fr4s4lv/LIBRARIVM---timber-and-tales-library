@@ -759,4 +759,7 @@ export const de: Record<string, string> = {
   "dl.evictHint":
     "Zeit seit dem letzten Öffnen. Bücher, die gerade gelesen werden, immer behaltene Bücher und hier geänderte PDFs werden nie entfernt; das Buch bleibt in der Bibliothek und wird beim Öffnen erneut geladen.",
   "dl.count": "Jetzt nur im Ordner: {n}",
+  "vault.bioAndroid": "die biometrische Entsperrung (Fingerabdruck oder Gesicht)",
+  "vault.bioUnavailableAndroid":
+    "Die biometrische Entsperrung (Fingerabdruck oder Gesicht) ist auf diesem Gerät nicht verfügbar: zuerst in den Android-Einstellungen einrichten.",
 };

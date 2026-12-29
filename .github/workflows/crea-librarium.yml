@@ -5,6 +5,11 @@ name: Crea Librarium
 
 on:
   workflow_dispatch:
+    inputs:
+      solo_android:
+        description: "Solo prova Android (niente release)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -12,6 +17,7 @@ permissions:
 jobs:
   windows:
     name: Windows (installabile e portatile)
+    if: ${{ !inputs.solo_android }}
     runs-on: windows-latest
     defaults:
       run:
@@ -35,6 +41,7 @@ jobs:
 
   mac:
     name: Mac (Intel e Apple Silicon)
+    if: ${{ !inputs.solo_android }}
     runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v5
@@ -60,6 +67,7 @@ jobs:
 
   ios:
     name: iPhone e iPad (IPA non firmato)
+    if: ${{ !inputs.solo_android }}
     runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v5
@@ -94,10 +102,57 @@ jobs:
           path: uscita/*.ipa
           if-no-files-found: error
 
+  android:
+    name: Android (APK)
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_VERSION_CODE: ${{ github.run_number }}
+      KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Installa le dipendenze
+        run: |
+          npm ci || npm install
+          npm install --no-save @capacitor/android@^8.6.0
+      - name: Prepara l'app
+        run: |
+          npm run build:mobile
+          npx cap add android
+          npx capacitor-assets generate --android || echo "icone: uso quelle predefinite"
+          # la chiave di firma propria, se è stata messa nei segreti del repository
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/librarium.jks"
+            export ANDROID_KEYSTORE="$RUNNER_TEMP/librarium.jks"
+          fi
+          node scripts/android-prepara.mjs
+          npx cap sync android
+      - name: Compila l'APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+          mkdir -p ../uscita
+          cp app/build/outputs/apk/release/app-release.apk ../uscita/Librarium.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: uscita/*.apk
+          if-no-files-found: error
+
   pubblica:
     name: Pubblica nella pagina Releases
-    needs: [windows, mac, ios]
-    if: always()
+    needs: [windows, mac, ios, android]
+    if: ${{ always() && !inputs.solo_android }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -119,6 +174,7 @@ jobs:
           - **Windows:** Librarium-Installa (da installare) e Librarium-Portatile (senza installazione).
           - **Mac:** il .dmg "x64" è per i Mac Intel, "arm64" per i Mac con chip Apple. La prima volta: clic destro → Apri.
           - **iPhone/iPad:** Librarium-non-firmato.ipa, da installare con Sideloadly o AltStore (firmano con il tuo ID Apple).
+          - **Android:** Librarium.apk, da aprire sul telefono (consentire l'installazione da questa fonte).
           NOTE
           gh release create "build-${{ github.run_number }}" file/* \
             --title "Librarium – compilazione ${{ github.run_number }}" \

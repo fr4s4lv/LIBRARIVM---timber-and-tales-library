@@ -759,4 +759,7 @@ export const fr: Record<string, string> = {
   "dl.evictHint":
     "Temps écoulé depuis la dernière ouverture. Les livres en cours de lecture, ceux toujours gardés sur l'appareil et les PDF modifiés ici ne sont jamais supprimés ; le livre reste dans la bibliothèque et se télécharge de nouveau à l'ouverture.",
   "dl.count": "Maintenant uniquement dans le dossier : {n}",
+  "vault.bioAndroid": "le déverrouillage biométrique (empreinte ou visage)",
+  "vault.bioUnavailableAndroid":
+    "Le déverrouillage biométrique (empreinte ou visage) n'est pas disponible sur cet appareil : le configurer d'abord dans les réglages d'Android.",
 };

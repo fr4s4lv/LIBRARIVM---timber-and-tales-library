@@ -743,4 +743,7 @@ export const ro: Record<string, string> = {
   "dl.evictHint":
     "Timpul de la ultima deschidere. Cărțile în curs de citire, cele păstrate permanent și PDF-urile modificate aici nu sunt eliminate niciodată; cartea rămâne în bibliotecă și se descarcă din nou la deschidere.",
   "dl.count": "Acum doar în dosar: {n}",
+  "vault.bioAndroid": "deblocarea biometrică (amprentă sau chip)",
+  "vault.bioUnavailableAndroid":
+    "Deblocarea biometrică (amprentă sau chip) nu este disponibilă pe acest dispozitiv: configurați-o mai întâi în setările Android.",
 };

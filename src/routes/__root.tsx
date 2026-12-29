@@ -15,6 +15,7 @@ import appCss from "../styles.css?url";
 import { Toaster } from "@/components/ui/sonner";
 import { useSettings } from "@/lib/settings";
 import { listenIncomingFiles } from "@/lib/library/incoming";
+import { installAndroidBack } from "@/lib/android-back";
 import { importWithToasts } from "@/lib/library/import-ui";
 import { lockVault } from "@/lib/library/vault";
 import { WEB_FONTS_URL } from "@/lib/reader-options";
@@ -144,6 +145,7 @@ function RootComponent() {
     document.documentElement.lang = language;
   }, [language]);
   const navigate = useNavigate();
+  useEffect(() => installAndroidBack(), []);
   // Books sent from other apps: back to the library, where they appear as they are imported.
   useEffect(
     () =>

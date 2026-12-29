@@ -747,4 +747,7 @@ export const pl: Record<string, string> = {
   "dl.evictHint":
     "Czas od ostatniego otwarcia. Książki w trakcie czytania, zawsze trzymane na urządzeniu i zmienione tutaj PDF-y nigdy nie są usuwane; książka zostaje w bibliotece i pobiera się ponownie przy otwarciu.",
   "dl.count": "Teraz tylko w folderze: {n}",
+  "vault.bioAndroid": "odblokowanie biometryczne (odcisk palca lub twarz)",
+  "vault.bioUnavailableAndroid":
+    "Odblokowanie biometryczne (odcisk palca lub twarz) nie jest dostępne na tym urządzeniu: najpierw skonfigurować je w ustawieniach Androida.",
 };

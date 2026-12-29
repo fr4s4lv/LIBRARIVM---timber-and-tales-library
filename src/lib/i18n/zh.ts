@@ -715,4 +715,7 @@ export const zh: Record<string, string> = {
   "dl.evictHint":
     "自上次打开以来的时间。正在阅读的书、始终保留的书以及在此修改过的 PDF 永远不会被移除；书会留在书库中，打开时重新下载。",
   "dl.count": "现在仅在文件夹中：{n}",
+  "vault.bioAndroid": "生物识别解锁（指纹或面部）",
+  "vault.bioUnavailableAndroid":
+    "此设备无法使用生物识别解锁（指纹或面部）：请先在 Android 设置中进行设置。",
 };

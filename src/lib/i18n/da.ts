@@ -739,4 +739,7 @@ export const da: Record<string, string> = {
   "dl.evictHint":
     "Tid siden bogen sidst blev åbnet. Bøger under læsning, bøger der altid beholdes, og PDF'er ændret her fjernes aldrig; bogen bliver i biblioteket og downloades igen, når den åbnes.",
   "dl.count": "Nu kun i mappen: {n}",
+  "vault.bioAndroid": "biometrisk oplåsning (fingeraftryk eller ansigt)",
+  "vault.bioUnavailableAndroid":
+    "Biometrisk oplåsning (fingeraftryk eller ansigt) er ikke tilgængelig på denne enhed: konfigurér den først i Androids indstillinger.",
 };

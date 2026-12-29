@@ -128,7 +128,10 @@ jobs:
         run: |
           npm run build:mobile
           npx cap add android
-          npx capacitor-assets generate --android || echo "icone: uso quelle predefinite"
+          # icone e schermata di avvio; per Android anche l'icona adattiva (sfondo + disegno)
+          mkdir -p "$RUNNER_TEMP/icone"
+          cp assets/* android-extra/assets/* "$RUNNER_TEMP/icone/"
+          npx capacitor-assets generate --android --assetPath "$RUNNER_TEMP/icone"
           # la chiave di firma propria, se è stata messa nei segreti del repository
           if [ -n "$KEYSTORE_B64" ]; then
             echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/librarium.jks"

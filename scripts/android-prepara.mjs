@@ -69,6 +69,8 @@ if (!manifest.includes("android.permission.USE_BIOMETRIC")) {
 }
 // una sola istanza: un libro aperto da un'altra app arriva alla stessa finestra
 manifest = manifest.replace(/android:launchMode="[^"]*"/, 'android:launchMode="singleTask"');
+for (const must of ["android.intent.action.SEND_MULTIPLE", "android.permission.USE_BIOMETRIC"])
+  if (!manifest.includes(must)) throw new Error(`AndroidManifest: manca ${must}`);
 writeFileSync(manifestPath, manifest);
 
 // 3. build.gradle dell'app: librerie, versione, firma
@@ -114,5 +116,11 @@ if (!gradle.includes("signingConfigs")) {
             signingConfig signingConfigs.librarium`,
   );
 }
+for (const must of [
+  "androidx.biometric:biometric",
+  "signingConfigs.librarium",
+  "androidx.documentfile",
+])
+  if (!gradle.includes(must)) throw new Error(`build.gradle: manca ${must}`);
 writeFileSync(gradlePath, gradle);
 console.log(`Android pronto: versione ${version} (${code}).`);

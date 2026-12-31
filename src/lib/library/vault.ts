@@ -36,6 +36,8 @@ import {
   importPrivate,
   importPublic,
   newRecovery,
+  newKeyPair,
+  newRecoveryKey,
   normalizeRecoveryKey,
   openBookKey,
   openFromMain,
@@ -47,6 +49,7 @@ import {
   RECOVERY_ROUNDS,
   rewriteMeta,
   rewriteFile,
+  rewrapBook,
   sealBook,
   sealForMain,
   sealHead,
@@ -63,7 +66,7 @@ const k = (name: string, slot: Slot) =>
   slot === "a" ? `librarium:vault:${name}` : `librarium:vault:${name}:${slot}`;
 const ATTEMPTS = "librarium:vault:attempts";
 /** wrong tries after which the recovery key is offered */
-export const RECOVERY_AFTER = 10;
+export const RECOVERY_AFTER = 5;
 
 const stores = new Map<Slot, UseStore>();
 function store(slot: Slot): UseStore {
@@ -328,6 +331,8 @@ const mimeOf = (name: string) =>
 async function openSession(slot: Slot, pkcs8: Uint8Array) {
   await initLibrary();
   rememberSection(slot);
+  localStorage.setItem(LAST_KEY, slot);
+  await adoptWaiting(slot);
   privateBytes = pkcs8;
   privateKey = await importPrivate(pkcs8);
   bookKeys.clear();
@@ -353,6 +358,8 @@ async function openSession(slot: Slot, pkcs8: Uint8Array) {
   }
   setHiddenBooks(books);
   resetWrong();
+  // whoever knows a password is the owner: a reset asked in the meantime is cancelled
+  if (cancelReset()) resetCancelledListener?.();
   emit({ view: "open", slot });
 }
 
@@ -419,10 +426,11 @@ function showEmpty() {
 }
 
 /**
- * Tries a password against every section. Right: that section opens. Wrong, or no section set up:
- * the empty page appears, exactly as for a section with no books. Returns nothing on purpose.
+ * Tries a password against every section. Right: that section opens (true). Wrong, or no section
+ * set up: false, the same answer either way (the page then offers to create a new section).
  */
-export async function unlockWithPassword(password: string): Promise<void> {
+export async function unlockWithPassword(password: string): Promise<boolean> {
+  await settlePendingReset();
   // every slot is tried, existing or not: the time does not tell how many there are
   const hit = await trySlots((_s, c) => openWithPassword(c ?? FAKE, password || "x"));
   const found = hit && password ? { slot: hit.slot, pkcs8: hit.value } : null;
@@ -430,17 +438,28 @@ export async function unlockWithPassword(password: string): Promise<void> {
     await openSession(found.slot, found.pkcs8);
     await ensureHead(found.slot, "pw", password);
     remoteSource?.changed();
-    return;
+    return true;
   }
   // a section created on another device: it opens with the same password
   const remote = password ? await remoteSource?.tryOpen(password, "pw").catch(() => null) : null;
-  if (remote) return joinFromBox(remote);
+  if (remote) {
+    await joinFromBox(remote);
+    return true;
+  }
+  return false;
+}
+
+/**
+ * A password that opened nothing, then «Annulla» (no new section): one wrong attempt. Creating a
+ * section with it counts neither way; only a right password starts the count again.
+ */
+export function noteWrong() {
   countWrong();
-  showEmpty();
 }
 
 /** As above, with the recovery key; when right, the caller asks for a new password next. */
 export async function unlockWithRecoveryKey(key: string): Promise<boolean> {
+  await settlePendingReset();
   const hit = await trySlots((_s, c) => openWithRecoveryKey(c ?? FAKE, key));
   const found = hit ? { slot: hit.slot, pkcs8: hit.value } : null;
   if (found) {
@@ -455,12 +474,12 @@ export async function unlockWithRecoveryKey(key: string): Promise<boolean> {
     return true;
   }
   countWrong();
-  showEmpty();
   return false;
 }
 
 /** Face ID, when it was turned on (for one section). False when off, not available, or cancelled. */
 export async function unlockWithFaceId(reason: string): Promise<boolean> {
+  await settlePendingReset();
   if (!existing().some((s) => readConfig(s)?.bio)) return false;
   const secret = await biometry.load(reason);
   if (!secret) return false;
@@ -701,7 +720,10 @@ const FAKE: VaultConfig = {
 
 // ---- set up and settings ---------------------------------------------------------------------
 
-async function createIn(slot: Slot, password: string): Promise<string> {
+async function createIn(
+  slot: Slot,
+  password: string,
+): Promise<{ recoveryKey: string; pk: Uint8Array }> {
   const created = await createVault(password);
   const { recoveryKey, privateKey: pk } = created;
   // sealed for the main section, if there is one; the first section ever becomes the main one
@@ -723,15 +745,15 @@ async function createIn(slot: Slot, password: string): Promise<string> {
   localStorage.setItem(`${k("heads", slot)}:pw`, "1");
   localStorage.setItem(`${k("heads", slot)}:rk`, "1");
   writeConfig(slot, config);
-  return recoveryKey;
+  return { recoveryKey, pk };
 }
 
 /** First time: creates the section with its password; returns the recovery key to show once. */
 export async function setUpVault(password: string): Promise<string> {
   const slot = SLOTS.find((s) => !readConfig(s)) ?? "a";
-  const rk = await createIn(slot, password);
+  const { recoveryKey } = await createIn(slot, password);
   resetWrong();
-  return rk;
+  return recoveryKey;
 }
 
 /**
@@ -739,6 +761,7 @@ export async function setUpVault(password: string): Promise<string> {
  * or null. Every slot is tried, as for entering: nothing tells whether sections exist.
  */
 export async function sectionForPassword(password: string): Promise<Slot | null> {
+  await settlePendingReset();
   const hit = await trySlots((_s, c) => openWithPassword(c ?? FAKE, password || "x"));
   if (hit && password) return hit.slot;
   const remote = password ? await remoteSource?.tryOpen(password, "pw").catch(() => null) : null;
@@ -751,6 +774,7 @@ export async function sectionForPassword(password: string): Promise<Slot | null>
 
 /** "Hide" with Face ID: the section it opens (only one can have it), or null. */
 export async function sectionFromFaceId(reason: string): Promise<Slot | null> {
+  await settlePendingReset();
   if (!faceIdOn()) return null;
   const secret = await biometry.load(reason);
   if (!secret) return null;
@@ -768,9 +792,25 @@ export async function createSection(
 ): Promise<{ ok: true; slot: Slot; recoveryKey: string } | { ok: false }> {
   const slot = SLOTS.find((s) => !readConfig(s));
   if (!slot) return { ok: false };
-  const recoveryKey = await createIn(slot, password);
-  resetWrong();
+  const { recoveryKey } = await createIn(slot, password);
   return { ok: true, slot, recoveryKey };
+}
+
+/**
+ * Entering with a password that opens nothing, confirmed: a new section, opened at once (books
+ * hidden while no section existed go into it). All 8 places taken: an empty section that is not
+ * kept, with a recovery key that opens nothing; the same to see as a real one.
+ */
+export async function createAndOpen(password: string): Promise<string> {
+  const slot = SLOTS.find((s) => !readConfig(s));
+  if (!slot) {
+    showEmpty();
+    return newRecoveryKey();
+  }
+  const { recoveryKey, pk } = await createIn(slot, password);
+  await openSession(slot, pk);
+  remoteSource?.changed();
+  return recoveryKey;
 }
 
 /** a password already opens one of the sections (two sections cannot share one) */
@@ -788,7 +828,7 @@ export async function createCoverSection(password: string): Promise<CoverResult>
   if (await passwordTaken(password)) return { ok: false, reason: "taken" };
   const slot = SLOTS.find((s) => !readConfig(s));
   if (!slot) return { ok: false, reason: "full" };
-  const recoveryKey = await createIn(slot, password);
+  const { recoveryKey } = await createIn(slot, password);
   if (hiddenSyncOn(parent)) localStorage.setItem(k("sync", slot), "1");
   const pc = readConfig(parent)!;
   writeConfig(parent, { ...pc, child: slot }, configAt(parent) || Date.now());
@@ -960,11 +1000,88 @@ export async function linkToMain(slot: Slot, password: string): Promise<boolean>
 }
 
 /** Deletes every hidden section and its password, for good (forgotten passwords and recovery keys). */
+let resetCancelledListener: (() => void) | null = null;
+/** called when opening a section cancels a reset asked earlier (the page says so) */
+export function onResetCancelled(fn: () => void) {
+  resetCancelledListener = fn;
+}
+
 export async function resetVault() {
   lockVault();
   for (const s of SLOTS) await wipeSlot(s);
+  await clearWaiting();
   resetWrong();
   await biometry.remove();
+}
+
+// ---- reset with a waiting period ---------------------------------------------------------------
+// «Azzera libri nascosti» does not delete at once: the sections that exist when it is asked are
+// deleted after RESET_WAIT, unless a section is opened in the meantime (the right password, the
+// recovery key or Face ID), which cancels it. Sections created during the wait are not touched.
+// Asked with or without sections, it behaves the same (nothing tells whether any exist).
+
+export const RESET_WAIT = 7 * 24 * 60 * 60 * 1000;
+const RESET_KEY = "librarium:vault:reset";
+
+interface PendingReset {
+  at: number;
+  /** the public keys of the sections to delete */
+  pubs: string[];
+  /** books were waiting for a section when it was asked */
+  waiting?: boolean | undefined;
+}
+
+function readPendingReset(): PendingReset | null {
+  try {
+    const raw = JSON.parse(localStorage.getItem(RESET_KEY) ?? "null") as PendingReset | null;
+    return raw && typeof raw.at === "number" && Array.isArray(raw.pubs) ? raw : null;
+  } catch {
+    return null;
+  }
+}
+
+/** when the hidden books will be deleted (null: no reset asked) */
+export function pendingResetAt(): number | null {
+  return readPendingReset()?.at ?? null;
+}
+
+/** Asks for the reset: returns the moment of the deletion. */
+export function scheduleReset(now = Date.now()): number {
+  lockVault();
+  const pubs = existing().map((s) => readConfig(s)!.pub);
+  const at = now + RESET_WAIT;
+  const waitingNow = !!localStorage.getItem(WAIT_KEY);
+  localStorage.setItem(
+    RESET_KEY,
+    JSON.stringify({ at, pubs, waiting: waitingNow } satisfies PendingReset),
+  );
+  vaultChanged();
+  return at;
+}
+
+/** Cancels the reset (by hand, or by opening a section). */
+export function cancelReset(): boolean {
+  if (!readPendingReset()) return false;
+  localStorage.removeItem(RESET_KEY);
+  vaultChanged();
+  return true;
+}
+
+/** When the time has come, deletes the sections that existed when the reset was asked. */
+export async function settlePendingReset(now = Date.now()): Promise<boolean> {
+  const p = readPendingReset();
+  if (!p || now < p.at) return false;
+  lockVault();
+  for (const s of SLOTS) {
+    const c = readConfig(s);
+    if (c && p.pubs.includes(c.pub)) await wipeSlot(s);
+  }
+  if (p.waiting) await clearWaiting();
+  if (!existing().length) await biometry.remove();
+  resetWrong();
+  localStorage.removeItem(RESET_KEY);
+  vaultChanged();
+  return true;
 }
 
 // ---- moving books in and out ----------------------------------------------------------------
@@ -973,10 +1090,76 @@ export async function resetVault() {
  * Hides a book: encrypted into a section, then removed from the library. No password needed.
  * From the library the book goes to the first section; from inside a section, into that one.
  */
+// ---- where a book hidden without a password goes ------------------------------------------------
+// No password is asked to hide: a book is sealed with the public key of a section, which needs
+// none. It goes to the main section; without one, to the section opened last here (not a cover
+// section). With no section at all, it waits on this device, sealed with a key kept here, and goes
+// into the first section opened or created.
+
+const LAST_KEY = "librarium:vault:last";
+const WAIT_KEY = "librarium:vault:waiting";
+let waitStore: UseStore | null = null;
+const waiting = () => (waitStore ??= createStore("librarium-vault-waiting", "items"));
+
+function isCover(slot: Slot) {
+  return existing().some((p) => readConfig(p)!.child === slot);
+}
+
+/** the section a book hidden from the library goes into (null: none exists, it waits) */
+export function hideTarget(): Slot | null {
+  const main = mainSlot();
+  if (main) return main;
+  const last = localStorage.getItem(LAST_KEY) as Slot | null;
+  if (last && readConfig(last) && !isCover(last)) return last;
+  const all = existing();
+  return all.find((s) => !isCover(s)) ?? all[0] ?? null;
+}
+
+interface WaitingKeys {
+  pub: string;
+  pkcs8: string;
+}
+
+async function waitingKeys(): Promise<WaitingKeys> {
+  try {
+    const saved = JSON.parse(localStorage.getItem(WAIT_KEY) ?? "null") as WaitingKeys | null;
+    if (saved?.pub && saved.pkcs8) return saved;
+  } catch {
+    /* made again below */
+  }
+  const pair = await newKeyPair();
+  const keys = { pub: pair.pub, pkcs8: b64(pair.pkcs8) };
+  localStorage.setItem(WAIT_KEY, JSON.stringify(keys));
+  return keys;
+}
+
+/** books hidden while no section existed: they move into this section */
+async function adoptWaiting(slot: Slot) {
+  const config = readConfig(slot);
+  const raw = localStorage.getItem(WAIT_KEY);
+  if (!config || !raw) return;
+  const items = await entries<string, VaultItem>(waiting());
+  if (items.length) {
+    const { pkcs8 } = JSON.parse(raw) as WaitingKeys;
+    const priv = await importPrivate(unb64(pkcs8));
+    const pub = await importPublic(config.pub);
+    for (const [id, item] of items) {
+      await set(String(id), await rewrapBook(priv, pub, item), store(slot));
+      stamp(slot, String(id));
+      await del(String(id), waiting());
+    }
+  }
+  localStorage.removeItem(WAIT_KEY);
+}
+
+async function clearWaiting() {
+  await clear(waiting());
+  localStorage.removeItem(WAIT_KEY);
+}
+
 export async function hideBook(book: BookMeta, into: Slot | null = null): Promise<void> {
-  const slot = into ?? (readConfig("a") ? "a" : existing()[0]);
+  const slot = into ?? hideTarget();
   const config = slot ? readConfig(slot) : null;
-  if (!slot || !config) throw new Error("no vault");
   // a book on request is downloaded from the shared folder first
   const file = (await getBookFile(book.id)) ?? (await fetchIfRemote(book.id));
   if (!file) throw new Error("file missing");
@@ -991,17 +1174,21 @@ export async function hideBook(book: BookMeta, into: Slot | null = null): Promis
     .map((c) => c.id);
   const { hidden: _h, ...plain } = book;
   const item = await sealBook(
-    await importPublic(config.pub),
+    await importPublic(config ? config.pub : (await waitingKeys()).pub),
     { ...plain, collections },
     new Uint8Array(await file.arrayBuffer()),
     pics,
   );
-  await set(book.id, item, store(slot));
-  stamp(slot, book.id);
+  if (slot && config) {
+    await set(book.id, item, store(slot));
+    stamp(slot, book.id);
+  } else {
+    await set(book.id, item, waiting());
+  }
   // only once it is safely in the vault, the book leaves the library
   await removeBook(book.id);
   // hidden from inside the open section: it appears there at once
-  if (activeSlot() === slot) await reloadOpenSection();
+  if (slot && activeSlot() === slot) await reloadOpenSection();
 }
 
 /** Puts a hidden book back in the library (its section must be open). */

@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import {
   BookOpenText,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Instagram,
@@ -29,6 +28,8 @@ import {
 } from "@/lib/app-info";
 import { LANGUAGES, useT } from "@/lib/i18n";
 import { infoTexts, type InfoSection } from "@/lib/info-content";
+import { guides } from "@/lib/guide-content";
+import { GuideView } from "./GuideView";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -88,7 +89,6 @@ function Row({
 export function InfoPanel({ open, onOpenChange }: Props) {
   const { t, language } = useT();
   const [page, setPage] = useState<Page>("home");
-  const [openGuide, setOpenGuide] = useState<number | null>(0);
   const texts = infoTexts(language);
   const platform = platformName();
 
@@ -173,38 +173,7 @@ export function InfoPanel({ open, onOpenChange }: Props) {
             </div>
           ) : null}
 
-          {page === "guide" ? (
-            <div className="divide-y rounded-lg border">
-              {texts.guide.map((s, i) => {
-                const isOpen = openGuide === i;
-                return (
-                  <section key={s.title}>
-                    <button
-                      type="button"
-                      onClick={() => setOpenGuide(isOpen ? null : i)}
-                      aria-expanded={isOpen}
-                      className="flex w-full items-center gap-2 px-3 py-3 text-left font-semibold"
-                    >
-                      <span className="min-w-0 flex-1">{s.title}</span>
-                      <ChevronDown
-                        className={cn(
-                          "size-4 flex-none text-muted-foreground transition",
-                          isOpen && "rotate-180",
-                        )}
-                      />
-                    </button>
-                    {isOpen ? (
-                      <div className="space-y-2 px-3 pb-3 text-sm leading-relaxed">
-                        {s.body.map((p) => (
-                          <p key={p}>{p}</p>
-                        ))}
-                      </div>
-                    ) : null}
-                  </section>
-                );
-              })}
-            </div>
-          ) : null}
+          {page === "guide" ? <GuideView sections={guides(language).app} /> : null}
 
           {page === "contact" ? (
             <div className="space-y-7">

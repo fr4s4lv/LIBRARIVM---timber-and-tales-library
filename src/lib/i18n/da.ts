@@ -369,7 +369,8 @@ export const da: Record<string, string> = {
   "vault.emptyHint": "For at skjule en bog skal du holde den nede i biblioteket og vælge »Skjul«.",
   "vault.enter": "Åbn",
   "vault.faceIdReason": "Åbn de skjulte bøger",
-  "vault.forgot": "Glemt adgangskoden? Brug gendannelsesnøglen",
+  "vault.forgot":
+    "Glemt adgangskoden? Hvis der findes en skjult sektion, og du har gendannelsesnøglen, så indtast den nu",
   "vault.hidden": "»{title}« er skjult",
   "vault.hide": "Skjul",
   "vault.hideFailed": "Det lykkedes ikke",
@@ -389,7 +390,21 @@ export const da: Record<string, string> = {
   "vault.reset": "Nulstil skjulte bøger",
   "vault.resetConfirm": "Nulstil",
   "vault.resetDesc":
-    "Eventuelle skjulte bøger og deres adgangskode slettes for altid. Det kan ikke fortrydes.",
+    "Eventuelle skjulte bøger på denne enhed og deres adgangskode slettes efter 7 dage. Indtil da forbliver de intakte; adgang til sektionen med den rigtige adgangskode annullerer nulstillingen. Kopierne i den delte mappe og på andre enheder berøres ikke. Enheden skal låses op for at fortsætte.",
+  "vault.resetPendingTitle": "Nulstilling planlagt",
+  "vault.resetPendingDesc":
+    "Eventuelle skjulte bøger på denne enhed slettes den {date}. Adgang til sektionen med den rigtige adgangskode annullerer nulstillingen.",
+  "vault.resetScheduled": "Nulstilling planlagt til {date}",
+  "vault.resetCancel": "Annullér nulstillingen",
+  "vault.resetCancelled": "Nulstilling af skjulte bøger annulleret",
+  "vault.resetOwnerReason": "Bekræft din identitet for at nulstille de skjulte bøger",
+  "vault.resetOwnerFailed": "Identitet ikke bekræftet: nulstilling ikke udført",
+  "vault.confirmNewDesc":
+    "For at oprette en ny sektion med denne adgangskode skal den indtastes igen. Hvis adgangskoden blev tastet forkert, annullér.",
+  "vault.createConfirm": "Opret",
+  "vault.recoveryWrong": "Forkert eller ikke-eksisterende gendannelsesnøgle",
+  "vault.hideNotice":
+    "Hvis den ikke er oprettet endnu, opret adgangskoden nu under Valgmuligheder → Skjulte bøger, før en anden gør det.",
   "vault.resetDone": "Færdig",
   "vault.resetTitle": "Nulstil de skjulte bøger?",
   "vault.save": "Gem",
@@ -479,7 +494,7 @@ export const da: Record<string, string> = {
   "vault.sectionLinkDesc":
     "Skriv adgangskoden til denne del for at forbinde den: derefter håndterer du den herfra.",
   "vault.sectionLinked": "Del forbundet",
-  "vault.sectionWrong": "Forkert adgangskode",
+  "vault.sectionWrong": "Forkert eller ikke-eksisterende adgangskode",
   "vault.sectionDelete": "Slet del",
   "vault.sectionDeleteConfirm": "Slet denne del og dens bøger fra enheden?",
   "vault.makeMain": "Angiv som hovedsektion",
@@ -494,8 +509,7 @@ export const da: Record<string, string> = {
   "vault.createDesc":
     "Den bruges til at skjule bøger og finde dem igen. Du får også en gendannelsesnøgle, som du skal gemme.",
   "vault.createHide": "Opret og skjul",
-  "vault.unlockHint":
-    "Indtast adgangskoden, hvis den allerede findes, eller opret en ny ved at skjule den første bog.",
+  "vault.unlockHint": "Indtast adgangskoden, eller opret en ny.",
   "rs.spread": "Visning med to sider",
   "rs.spreadDesc": "I liggende format eller på computer",
   "reader.zoomIn": "Zoom ind",
@@ -742,4 +756,5 @@ export const da: Record<string, string> = {
   "vault.bioAndroid": "biometrisk oplåsning (fingeraftryk eller ansigt)",
   "vault.bioUnavailableAndroid":
     "Biometrisk oplåsning (fingeraftryk eller ansigt) er ikke tilgængelig på denne enhed: konfigurér den først i Androids indstillinger.",
+  "vault.guide": "Vejledning til skjulte bøger",
 };

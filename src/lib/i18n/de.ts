@@ -378,7 +378,8 @@ export const de: Record<string, string> = {
     "Um ein Buch zu verstecken, halte es in der Bibliothek gedrückt und wähle „Verstecken“.",
   "vault.enter": "Öffnen",
   "vault.faceIdReason": "Versteckte Bücher öffnen",
-  "vault.forgot": "Passwort vergessen? Wiederherstellungsschlüssel verwenden",
+  "vault.forgot":
+    "Passwort vergessen? Falls ein versteckter Bereich existiert und der Wiederherstellungsschlüssel vorliegt, ihn jetzt eingeben",
   "vault.hidden": "„{title}“ ist versteckt",
   "vault.hide": "Verstecken",
   "vault.hideFailed": "Das hat nicht geklappt",
@@ -399,7 +400,21 @@ export const de: Record<string, string> = {
   "vault.reset": "Versteckte Bücher zurücksetzen",
   "vault.resetConfirm": "Zurücksetzen",
   "vault.resetDesc":
-    "Eventuelle versteckte Bücher und ihr Passwort werden endgültig gelöscht. Das lässt sich nicht rückgängig machen.",
+    "Eventuelle versteckte Bücher auf diesem Gerät und ihr Passwort werden nach 7 Tagen gelöscht. Bis dahin bleiben sie unverändert; das Öffnen des Bereichs mit dem richtigen Passwort hebt das Zurücksetzen auf. Die Kopien im freigegebenen Ordner und auf anderen Geräten sind nicht betroffen. Zum Fortfahren muss das Gerät entsperrt werden.",
+  "vault.resetPendingTitle": "Zurücksetzen geplant",
+  "vault.resetPendingDesc":
+    "Eventuelle versteckte Bücher auf diesem Gerät werden am {date} gelöscht. Das Öffnen des Bereichs mit dem richtigen Passwort hebt das Zurücksetzen auf.",
+  "vault.resetScheduled": "Zurücksetzen geplant für den {date}",
+  "vault.resetCancel": "Zurücksetzen abbrechen",
+  "vault.resetCancelled": "Zurücksetzen der versteckten Bücher abgebrochen",
+  "vault.resetOwnerReason": "Identität bestätigen, um die versteckten Bücher zurückzusetzen",
+  "vault.resetOwnerFailed": "Identität nicht bestätigt: nicht zurückgesetzt",
+  "vault.confirmNewDesc":
+    "Um einen neuen Bereich mit diesem Passwort zu erstellen, das Passwort erneut eingeben. Wurde es falsch getippt, abbrechen.",
+  "vault.createConfirm": "Erstellen",
+  "vault.recoveryWrong": "Falscher oder nicht vorhandener Wiederherstellungsschlüssel",
+  "vault.hideNotice":
+    "Falls noch nicht geschehen, jetzt unter Optionen → Versteckte Bücher das Passwort erstellen, bevor es jemand anderes tut.",
   "vault.resetDone": "Erledigt",
   "vault.resetTitle": "Versteckte Bücher zurücksetzen?",
   "vault.save": "Speichern",
@@ -494,7 +509,7 @@ export const de: Record<string, string> = {
   "vault.sectionLinkDesc":
     "Gib das Passwort dieses Bereichs ein, um ihn zu verknüpfen: Danach verwaltest du ihn von hier.",
   "vault.sectionLinked": "Bereich verknüpft",
-  "vault.sectionWrong": "Falsches Passwort",
+  "vault.sectionWrong": "Falsches oder nicht vorhandenes Passwort",
   "vault.sectionDelete": "Bereich löschen",
   "vault.sectionDeleteConfirm": "Diesen Bereich und seine Bücher von diesem Gerät löschen?",
   "vault.makeMain": "Als Hauptbereich festlegen",
@@ -510,8 +525,7 @@ export const de: Record<string, string> = {
   "vault.createDesc":
     "Damit versteckst du Bücher und findest sie wieder. Du erhältst außerdem einen Wiederherstellungsschlüssel zum Aufbewahren.",
   "vault.createHide": "Erstellen und verstecken",
-  "vault.unlockHint":
-    "Passwort eingeben, falls schon vorhanden, oder ein neues erstellen, indem das erste Buch ausgeblendet wird.",
+  "vault.unlockHint": "Passwort eingeben oder ein neues erstellen.",
   "rs.spread": "Doppelseitenansicht",
   "rs.spreadDesc": "Im Querformat oder am Computer",
   "reader.zoomIn": "Vergrößern",
@@ -762,4 +776,5 @@ export const de: Record<string, string> = {
   "vault.bioAndroid": "die biometrische Entsperrung (Fingerabdruck oder Gesicht)",
   "vault.bioUnavailableAndroid":
     "Die biometrische Entsperrung (Fingerabdruck oder Gesicht) ist auf diesem Gerät nicht verfügbar: zuerst in den Android-Einstellungen einrichten.",
+  "vault.guide": "Anleitung zu den versteckten Büchern",
 };

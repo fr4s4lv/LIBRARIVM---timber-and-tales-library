@@ -201,7 +201,8 @@ public class VaultBiometryPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "status", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "save", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "unlock", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "remove", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "remove", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "owner", returnType: CAPPluginReturnPromise)
     ]
 
     private let service = "app.librarium.hidden-books"
@@ -255,6 +256,22 @@ public class VaultBiometryPlugin: CAPPlugin, CAPBridgedPlugin {
             call.resolve()
         } else {
             call.reject("keychain error \(status)")
+        }
+    }
+
+    /// The owner of the device: Face ID / Touch ID, or the device code.
+    /// result: "ok", "failed" (cancelled or wrong), "none" (the device has no code).
+    @objc func owner(_ call: CAPPluginCall) {
+        let reason = call.getString("reason") ?? "Librarium"
+        let context = LAContext()
+        var error: NSError?
+        guard context.canEvaluatePolicy(.deviceOwnerAuthentication, error: &error) else {
+            let noCode = (error as? LAError)?.code == .passcodeNotSet
+            call.resolve(["result": noCode ? "none" : "failed"])
+            return
+        }
+        context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason) { ok, _ in
+            call.resolve(["result": ok ? "ok" : "failed"])
         }
     }
 

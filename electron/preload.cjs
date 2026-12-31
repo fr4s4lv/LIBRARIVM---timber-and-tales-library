@@ -6,6 +6,7 @@ contextBridge.exposeInMainWorld("librariumDesktop", {
     pdfOpen: (open) => ipcRenderer.send("reader:pdf", !!open),
   },
   platform: process.platform,
+  owner: (reason) => ipcRenderer.invoke("owner:check", reason),
   folder: {
     pick: () => ipcRenderer.invoke("folder:pick"),
     status: () => ipcRenderer.invoke("folder:status"),

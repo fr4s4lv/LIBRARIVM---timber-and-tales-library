@@ -375,7 +375,8 @@ export const pl: Record<string, string> = {
   "vault.emptyHint": "Aby ukryć książkę, przytrzymaj ją w bibliotece i wybierz „Ukryj”.",
   "vault.enter": "Wejdź",
   "vault.faceIdReason": "Otwórz ukryte książki",
-  "vault.forgot": "Nie pamiętasz hasła? Użyj klucza odzyskiwania",
+  "vault.forgot":
+    "Zapomniane hasło? Jeśli istnieje ukryta sekcja i masz klucz odzyskiwania, wprowadź go teraz",
   "vault.hidden": "„{title}” jest ukryta",
   "vault.hide": "Ukryj",
   "vault.hideFailed": "Nie udało się",
@@ -395,7 +396,21 @@ export const pl: Record<string, string> = {
   "vault.reset": "Wyzeruj ukryte książki",
   "vault.resetConfirm": "Wyzeruj",
   "vault.resetDesc":
-    "Ewentualne ukryte książki i ich hasło zostaną usunięte na zawsze. Tego nie można cofnąć.",
+    "Ewentualne ukryte książki na tym urządzeniu i ich hasło zostaną usunięte po 7 dniach. Do tego czasu pozostają nienaruszone; wejście do sekcji z prawidłowym hasłem anuluje resetowanie. Kopie w folderze udostępnionym i na innych urządzeniach pozostają bez zmian. Aby kontynuować, trzeba odblokować urządzenie.",
+  "vault.resetPendingTitle": "Resetowanie zaplanowane",
+  "vault.resetPendingDesc":
+    "Ewentualne ukryte książki na tym urządzeniu zostaną usunięte {date}. Wejście do sekcji z prawidłowym hasłem anuluje resetowanie.",
+  "vault.resetScheduled": "Resetowanie zaplanowane na {date}",
+  "vault.resetCancel": "Anuluj resetowanie",
+  "vault.resetCancelled": "Resetowanie ukrytych książek anulowane",
+  "vault.resetOwnerReason": "Potwierdź tożsamość, aby zresetować ukryte książki",
+  "vault.resetOwnerFailed": "Tożsamość niepotwierdzona: resetowanie nie zostało wykonane",
+  "vault.confirmNewDesc":
+    "Aby utworzyć nową sekcję z tym hasłem, wprowadź je ponownie. Jeśli hasło zostało błędnie wpisane, anuluj.",
+  "vault.createConfirm": "Utwórz",
+  "vault.recoveryWrong": "Błędny lub nieistniejący klucz odzyskiwania",
+  "vault.hideNotice":
+    "Jeśli hasło nie zostało jeszcze utworzone, utwórz je teraz w Opcje → Ukryte książki, zanim zrobi to ktoś inny.",
   "vault.resetDone": "Gotowe",
   "vault.resetTitle": "Wyzerować ukryte książki?",
   "vault.save": "Zapisz",
@@ -485,7 +500,7 @@ export const pl: Record<string, string> = {
   "vault.sectionLinkDesc":
     "Wpisz hasło tej sekcji, aby ją połączyć: od tej chwili zarządzasz nią stąd.",
   "vault.sectionLinked": "Sekcja połączona",
-  "vault.sectionWrong": "Błędne hasło",
+  "vault.sectionWrong": "Błędne lub nieistniejące hasło",
   "vault.sectionDelete": "Usuń sekcję",
   "vault.sectionDeleteConfirm": "Usunąć tę sekcję i jej książki z tego urządzenia?",
   "vault.makeMain": "Ustaw jako główną",
@@ -500,8 +515,7 @@ export const pl: Record<string, string> = {
   "vault.createDesc":
     "Posłuży do ukrywania książek i ich odnajdywania. Otrzymasz też klucz odzyskiwania do zachowania.",
   "vault.createHide": "Utwórz i ukryj",
-  "vault.unlockHint":
-    "Wprowadź hasło, jeśli już istnieje, albo utwórz nowe, ukrywając pierwszą książkę.",
+  "vault.unlockHint": "Wprowadź hasło lub utwórz nowe.",
   "rs.spread": "Widok dwóch stron",
   "rs.spreadDesc": "W poziomie lub na komputerze",
   "reader.zoomIn": "Powiększ",
@@ -750,4 +764,5 @@ export const pl: Record<string, string> = {
   "vault.bioAndroid": "odblokowanie biometryczne (odcisk palca lub twarz)",
   "vault.bioUnavailableAndroid":
     "Odblokowanie biometryczne (odcisk palca lub twarz) nie jest dostępne na tym urządzeniu: najpierw skonfigurować je w ustawieniach Androida.",
+  "vault.guide": "Przewodnik po ukrytych książkach",
 };

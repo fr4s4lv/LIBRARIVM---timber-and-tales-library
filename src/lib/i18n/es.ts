@@ -375,7 +375,8 @@ export const es: Record<string, string> = {
   "vault.emptyHint": "Para ocultar un libro, mantenlo pulsado en la biblioteca y elige «Ocultar».",
   "vault.enter": "Entrar",
   "vault.faceIdReason": "Abrir los libros ocultos",
-  "vault.forgot": "¿Olvidaste la contraseña? Usa la clave de recuperación",
+  "vault.forgot":
+    "¿Contraseña olvidada? Si existe una sección oculta y se dispone de la clave de recuperación, introducirla ahora",
   "vault.hidden": "«{title}» está oculto",
   "vault.hide": "Ocultar",
   "vault.hideFailed": "No se ha podido completar",
@@ -395,7 +396,21 @@ export const es: Record<string, string> = {
   "vault.reset": "Restablecer libros ocultos",
   "vault.resetConfirm": "Restablecer",
   "vault.resetDesc":
-    "Los posibles libros ocultos y su contraseña se borrarán para siempre. No se puede deshacer.",
+    "Los posibles libros ocultos de este dispositivo y su contraseña se borrarán al cabo de 7 días. Hasta entonces permanecen intactos; entrar en la sección con la contraseña correcta anula el restablecimiento. Las copias de la carpeta compartida y de los demás dispositivos no se ven afectadas. Para continuar se pedirá desbloquear el dispositivo.",
+  "vault.resetPendingTitle": "Restablecimiento programado",
+  "vault.resetPendingDesc":
+    "Los posibles libros ocultos de este dispositivo se borrarán el {date}. Entrar en la sección con la contraseña correcta anula el restablecimiento.",
+  "vault.resetScheduled": "Restablecimiento programado para el {date}",
+  "vault.resetCancel": "Anular el restablecimiento",
+  "vault.resetCancelled": "Restablecimiento de los libros ocultos anulado",
+  "vault.resetOwnerReason": "Confirmar la identidad para restablecer los libros ocultos",
+  "vault.resetOwnerFailed": "Identidad no confirmada: restablecimiento no realizado",
+  "vault.confirmNewDesc":
+    "Para crear una nueva sección con esta contraseña, introducirla de nuevo. Si se ha escrito mal, cancelar.",
+  "vault.createConfirm": "Crear",
+  "vault.recoveryWrong": "Clave de recuperación incorrecta o inexistente",
+  "vault.hideNotice":
+    "Si aún no se ha creado, crear ahora la contraseña desde Opciones → Libros ocultos, antes de que lo haga otra persona.",
   "vault.resetDone": "Hecho",
   "vault.resetTitle": "¿Restablecer los libros ocultos?",
   "vault.save": "Guardar",
@@ -488,7 +503,7 @@ export const es: Record<string, string> = {
   "vault.sectionLinkDesc":
     "Escribe la contraseña de esta sección para vincularla: a partir de entonces la gestionas desde aquí.",
   "vault.sectionLinked": "Sección vinculada",
-  "vault.sectionWrong": "Contraseña incorrecta",
+  "vault.sectionWrong": "Contraseña incorrecta o inexistente",
   "vault.sectionDelete": "Eliminar sección",
   "vault.sectionDeleteConfirm": "¿Eliminar esta sección y sus libros de este dispositivo?",
   "vault.makeMain": "Establecer como principal",
@@ -503,8 +518,7 @@ export const es: Record<string, string> = {
   "vault.createDesc":
     "Servirá para ocultar los libros y volver a encontrarlos. También recibirás una clave de recuperación que debes guardar.",
   "vault.createHide": "Crear y ocultar",
-  "vault.unlockHint":
-    "Introducir la contraseña, si ya existe, o crear una nueva ocultando el primer libro.",
+  "vault.unlockHint": "Introducir la contraseña o crear una nueva.",
   "rs.spread": "Vista a dos páginas",
   "rs.spreadDesc": "En horizontal o en el ordenador",
   "reader.zoomIn": "Ampliar",
@@ -754,4 +768,5 @@ export const es: Record<string, string> = {
   "vault.bioAndroid": "el desbloqueo biométrico (huella o rostro)",
   "vault.bioUnavailableAndroid":
     "El desbloqueo biométrico (huella o rostro) no está disponible en este dispositivo: configurarlo primero en los ajustes de Android.",
+  "vault.guide": "Guía de los libros ocultos",
 };

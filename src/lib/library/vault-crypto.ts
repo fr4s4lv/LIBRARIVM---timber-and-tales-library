@@ -258,6 +258,42 @@ export const openBookKey = (privateKey: CryptoKey, item: VaultItem) =>
     ["encrypt", "decrypt"],
   );
 
+/** A key pair kept on the device (books hidden before any section exists). */
+export async function newKeyPair(): Promise<{ pub: string; pkcs8: Uint8Array }> {
+  const pair = await subtle().generateKey(
+    {
+      name: "RSA-OAEP",
+      modulusLength: 3072,
+      publicExponent: new Uint8Array([1, 0, 1]),
+      hash: "SHA-256",
+    },
+    true,
+    ["encrypt", "decrypt"],
+  );
+  return {
+    pub: b64(new Uint8Array(await subtle().exportKey("spki", pair.publicKey))),
+    pkcs8: new Uint8Array(await subtle().exportKey("pkcs8", pair.privateKey)),
+  };
+}
+
+/** The same book, its key sealed for another public key (the content is not touched). */
+export async function rewrapBook(
+  privateKey: CryptoKey,
+  publicKey: CryptoKey,
+  item: VaultItem,
+): Promise<VaultItem> {
+  const bookKey = await subtle().unwrapKey(
+    "raw",
+    item.key,
+    privateKey,
+    { name: "RSA-OAEP" },
+    { name: "AES-GCM", length: 256 },
+    true,
+    ["encrypt", "decrypt"],
+  );
+  return { ...item, key: await subtle().wrapKey("raw", bookKey, publicKey, { name: "RSA-OAEP" }) };
+}
+
 export async function readMeta<T>(bookKey: CryptoKey, item: VaultItem): Promise<T> {
   return JSON.parse(dec.decode(await decryptPart(bookKey, item.meta))) as T;
 }

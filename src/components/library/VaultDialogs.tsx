@@ -5,6 +5,7 @@ import {
   Crown,
   KeyRound,
   Layers,
+  CircleHelp,
   Lock,
   ScanFace,
   Share2,
@@ -42,6 +43,8 @@ import {
   openFromMainSection,
   otherSections,
   type OtherSection,
+  createAndOpen,
+  noteWrong,
   createSection,
   sectionForPassword,
   sectionFromFaceId,
@@ -57,7 +60,10 @@ import {
   setHiddenSync,
   RECOVERY_AFTER,
   renewRecoveryKey,
-  resetVault,
+  cancelReset,
+  onResetCancelled,
+  pendingResetAt,
+  scheduleReset,
   setFaceId,
   setPassword,
   setUpVault,
@@ -66,7 +72,11 @@ import {
   unlockWithRecoveryKey,
   wrongAttempts,
 } from "@/lib/library/vault";
-import { doHide, showVaultDialog, useVaultDialog } from "./vault-ui";
+import { doHide, showVaultDialog, useVaultDialog, type VaultDialog } from "./vault-ui";
+import { guides } from "@/lib/guide-content";
+import { GuideView } from "./GuideView";
+
+onResetCancelled(() => toast(translateNow("vault.resetCancelled")));
 
 const MIN_LENGTH = 4;
 const close = () => showVaultDialog(null);
@@ -153,132 +163,64 @@ function NewPassword({
   );
 }
 
-function HideDialog({ books }: { books: import("@/lib/library/types").BookMeta[] }) {
+/**
+ * After a password that opens nothing: the same password again creates a new section, «Annulla»
+ * goes back. The same answer whether sections exist or not; whoever mistyped understands at once.
+ */
+function ConfirmNew({
+  password,
+  busy,
+  error,
+  submitLabel,
+  onCreate,
+  onCancel,
+}: {
+  password: string;
+  busy: boolean;
+  error?: string | null | undefined;
+  submitLabel: string;
+  onCreate: () => void;
+  onCancel: () => void;
+}) {
   const { t } = useT();
-  const bio = useBiometryLabel();
-  const [step, setStep] = useState<"password" | "create">("password");
-  const [pw, setPw] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const hideInto = (slot: Slot) => {
-    rememberSection(slot);
-    close();
-    void doHide(books, slot);
+  const [again, setAgain] = useState("");
+  const [problem, setProblem] = useState<string | null>(null);
+  const submit = () => {
+    if (busy) return;
+    if (again !== password) return setProblem(t("vault.mismatch"));
+    if (password.length < MIN_LENGTH) return setProblem(t("vault.tooShort"));
+    onCreate();
   };
-  // a wrong password gets the same answer whether sections exist or not
-  const check = () => {
-    if (busy || !pw) return;
-    setBusy(true);
-    void sectionForPassword(pw).then((slot) => {
-      setBusy(false);
-      if (slot) return hideInto(slot);
-      setError(t("vault.sectionWrong"));
-    });
-  };
-  const create = (password: string) => {
-    setBusy(true);
-    setError(null);
-    void (async () => {
-      // a password that already opens a section: the book simply goes there
-      const slot = await sectionForPassword(password);
-      if (slot) return hideInto(slot);
-      const r = await createSection(password);
-      if (!r.ok) {
-        setBusy(false);
-        setError(t("vault.hideFailed"));
-        return;
-      }
-      rememberSection(r.slot);
-      showVaultDialog({ kind: "key", recoveryKey: r.recoveryKey, then: books, into: r.slot });
-    })();
-  };
-
   return (
-    <Dialog open onOpenChange={(o) => !o && !busy && close()}>
-      <DialogContent className="max-w-sm">
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 font-display text-2xl">
-            <Lock className="size-5" />{" "}
-            {step === "password" ? t("vault.hideTitle") : t("vault.createTitle")}
-          </DialogTitle>
-          <DialogDescription>
-            {step === "password"
-              ? books.length === 1
-                ? t("vault.hideEnter", { title: books[0]!.title })
-                : t("vault.hideEnterMany", { n: books.length })
-              : t("vault.createDesc")}
-          </DialogDescription>
-        </DialogHeader>
-        {step === "password" ? (
-          <form
-            className="space-y-3"
-            onSubmit={(e) => {
-              e.preventDefault();
-              check();
-            }}
-          >
-            <Input
-              type="password"
-              autoFocus
-              autoComplete="off"
-              placeholder={t("vault.password")}
-              value={pw}
-              onChange={(e) => {
-                setPw(e.target.value);
-                setError(null);
-              }}
-            />
-            {error ? <p className="text-sm text-destructive">{error}</p> : null}
-            <DialogFooter className="gap-2 sm:gap-2">
-              {bio && faceIdOn() ? (
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() =>
-                    void sectionFromFaceId(t("vault.faceIdReason")).then(
-                      (slot) => slot && hideInto(slot),
-                    )
-                  }
-                >
-                  <ScanFace className="size-4" /> {t("vault.useBio", { bio })}
-                </Button>
-              ) : null}
-              <Button type="submit" disabled={busy || !pw}>
-                {busy ? t("vault.working") : t("vault.hideConfirm")}
-              </Button>
-            </DialogFooter>
-            <button
-              type="button"
-              className="w-full pt-1 text-center text-sm text-primary underline-offset-4 hover:underline"
-              onClick={() => {
-                setError(null);
-                setStep("create");
-              }}
-            >
-              {t("vault.hideCreateLink")}
-            </button>
-          </form>
-        ) : (
-          <div className="space-y-3">
-            <NewPassword busy={busy} submitLabel={t("vault.createHide")} onSubmit={create} />
-            {error ? <p className="text-sm text-destructive">{error}</p> : null}
-            <Button
-              type="button"
-              variant="ghost"
-              className="w-full"
-              disabled={busy}
-              onClick={() => {
-                setError(null);
-                setStep("password");
-              }}
-            >
-              {t("vault.goBack")}
-            </Button>
-          </div>
-        )}
-      </DialogContent>
-    </Dialog>
+    <form
+      className="space-y-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        submit();
+      }}
+    >
+      <p className="text-sm leading-relaxed text-muted-foreground">{t("vault.confirmNewDesc")}</p>
+      <Input
+        type="password"
+        autoFocus
+        autoComplete="new-password"
+        placeholder={t("vault.confirmPassword")}
+        value={again}
+        onChange={(e) => {
+          setAgain(e.target.value);
+          setProblem(null);
+        }}
+      />
+      {problem || error ? <p className="text-sm text-destructive">{problem ?? error}</p> : null}
+      <DialogFooter className="gap-2 sm:gap-2">
+        <Button type="button" variant="outline" disabled={busy} onClick={onCancel}>
+          {t("vault.cancel")}
+        </Button>
+        <Button type="submit" disabled={busy || !again}>
+          {busy ? t("vault.working") : submitLabel}
+        </Button>
+      </DialogFooter>
+    </form>
   );
 }
 
@@ -289,7 +231,7 @@ function HideDialog({ books }: { books: import("@/lib/library/types").BookMeta[]
 function LockDiaryDialog({ title, onSlot }: { title: string; onSlot: (slot: Slot) => void }) {
   const { t } = useT();
   const bio = useBiometryLabel();
-  const [step, setStep] = useState<"password" | "create">("password");
+  const [step, setStep] = useState<"password" | "confirm">("password");
   const [pw, setPw] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -304,16 +246,14 @@ function LockDiaryDialog({ title, onSlot }: { title: string; onSlot: (slot: Slot
     void sectionForPassword(pw).then((slot) => {
       setBusy(false);
       if (slot) return done(slot);
-      setError(t("vault.sectionWrong"));
+      setStep("confirm");
     });
   };
-  const create = (password: string) => {
+  const create = () => {
     setBusy(true);
     setError(null);
     void (async () => {
-      const slot = await sectionForPassword(password);
-      if (slot) return done(slot);
-      const r = await createSection(password);
+      const r = await createSection(pw);
       if (!r.ok) {
         setBusy(false);
         setError(t("vault.hideFailed"));
@@ -328,12 +268,9 @@ function LockDiaryDialog({ title, onSlot }: { title: string; onSlot: (slot: Slot
       <DialogContent className="max-w-sm">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 font-display text-2xl">
-            <Lock className="size-5" />{" "}
-            {step === "password" ? t("diary.lockTitle") : t("vault.createTitle")}
+            <Lock className="size-5" /> {t("diary.lockTitle")}
           </DialogTitle>
-          <DialogDescription>
-            {step === "password" ? t("diary.lockEnter", { title }) : t("vault.createDesc")}
-          </DialogDescription>
+          <DialogDescription>{t("diary.lockEnter", { title })}</DialogDescription>
         </DialogHeader>
         {step === "password" ? (
           <form
@@ -349,12 +286,8 @@ function LockDiaryDialog({ title, onSlot }: { title: string; onSlot: (slot: Slot
               autoComplete="off"
               placeholder={t("vault.password")}
               value={pw}
-              onChange={(e) => {
-                setPw(e.target.value);
-                setError(null);
-              }}
+              onChange={(e) => setPw(e.target.value)}
             />
-            {error ? <p className="text-sm text-destructive">{error}</p> : null}
             <DialogFooter className="gap-2 sm:gap-2">
               {bio && faceIdOn() ? (
                 <Button
@@ -373,34 +306,20 @@ function LockDiaryDialog({ title, onSlot }: { title: string; onSlot: (slot: Slot
                 {busy ? t("vault.working") : t("diary.lockConfirm")}
               </Button>
             </DialogFooter>
-            <button
-              type="button"
-              className="w-full pt-1 text-center text-sm text-primary underline-offset-4 hover:underline"
-              onClick={() => {
-                setError(null);
-                setStep("create");
-              }}
-            >
-              {t("vault.hideCreateLink")}
-            </button>
           </form>
         ) : (
-          <div className="space-y-3">
-            <NewPassword busy={busy} submitLabel={t("diary.createLock")} onSubmit={create} />
-            {error ? <p className="text-sm text-destructive">{error}</p> : null}
-            <Button
-              type="button"
-              variant="ghost"
-              className="w-full"
-              disabled={busy}
-              onClick={() => {
-                setError(null);
-                setStep("password");
-              }}
-            >
-              {t("vault.goBack")}
-            </Button>
-          </div>
+          <ConfirmNew
+            password={pw}
+            busy={busy}
+            error={error}
+            submitLabel={t("diary.createLock")}
+            onCreate={create}
+            onCancel={() => {
+              setPw("");
+              setError(null);
+              setStep("password");
+            }}
+          />
         )}
       </DialogContent>
     </Dialog>
@@ -473,6 +392,7 @@ function KeyDialog({
 function UnlockDialog() {
   const { t } = useT();
   const bio = useBiometryLabel();
+  const [step, setStep] = useState<"password" | "confirm">("password");
   const [pw, setPw] = useState("");
   const [busy, setBusy] = useState(false);
   const [askedBio, setAskedBio] = useState(false);
@@ -486,12 +406,27 @@ function UnlockDialog() {
   }, [askedBio, t]);
 
   const submit = () => {
-    if (busy) return;
+    if (busy || !pw) return;
     setBusy(true);
-    void unlockWithPassword(pw).finally(() => close());
+    void unlockWithPassword(pw).then((ok) => {
+      setBusy(false);
+      if (ok) close();
+      else setStep("confirm");
+    });
+  };
+  const create = () => {
+    setBusy(true);
+    void createAndOpen(pw).then((recoveryKey) => showVaultDialog({ kind: "key", recoveryKey }));
   };
   return (
-    <Dialog open onOpenChange={(o) => !o && !busy && close()}>
+    <Dialog
+      open
+      onOpenChange={(o) => {
+        if (o || busy) return;
+        if (step === "confirm") noteWrong();
+        close();
+      }}
+    >
       <DialogContent className="max-w-sm">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 font-display text-2xl">
@@ -499,48 +434,69 @@ function UnlockDialog() {
           </DialogTitle>
           <DialogDescription className="sr-only">{t("vault.unlockHint")}</DialogDescription>
         </DialogHeader>
-        <form
-          className="space-y-3"
-          onSubmit={(e) => {
-            e.preventDefault();
-            submit();
-          }}
-        >
-          <Input
-            type="password"
-            autoFocus
-            autoComplete="off"
-            placeholder={t("vault.password")}
-            value={pw}
-            onChange={(e) => setPw(e.target.value)}
+        {step === "confirm" ? (
+          <ConfirmNew
+            password={pw}
+            busy={busy}
+            submitLabel={t("vault.createConfirm")}
+            onCreate={create}
+            onCancel={() => {
+              noteWrong();
+              setPw("");
+              setStep("password");
+            }}
           />
-          <p className="text-xs leading-relaxed text-muted-foreground">{t("vault.unlockHint")}</p>
-          {offerRecovery ? (
+        ) : (
+          <form
+            className="space-y-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              submit();
+            }}
+          >
+            <Input
+              type="password"
+              autoFocus
+              autoComplete="off"
+              placeholder={t("vault.password")}
+              value={pw}
+              onChange={(e) => setPw(e.target.value)}
+            />
+            <p className="text-xs leading-relaxed text-muted-foreground">{t("vault.unlockHint")}</p>
+            {offerRecovery ? (
+              <button
+                type="button"
+                className="text-left text-sm font-semibold text-primary underline-offset-2 hover:underline"
+                onClick={() => showVaultDialog({ kind: "recovery" })}
+              >
+                {t("vault.forgot")}
+              </button>
+            ) : null}
             <button
               type="button"
-              className="text-left text-sm font-semibold text-primary underline-offset-2 hover:underline"
-              onClick={() => showVaultDialog({ kind: "recovery" })}
+              className="flex items-center gap-1.5 text-left text-sm text-muted-foreground underline-offset-2 hover:underline"
+              onClick={() => showVaultDialog({ kind: "guide", back: { kind: "unlock" } })}
             >
-              {t("vault.forgot")}
+              <CircleHelp className="size-4" /> {t("vault.guide")}
             </button>
-          ) : null}
-          <DialogFooter className="gap-2 sm:gap-2">
-            {bio && faceIdOn() ? (
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() =>
-                  void unlockWithFaceId(t("vault.faceIdReason")).then((ok) => ok && close())
-                }
-              >
-                <ScanFace className="size-4" /> {t("vault.useBio", { bio })}
+            <DialogFooter className="gap-2 sm:gap-2">
+              {bio && faceIdOn() ? (
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() =>
+                    void unlockWithFaceId(t("vault.faceIdReason")).then((ok) => ok && close())
+                  }
+                >
+                  <ScanFace className="size-4" /> {t("vault.useBio", { bio })}
+                </Button>
+              ) : null}
+              <Button type="submit" disabled={busy || !pw}>
+                {busy ? t("vault.working") : t("vault.enter")}
               </Button>
-            ) : null}
-            <Button type="submit" disabled={busy}>
-              {busy ? t("vault.working") : t("vault.enter")}
-            </Button>
-          </DialogFooter>
-        </form>
+            </DialogFooter>
+          </form>
+        )}
       </DialogContent>
     </Dialog>
   );
@@ -550,6 +506,7 @@ function RecoveryDialog() {
   const { t } = useT();
   const [key, setKey] = useState("");
   const [busy, setBusy] = useState(false);
+  const [wrong, setWrong] = useState(false);
   return (
     <Dialog open onOpenChange={(o) => !o && !busy && close()}>
       <DialogContent className="max-w-sm">
@@ -565,9 +522,11 @@ function RecoveryDialog() {
             e.preventDefault();
             if (busy) return;
             setBusy(true);
-            void unlockWithRecoveryKey(key).then((ok) =>
-              showVaultDialog(ok ? { kind: "newPassword", afterRecovery: true } : null),
-            );
+            void unlockWithRecoveryKey(key).then((ok) => {
+              setBusy(false);
+              if (ok) showVaultDialog({ kind: "newPassword", afterRecovery: true });
+              else setWrong(true);
+            });
           }}
         >
           <Input
@@ -578,8 +537,12 @@ function RecoveryDialog() {
             className="font-mono tracking-wider"
             placeholder="XXXX-XXXX-XXXX-…"
             value={key}
-            onChange={(e) => setKey(e.target.value)}
+            onChange={(e) => {
+              setKey(e.target.value);
+              setWrong(false);
+            }}
           />
+          {wrong ? <p className="text-sm text-destructive">{t("vault.recoveryWrong")}</p> : null}
           <DialogFooter>
             <Button type="submit" disabled={busy}>
               {busy ? t("vault.working") : t("vault.enter")}
@@ -901,32 +864,65 @@ function SettingsDialog() {
 }
 
 function ResetDialog() {
-  const { t } = useT();
+  const { t, language } = useT();
   const [busy, setBusy] = useState(false);
+  const [at, setAt] = useState(pendingResetAt);
+  const day = (ms: number) =>
+    new Date(ms).toLocaleDateString(localeOf(language), {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+  const confirm = async () => {
+    setBusy(true);
+    const owner = await biometry.owner(t("vault.resetOwnerReason"));
+    setBusy(false);
+    if (owner === "failed") {
+      toast.error(t("vault.resetOwnerFailed"));
+      return;
+    }
+    const when = scheduleReset();
+    setAt(when);
+    toast(t("vault.resetScheduled", { date: day(when) }));
+    close();
+  };
   return (
     <Dialog open onOpenChange={(o) => !o && !busy && close()}>
       <DialogContent className="max-w-sm">
         <DialogHeader>
-          <DialogTitle className="font-display text-2xl">{t("vault.resetTitle")}</DialogTitle>
-          <DialogDescription>{t("vault.resetDesc")}</DialogDescription>
+          <DialogTitle className="font-display text-2xl">
+            {at ? t("vault.resetPendingTitle") : t("vault.resetTitle")}
+          </DialogTitle>
+          <DialogDescription>
+            {at ? t("vault.resetPendingDesc", { date: day(at) }) : t("vault.resetDesc")}
+          </DialogDescription>
         </DialogHeader>
         <DialogFooter className="gap-2 sm:gap-2">
-          <Button variant="outline" onClick={close} disabled={busy}>
-            {t("vault.cancel")}
-          </Button>
-          <Button
-            variant="destructive"
-            disabled={busy}
-            onClick={() => {
-              setBusy(true);
-              void resetVault().finally(() => {
-                close();
-                toast(t("vault.resetDone"));
-              });
-            }}
-          >
-            {t("vault.resetConfirm")}
-          </Button>
+          {at ? (
+            <>
+              <Button variant="outline" onClick={close}>
+                {t("info.close")}
+              </Button>
+              <Button
+                onClick={() => {
+                  cancelReset();
+                  toast(t("vault.resetCancelled"));
+                  close();
+                }}
+              >
+                {t("vault.resetCancel")}
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button variant="outline" onClick={close} disabled={busy}>
+                {t("vault.cancel")}
+              </Button>
+              <Button variant="destructive" disabled={busy} onClick={() => void confirm()}>
+                {t("vault.resetConfirm")}
+              </Button>
+            </>
+          )}
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -1034,12 +1030,34 @@ function AddBooksDialog() {
 }
 
 /** All the windows of the hidden books; one at a time. */
+/** the guide of the hidden books (from the section's bar or from the password dialog) */
+function GuideDialog({ back }: { back?: VaultDialog | undefined }) {
+  const { t, language } = useT();
+  const leave = () => (back ? showVaultDialog(back) : close());
+  return (
+    <Dialog open onOpenChange={(o) => !o && leave()}>
+      <DialogContent className="max-h-[88vh] max-w-lg overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2 font-display text-2xl">
+            <CircleHelp className="size-5" /> {t("vault.guide")}
+          </DialogTitle>
+          <DialogDescription className="sr-only">{t("vault.guide")}</DialogDescription>
+        </DialogHeader>
+        <GuideView sections={guides(language).vault} />
+        <DialogFooter>
+          <Button type="button" onClick={leave}>
+            {back ? t("vault.goBack") : t("info.close")}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 export function VaultDialogs() {
   const d = useVaultDialog();
   if (!d) return null;
   switch (d.kind) {
-    case "hide":
-      return <HideDialog key="hide" books={d.books} />;
     case "key":
       return (
         <KeyDialog
@@ -1066,5 +1084,7 @@ export function VaultDialogs() {
       return <CoverDialog key="cover" />;
     case "addBooks":
       return <AddBooksDialog key="addBooks" />;
+    case "guide":
+      return <GuideDialog key="guide" back={d.back} />;
   }
 }

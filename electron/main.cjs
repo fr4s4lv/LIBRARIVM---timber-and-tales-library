@@ -12,7 +12,9 @@ const {
   shell,
   clipboard,
   screen,
+  systemPreferences,
 } = require("electron");
+const { execFile } = require("node:child_process");
 const fs = require("node:fs");
 const fsp = require("node:fs/promises");
 const path = require("node:path");
@@ -119,6 +121,57 @@ async function writeAtomic(file, data) {
   await fsp.writeFile(tmp, data);
   await fsp.rename(tmp, file);
 }
+
+// ---- the owner of the computer (before resetting the hidden books) ----
+// "ok", "failed" (cancelled or wrong), "none" (nothing to ask: no lock configured)
+const WIN_OWNER = `
+Add-Type -AssemblyName System.Runtime.WindowsRuntime
+$asTask = ([System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation\`1' })[0]
+function Await($op, $t) { $task = $asTask.MakeGenericMethod($t).Invoke($null, @($op)); $task.Wait(-1) | Out-Null; $task.Result }
+[Windows.Security.Credentials.UI.UserConsentVerifier,Windows.Security.Credentials.UI,ContentType=WindowsRuntime] | Out-Null
+$a = Await ([Windows.Security.Credentials.UI.UserConsentVerifier]::CheckAvailabilityAsync()) ([Windows.Security.Credentials.UI.UserConsentVerifierAvailability])
+if ($a -ne 'Available') { 'none'; exit }
+$r = Await ([Windows.Security.Credentials.UI.UserConsentVerifier]::RequestVerificationAsync($env:LIBRARIUM_REASON)) ([Windows.Security.Credentials.UI.UserConsentVerificationResult])
+if ($r -eq 'Verified') { 'ok' } else { 'failed' }
+`;
+function run(file, args, env) {
+  return new Promise((resolve) => {
+    execFile(file, args, { env: { ...process.env, ...env }, windowsHide: true }, (err, out) =>
+      resolve({ err, out: String(out ?? "").trim() }),
+    );
+  });
+}
+ipcMain.handle("owner:check", async (_e, reason) => {
+  const text = String(reason || "Librarium");
+  if (process.platform === "darwin") {
+    if (systemPreferences.canPromptTouchID()) {
+      try {
+        await systemPreferences.promptTouchID(text);
+        return "ok";
+      } catch {
+        return "failed";
+      }
+    }
+    // no Touch ID: the password of the Mac, in the system window
+    const quoted = text.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+    const { err } = await run("osascript", [
+      "-e",
+      `do shell script "true" with prompt "${quoted}" with administrator privileges`,
+    ]);
+    return err ? "failed" : "ok";
+  }
+  if (process.platform === "win32") {
+    const { err, out } = await run(
+      "powershell.exe",
+      ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", WIN_OWNER],
+      { LIBRARIUM_REASON: text },
+    );
+    if (err) return "none";
+    const last = out.split(/\r?\n/).pop();
+    return last === "ok" || last === "failed" ? last : "none";
+  }
+  return "none";
+});
 
 ipcMain.handle("folder:pick", async () => {
   const r = await dialog.showOpenDialog(win, {

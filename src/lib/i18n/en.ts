@@ -371,7 +371,8 @@ export const en: Record<string, string> = {
   "vault.emptyHint": "To hide a book, press and hold it in the library and choose “Hide”.",
   "vault.enter": "Open",
   "vault.faceIdReason": "Open the hidden books",
-  "vault.forgot": "Forgot the password? Use the recovery key",
+  "vault.forgot":
+    "Forgot the password? If a hidden section exists and you have the recovery key, enter it now",
   "vault.hidden": "“{title}” is hidden",
   "vault.hide": "Hide",
   "vault.hideFailed": "That did not work",
@@ -391,7 +392,21 @@ export const en: Record<string, string> = {
   "vault.reset": "Reset hidden books",
   "vault.resetConfirm": "Reset",
   "vault.resetDesc":
-    "Any hidden books and their password will be deleted for good. This cannot be undone.",
+    "Any hidden books on this device and their password will be deleted after 7 days. Until then they remain intact; entering the section with the correct password cancels the reset. The copies in the shared folder and on other devices are not affected. The device must be unlocked to proceed.",
+  "vault.resetPendingTitle": "Reset scheduled",
+  "vault.resetPendingDesc":
+    "Any hidden books on this device will be deleted on {date}. Entering the section with the correct password cancels the reset.",
+  "vault.resetScheduled": "Reset scheduled for {date}",
+  "vault.resetCancel": "Cancel the reset",
+  "vault.resetCancelled": "Hidden books reset cancelled",
+  "vault.resetOwnerReason": "Confirm your identity to reset the hidden books",
+  "vault.resetOwnerFailed": "Identity not confirmed: reset not carried out",
+  "vault.confirmNewDesc":
+    "To create a new section with this password, enter it again. If the password was mistyped, cancel.",
+  "vault.createConfirm": "Create",
+  "vault.recoveryWrong": "Wrong or non-existent recovery key",
+  "vault.hideNotice":
+    "If it has not been created yet, create the password now from Options → Hidden books, before someone else does.",
   "vault.resetDone": "Done",
   "vault.resetTitle": "Reset the hidden books?",
   "vault.save": "Save",
@@ -483,7 +498,7 @@ export const en: Record<string, string> = {
   "vault.sectionLinkDesc":
     "Type the password of this section to link it: from then on you manage it from here.",
   "vault.sectionLinked": "Section linked",
-  "vault.sectionWrong": "Wrong password",
+  "vault.sectionWrong": "Wrong or non-existent password",
   "vault.sectionDelete": "Delete section",
   "vault.sectionDeleteConfirm": "Delete this section and its books from this device?",
   "vault.makeMain": "Set as main",
@@ -498,8 +513,7 @@ export const en: Record<string, string> = {
   "vault.createDesc":
     "You will use it to hide books and to find them again. You will also get a recovery key to keep.",
   "vault.createHide": "Create and hide",
-  "vault.unlockHint":
-    "Enter the password, if already set, or create a new one by hiding the first book.",
+  "vault.unlockHint": "Enter the password or create a new one.",
   "rs.spread": "Two-page view",
   "rs.spreadDesc": "In landscape or on a computer",
   "reader.zoomIn": "Zoom in",
@@ -745,4 +759,5 @@ export const en: Record<string, string> = {
   "vault.bioAndroid": "biometric unlock (fingerprint or face)",
   "vault.bioUnavailableAndroid":
     "Biometric unlock (fingerprint or face) is not available on this device: set it up first in Android settings.",
+  "vault.guide": "Hidden books guide",
 };

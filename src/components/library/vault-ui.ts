@@ -3,10 +3,9 @@ import { useSyncExternalStore } from "react";
 import { toast } from "sonner";
 import { t as translateNow } from "@/lib/i18n";
 import type { BookMeta } from "@/lib/library/types";
-import { hideBook, rememberedSection, unhideBook, type Slot } from "@/lib/library/vault";
+import { hideBook, unhideBook, type Slot } from "@/lib/library/vault";
 
 export type VaultDialog =
-  | { kind: "hide"; books: BookMeta[] }
   | {
       kind: "key";
       recoveryKey: string;
@@ -24,6 +23,8 @@ export type VaultDialog =
   | { kind: "reset" }
   | { kind: "cover" }
   | { kind: "addBooks" }
+  /** the guide of the hidden books; `back`: the dialog to return to when it closes */
+  | { kind: "guide"; back?: VaultDialog | undefined }
   | null;
 
 let dialog: VaultDialog = null;
@@ -44,21 +45,16 @@ export function useVaultDialog() {
 }
 
 /**
- * "Hide" in the book menu: it asks for the password of the section to put the book in, the same way
- * whether sections exist or not (asking only the first time would tell); with a link to create
- * one. For a few minutes after the password was given it hides at once.
+ * "Hide" in the book menu: no password is asked (see hideBook: the book goes into a section, or
+ * waits for the first one). The same notice every time, whether sections exist or not.
  */
 export function requestHide(book: BookMeta | BookMeta[], onDone?: () => void) {
   const books = Array.isArray(book) ? book : [book];
   if (!books.length) return;
-  // the password was given a moment ago: no need to ask again
-  const slot = rememberedSection();
-  if (slot) return void doHide(books, slot).then(onDone);
-  showVaultDialog({ kind: "hide", books });
-  onDone?.();
+  void doHide(books).then(onDone);
 }
 
-export async function doHide(books: BookMeta[], into: Slot) {
+export async function doHide(books: BookMeta[], into: Slot | null = null) {
   const id = toast.loading(translateNow("vault.working"));
   try {
     for (const b of books) await hideBook(b, into);
@@ -66,7 +62,7 @@ export async function doHide(books: BookMeta[], into: Slot) {
       books.length === 1
         ? translateNow("vault.hidden", { title: books[0]!.title })
         : translateNow("vault.hiddenMany", { n: books.length }),
-      { id },
+      { id, description: translateNow("vault.hideNotice"), duration: 8000, closeButton: true },
     );
   } catch (e) {
     console.warn("hide failed", e);

@@ -372,7 +372,8 @@ export const pt: Record<string, string> = {
   "vault.emptyHint": "Para ocultar um livro, mantém-no premido na biblioteca e escolhe «Ocultar».",
   "vault.enter": "Entrar",
   "vault.faceIdReason": "Abrir os livros ocultos",
-  "vault.forgot": "Esqueceste a palavra-passe? Usa a chave de recuperação",
+  "vault.forgot":
+    "Palavra-passe esquecida? Se existir uma secção oculta e se dispuser da chave de recuperação, introduzi-la agora",
   "vault.hidden": "«{title}» está oculto",
   "vault.hide": "Ocultar",
   "vault.hideFailed": "Não foi possível concluir",
@@ -392,7 +393,21 @@ export const pt: Record<string, string> = {
   "vault.reset": "Repor livros ocultos",
   "vault.resetConfirm": "Repor",
   "vault.resetDesc":
-    "Os eventuais livros ocultos e a sua palavra-passe serão apagados para sempre. Não é possível anular.",
+    "Os eventuais livros ocultos deste dispositivo e a sua palavra-passe serão apagados ao fim de 7 dias. Até lá mantêm-se intactos; entrar na secção com a palavra-passe correta anula a reposição. As cópias na pasta partilhada e nos outros dispositivos não são afetadas. Para continuar será pedido o desbloqueio do dispositivo.",
+  "vault.resetPendingTitle": "Reposição agendada",
+  "vault.resetPendingDesc":
+    "Os eventuais livros ocultos deste dispositivo serão apagados a {date}. Entrar na secção com a palavra-passe correta anula a reposição.",
+  "vault.resetScheduled": "Reposição agendada para {date}",
+  "vault.resetCancel": "Anular a reposição",
+  "vault.resetCancelled": "Reposição dos livros ocultos anulada",
+  "vault.resetOwnerReason": "Confirmar a identidade para repor os livros ocultos",
+  "vault.resetOwnerFailed": "Identidade não confirmada: reposição não efetuada",
+  "vault.confirmNewDesc":
+    "Para criar uma nova secção com esta palavra-passe, introduzi-la de novo. Se foi mal escrita, anular.",
+  "vault.createConfirm": "Criar",
+  "vault.recoveryWrong": "Chave de recuperação errada ou inexistente",
+  "vault.hideNotice":
+    "Se ainda não foi criada, criar já a palavra-passe em Opções → Livros ocultos, antes que outra pessoa o faça.",
   "vault.resetDone": "Feito",
   "vault.resetTitle": "Repor os livros ocultos?",
   "vault.save": "Guardar",
@@ -485,7 +500,7 @@ export const pt: Record<string, string> = {
   "vault.sectionLinkDesc":
     "Escreve a palavra-passe desta secção para a ligar: a partir daí geres-la daqui.",
   "vault.sectionLinked": "Secção ligada",
-  "vault.sectionWrong": "Palavra-passe errada",
+  "vault.sectionWrong": "Palavra-passe errada ou inexistente",
   "vault.sectionDelete": "Eliminar secção",
   "vault.sectionDeleteConfirm": "Eliminar esta secção e os seus livros deste dispositivo?",
   "vault.makeMain": "Definir como principal",
@@ -500,8 +515,7 @@ export const pt: Record<string, string> = {
   "vault.createDesc":
     "Servirá para ocultar os livros e voltar a encontrá-los. Receberás também uma chave de recuperação para guardar.",
   "vault.createHide": "Criar e ocultar",
-  "vault.unlockHint":
-    "Introduzir a palavra-passe, se já existir, ou criar uma nova ocultando o primeiro livro.",
+  "vault.unlockHint": "Introduzir a palavra-passe ou criar uma nova.",
   "rs.spread": "Vista de duas páginas",
   "rs.spreadDesc": "Na horizontal ou no computador",
   "reader.zoomIn": "Ampliar",
@@ -749,4 +763,5 @@ export const pt: Record<string, string> = {
   "vault.bioAndroid": "o desbloqueio biométrico (impressão digital ou rosto)",
   "vault.bioUnavailableAndroid":
     "O desbloqueio biométrico (impressão digital ou rosto) não está disponível neste dispositivo: configurá-lo primeiro nas definições do Android.",
+  "vault.guide": "Guia dos livros ocultos",
 };

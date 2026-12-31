@@ -375,7 +375,8 @@ export const it = {
     "Per nascondere un libro, tenerlo premuto nella libreria e scegliere «Nascondi».",
   "vault.enter": "Entra",
   "vault.faceIdReason": "Aprire i libri nascosti",
-  "vault.forgot": "Password dimenticata? Usare la chiave di recupero",
+  "vault.forgot":
+    "Password dimenticata? Se esiste una sezione nascosta e si è in possesso della chiave di recupero, inserirla ora",
   "vault.hidden": "«{title}» è nascosto",
   "vault.hide": "Nascondi",
   "vault.hideFailed": "Operazione non riuscita",
@@ -395,7 +396,21 @@ export const it = {
   "vault.reset": "Azzera libri nascosti",
   "vault.resetConfirm": "Azzera",
   "vault.resetDesc":
-    "Gli eventuali libri nascosti e la loro password verranno cancellati per sempre. Non si può annullare.",
+    "Gli eventuali libri nascosti di questo dispositivo e la loro password verranno cancellati dopo 7 giorni. Fino ad allora restano intatti; accedendo alla sezione con la password corretta l'azzeramento si annulla. Le copie nella cartella condivisa e sugli altri dispositivi non vengono toccate. Per procedere verrà chiesto lo sblocco del dispositivo.",
+  "vault.resetPendingTitle": "Azzeramento programmato",
+  "vault.resetPendingDesc":
+    "Gli eventuali libri nascosti di questo dispositivo verranno cancellati il {date}. Accedendo alla sezione con la password corretta, l'azzeramento si annulla.",
+  "vault.resetScheduled": "Azzeramento programmato per il {date}",
+  "vault.resetCancel": "Annullare l'azzeramento",
+  "vault.resetCancelled": "Azzeramento dei libri nascosti annullato",
+  "vault.resetOwnerReason": "Confermare l'identità per azzerare i libri nascosti",
+  "vault.resetOwnerFailed": "Identità non confermata: azzeramento non eseguito",
+  "vault.confirmNewDesc":
+    "Per creare una nuova sezione con questa password, inserirla di nuovo. Se la password è stata digitata in modo errato, annullare.",
+  "vault.createConfirm": "Creare",
+  "vault.recoveryWrong": "Chiave di recupero errata o inesistente",
+  "vault.hideNotice":
+    "Se non è ancora stata creata, creare subito la password da Opzioni → Libri nascosti, prima che lo faccia qualcun altro.",
   "vault.resetDone": "Fatto",
   "vault.resetTitle": "Azzerare i libri nascosti?",
   "vault.save": "Salva",
@@ -489,7 +504,7 @@ export const it = {
   "vault.sectionLinkDesc":
     "Inserire la password di questa sezione per collegarla: da quel momento si gestisce da qui.",
   "vault.sectionLinked": "Sezione collegata",
-  "vault.sectionWrong": "Password errata",
+  "vault.sectionWrong": "Password errata o inesistente",
   "vault.sectionDelete": "Elimina sezione",
   "vault.sectionDeleteConfirm": "Eliminare questa sezione e i suoi libri da questo dispositivo?",
   "vault.makeMain": "Imposta come principale",
@@ -505,8 +520,7 @@ export const it = {
   "vault.createDesc":
     "Servirà per nascondere i libri e per ritrovarli. Si riceverà anche una chiave di recupero da conservare.",
   "vault.createHide": "Crea e nascondi",
-  "vault.unlockHint":
-    "Inserire la password, se già attiva, oppure crearne una nuova nascondendo il primo libro.",
+  "vault.unlockHint": "Inserire la password oppure crearne una nuova.",
   "rs.spread": "Vista a due pagine",
   "rs.spreadDesc": "In modalità landscape o su computer",
   "reader.zoomIn": "Ingrandisci",
@@ -756,4 +770,5 @@ export const it = {
   "vault.bioAndroid": "lo sblocco biometrico (impronta o volto)",
   "vault.bioUnavailableAndroid":
     "Lo sblocco biometrico (impronta o volto) non è disponibile su questo dispositivo: va prima configurato nelle impostazioni di Android.",
+  "vault.guide": "Guida dei libri nascosti",
 } as const;

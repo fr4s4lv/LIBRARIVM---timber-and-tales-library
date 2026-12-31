@@ -372,7 +372,8 @@ export const ro: Record<string, string> = {
   "vault.emptyHint": "Pentru a ascunde o carte, ține-o apăsată în bibliotecă și alege „Ascunde”.",
   "vault.enter": "Intră",
   "vault.faceIdReason": "Deschide cărțile ascunse",
-  "vault.forgot": "Ai uitat parola? Folosește cheia de recuperare",
+  "vault.forgot":
+    "Ați uitat parola? Dacă există o secțiune ascunsă și aveți cheia de recuperare, introduceți-o acum",
   "vault.hidden": "„{title}” este ascunsă",
   "vault.hide": "Ascunde",
   "vault.hideFailed": "Nu a reușit",
@@ -392,7 +393,21 @@ export const ro: Record<string, string> = {
   "vault.reset": "Resetează cărțile ascunse",
   "vault.resetConfirm": "Resetează",
   "vault.resetDesc":
-    "Eventualele cărți ascunse și parola lor vor fi șterse definitiv. Nu se poate anula.",
+    "Eventualele cărți ascunse de pe acest dispozitiv și parola lor vor fi șterse după 7 zile. Până atunci rămân intacte; intrarea în secțiune cu parola corectă anulează resetarea. Copiile din dosarul partajat și de pe celelalte dispozitive nu sunt afectate. Pentru a continua se va cere deblocarea dispozitivului.",
+  "vault.resetPendingTitle": "Resetare programată",
+  "vault.resetPendingDesc":
+    "Eventualele cărți ascunse de pe acest dispozitiv vor fi șterse pe {date}. Intrarea în secțiune cu parola corectă anulează resetarea.",
+  "vault.resetScheduled": "Resetare programată pentru {date}",
+  "vault.resetCancel": "Anulare resetare",
+  "vault.resetCancelled": "Resetarea cărților ascunse a fost anulată",
+  "vault.resetOwnerReason": "Confirmați identitatea pentru a reseta cărțile ascunse",
+  "vault.resetOwnerFailed": "Identitate neconfirmată: resetarea nu a fost efectuată",
+  "vault.confirmNewDesc":
+    "Pentru a crea o secțiune nouă cu această parolă, introduceți-o din nou. Dacă a fost tastată greșit, anulați.",
+  "vault.createConfirm": "Creare",
+  "vault.recoveryWrong": "Cheie de recuperare greșită sau inexistentă",
+  "vault.hideNotice":
+    "Dacă nu a fost creată încă, creați acum parola din Opțiuni → Cărți ascunse, înainte să o facă altcineva.",
   "vault.resetDone": "Gata",
   "vault.resetTitle": "Resetezi cărțile ascunse?",
   "vault.save": "Salvează",
@@ -484,7 +499,7 @@ export const ro: Record<string, string> = {
   "vault.sectionLinkDesc":
     "Scrie parola acestei secțiuni ca s-o conectezi: de atunci o gestionezi de aici.",
   "vault.sectionLinked": "Secțiune conectată",
-  "vault.sectionWrong": "Parolă greșită",
+  "vault.sectionWrong": "Parolă greșită sau inexistentă",
   "vault.sectionDelete": "Șterge secțiunea",
   "vault.sectionDeleteConfirm": "Ștergi această secțiune și cărțile ei de pe acest dispozitiv?",
   "vault.makeMain": "Setează ca principală",
@@ -499,8 +514,7 @@ export const ro: Record<string, string> = {
   "vault.createDesc":
     "Îți va servi ca să ascunzi cărțile și să le regăsești. Vei primi și o cheie de recuperare de păstrat.",
   "vault.createHide": "Creează și ascunde",
-  "vault.unlockHint":
-    "Introduceți parola, dacă există deja, sau creați una nouă ascunzând prima carte.",
+  "vault.unlockHint": "Introduceți parola sau creați una nouă.",
   "rs.spread": "Vizualizare pe două pagini",
   "rs.spreadDesc": "Pe orizontală sau pe computer",
   "reader.zoomIn": "Mărește",
@@ -746,4 +760,5 @@ export const ro: Record<string, string> = {
   "vault.bioAndroid": "deblocarea biometrică (amprentă sau chip)",
   "vault.bioUnavailableAndroid":
     "Deblocarea biometrică (amprentă sau chip) nu este disponibilă pe acest dispozitiv: configurați-o mai întâi în setările Android.",
+  "vault.guide": "Ghidul cărților ascunse",
 };

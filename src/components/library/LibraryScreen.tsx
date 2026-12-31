@@ -6,6 +6,7 @@ import {
   ArrowUpToLine,
   BookHeart,
   BookPlus,
+  CircleHelp,
   CloudDownload,
   CloudOff,
   Eye,
@@ -722,6 +723,15 @@ export function LibraryScreen() {
                         <ShieldCheck className="size-4" />
                       </button>
                     ) : null}
+                    <button
+                      type="button"
+                      className="toolbar-btn"
+                      onClick={() => showVaultDialog({ kind: "guide" })}
+                      aria-label={t("vault.guide")}
+                      title={t("vault.guide")}
+                    >
+                      <CircleHelp className="size-4" />
+                    </button>
                   </div>
                 </div>
               ) : (

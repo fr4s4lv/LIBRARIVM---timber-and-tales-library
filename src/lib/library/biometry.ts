@@ -8,7 +8,11 @@ interface BiometryPlugin {
   save(o: { secret: string }): Promise<void>;
   unlock(o: { reason: string }): Promise<{ secret: string }>;
   remove(): Promise<void>;
+  owner(o: { reason: string }): Promise<{ result: OwnerResult }>;
 }
+
+/** "ok": the owner confirmed; "failed": cancelled or wrong; "none": the device has no lock to ask */
+export type OwnerResult = "ok" | "failed" | "none";
 
 const native = Capacitor.isNativePlatform()
   ? registerPlugin<BiometryPlugin>("VaultBiometry")
@@ -37,6 +41,18 @@ export const biometry = {
       return native ? (await native.unlock({ reason })).secret : null;
     } catch {
       return null;
+    }
+  },
+  /** The owner of the device (code, Face ID, fingerprint; Mac password, Windows Hello). */
+  async owner(reason: string): Promise<OwnerResult> {
+    const desktop = (
+      window as unknown as { librariumDesktop?: { owner?: (r: string) => Promise<OwnerResult> } }
+    ).librariumDesktop;
+    try {
+      if (desktop?.owner) return await desktop.owner(reason);
+      return native ? (await native.owner({ reason })).result : "none";
+    } catch {
+      return "failed";
     }
   },
   async remove(): Promise<void> {

@@ -376,7 +376,8 @@ export const nl: Record<string, string> = {
     "Om een boek te verbergen, houd het ingedrukt in de bibliotheek en kies ‘Verberg’.",
   "vault.enter": "Openen",
   "vault.faceIdReason": "Verborgen boeken openen",
-  "vault.forgot": "Wachtwoord vergeten? Gebruik de herstelsleutel",
+  "vault.forgot":
+    "Wachtwoord vergeten? Als er een verborgen sectie bestaat en je de herstelsleutel hebt, voer die nu in",
   "vault.hidden": "‘{title}’ is verborgen",
   "vault.hide": "Verberg",
   "vault.hideFailed": "Dat is niet gelukt",
@@ -396,7 +397,21 @@ export const nl: Record<string, string> = {
   "vault.reset": "Verborgen boeken wissen",
   "vault.resetConfirm": "Wissen",
   "vault.resetDesc":
-    "Eventuele verborgen boeken en hun wachtwoord worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt.",
+    "Eventuele verborgen boeken op dit apparaat en hun wachtwoord worden na 7 dagen verwijderd. Tot dan blijven ze intact; de sectie openen met het juiste wachtwoord annuleert het resetten. De kopieën in de gedeelde map en op andere apparaten blijven ongemoeid. Om door te gaan moet het apparaat worden ontgrendeld.",
+  "vault.resetPendingTitle": "Resetten gepland",
+  "vault.resetPendingDesc":
+    "Eventuele verborgen boeken op dit apparaat worden op {date} verwijderd. De sectie openen met het juiste wachtwoord annuleert het resetten.",
+  "vault.resetScheduled": "Resetten gepland op {date}",
+  "vault.resetCancel": "Resetten annuleren",
+  "vault.resetCancelled": "Resetten van verborgen boeken geannuleerd",
+  "vault.resetOwnerReason": "Identiteit bevestigen om de verborgen boeken te resetten",
+  "vault.resetOwnerFailed": "Identiteit niet bevestigd: niet gereset",
+  "vault.confirmNewDesc":
+    "Voer dit wachtwoord opnieuw in om er een nieuwe sectie mee te maken. Als het verkeerd is getypt, annuleer.",
+  "vault.createConfirm": "Aanmaken",
+  "vault.recoveryWrong": "Onjuiste of niet-bestaande herstelsleutel",
+  "vault.hideNotice":
+    "Als het nog niet is aangemaakt, maak het wachtwoord nu aan via Opties → Verborgen boeken, voordat iemand anders dat doet.",
   "vault.resetDone": "Klaar",
   "vault.resetTitle": "Verborgen boeken wissen?",
   "vault.save": "Bewaar",
@@ -488,7 +503,7 @@ export const nl: Record<string, string> = {
   "vault.sectionLinkDesc":
     "Typ het wachtwoord van deze sectie om haar te koppelen: daarna beheer je haar hier.",
   "vault.sectionLinked": "Sectie gekoppeld",
-  "vault.sectionWrong": "Onjuist wachtwoord",
+  "vault.sectionWrong": "Onjuist of niet-bestaand wachtwoord",
   "vault.sectionDelete": "Sectie verwijderen",
   "vault.sectionDeleteConfirm": "Deze sectie en haar boeken van dit apparaat verwijderen?",
   "vault.makeMain": "Als hoofdsectie instellen",
@@ -504,8 +519,7 @@ export const nl: Record<string, string> = {
   "vault.createDesc":
     "Hiermee verberg je boeken en vind je ze terug. Je krijgt ook een herstelsleutel om te bewaren.",
   "vault.createHide": "Maken en verbergen",
-  "vault.unlockHint":
-    "Wachtwoord invoeren als het al bestaat, of een nieuw maken door het eerste boek te verbergen.",
+  "vault.unlockHint": "Voer het wachtwoord in of maak een nieuw aan.",
   "rs.spread": "Weergave met twee pagina's",
   "rs.spreadDesc": "In liggende stand of op de computer",
   "reader.zoomIn": "Inzoomen",
@@ -754,4 +768,5 @@ export const nl: Record<string, string> = {
   "vault.bioAndroid": "biometrisch ontgrendelen (vingerafdruk of gezicht)",
   "vault.bioUnavailableAndroid":
     "Biometrisch ontgrendelen (vingerafdruk of gezicht) is niet beschikbaar op dit apparaat: eerst instellen in de Android-instellingen.",
+  "vault.guide": "Handleiding verborgen boeken",
 };

@@ -1,5 +1,6 @@
 package com.timberandtales.librarium;
 
+import android.app.KeyguardManager;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.security.keystore.KeyGenParameterSpec;
@@ -179,6 +180,52 @@ public class VaultBiometryPlugin extends Plugin {
                 .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG)
                 .build();
             prompt.authenticate(info, new BiometricPrompt.CryptoObject(rsa));
+        });
+    }
+
+    /**
+     * The owner of the phone: fingerprint, face, or the code/pattern of the lock screen.
+     * result: "ok", "failed" (cancelled or wrong), "none" (the phone has no lock).
+     */
+    @PluginMethod
+    public void owner(PluginCall call) {
+        String reason = call.getString("reason", "Librarium");
+        KeyguardManager km = (KeyguardManager) getContext().getSystemService(Context.KEYGUARD_SERVICE);
+        if (km == null || !km.isDeviceSecure()) {
+            JSObject r = new JSObject();
+            r.put("result", "none");
+            call.resolve(r);
+            return;
+        }
+        final FragmentActivity activity = getActivity();
+        activity.runOnUiThread(() -> {
+            BiometricPrompt prompt = new BiometricPrompt(
+                activity,
+                ContextCompat.getMainExecutor(activity),
+                new BiometricPrompt.AuthenticationCallback() {
+                    @Override
+                    public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
+                        JSObject r = new JSObject();
+                        r.put("result", "ok");
+                        call.resolve(r);
+                    }
+
+                    @Override
+                    public void onAuthenticationError(int code, @NonNull CharSequence message) {
+                        JSObject r = new JSObject();
+                        r.put("result", "failed");
+                        call.resolve(r);
+                    }
+                }
+            );
+            BiometricPrompt.PromptInfo info = new BiometricPrompt.PromptInfo.Builder()
+                .setTitle("Librarium")
+                .setSubtitle(reason)
+                .setAllowedAuthenticators(
+                    BiometricManager.Authenticators.BIOMETRIC_WEAK | BiometricManager.Authenticators.DEVICE_CREDENTIAL
+                )
+                .build();
+            prompt.authenticate(info);
         });
     }
 

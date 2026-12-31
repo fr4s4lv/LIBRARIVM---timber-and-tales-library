@@ -380,7 +380,8 @@ export const fr: Record<string, string> = {
     "Pour masquer un livre, maintenez-le appuyé dans la bibliothèque et choisissez « Masquer ».",
   "vault.enter": "Entrer",
   "vault.faceIdReason": "Ouvrir les livres masqués",
-  "vault.forgot": "Mot de passe oublié ? Utilisez la clé de récupération",
+  "vault.forgot":
+    "Mot de passe oublié ? S'il existe une section masquée et que l'on dispose de la clé de récupération, la saisir maintenant",
   "vault.hidden": "« {title} » est masqué",
   "vault.hide": "Masquer",
   "vault.hideFailed": "L'opération a échoué",
@@ -401,7 +402,21 @@ export const fr: Record<string, string> = {
   "vault.reset": "Réinitialiser les livres masqués",
   "vault.resetConfirm": "Réinitialiser",
   "vault.resetDesc":
-    "Les éventuels livres masqués et leur mot de passe seront supprimés définitivement. C'est irréversible.",
+    "Les éventuels livres masqués de cet appareil et leur mot de passe seront supprimés au bout de 7 jours. D'ici là, ils restent intacts ; entrer dans la section avec le bon mot de passe annule la réinitialisation. Les copies du dossier partagé et des autres appareils ne sont pas concernées. Le déverrouillage de l'appareil sera demandé pour continuer.",
+  "vault.resetPendingTitle": "Réinitialisation programmée",
+  "vault.resetPendingDesc":
+    "Les éventuels livres masqués de cet appareil seront supprimés le {date}. Entrer dans la section avec le bon mot de passe annule la réinitialisation.",
+  "vault.resetScheduled": "Réinitialisation programmée pour le {date}",
+  "vault.resetCancel": "Annuler la réinitialisation",
+  "vault.resetCancelled": "Réinitialisation des livres masqués annulée",
+  "vault.resetOwnerReason": "Confirmer l'identité pour réinitialiser les livres masqués",
+  "vault.resetOwnerFailed": "Identité non confirmée : réinitialisation non effectuée",
+  "vault.confirmNewDesc":
+    "Pour créer une nouvelle section avec ce mot de passe, le saisir à nouveau. S'il a été mal tapé, annuler.",
+  "vault.createConfirm": "Créer",
+  "vault.recoveryWrong": "Clé de récupération erronée ou inexistante",
+  "vault.hideNotice":
+    "S'il n'a pas encore été créé, créer dès maintenant le mot de passe depuis Options → Livres masqués, avant que quelqu'un d'autre ne le fasse.",
   "vault.resetDone": "Terminé",
   "vault.resetTitle": "Réinitialiser les livres masqués ?",
   "vault.save": "Enregistrer",
@@ -495,7 +510,7 @@ export const fr: Record<string, string> = {
   "vault.sectionLinkDesc":
     "Saisissez le mot de passe de cette section pour la lier : vous la gérerez ensuite d'ici.",
   "vault.sectionLinked": "Section liée",
-  "vault.sectionWrong": "Mot de passe incorrect",
+  "vault.sectionWrong": "Mot de passe incorrect ou inexistant",
   "vault.sectionDelete": "Supprimer la section",
   "vault.sectionDeleteConfirm": "Supprimer cette section et ses livres de cet appareil ?",
   "vault.makeMain": "Définir comme principale",
@@ -510,8 +525,7 @@ export const fr: Record<string, string> = {
   "vault.createDesc":
     "Il servira à masquer les livres et à les retrouver. Vous recevrez aussi une clé de récupération à conserver.",
   "vault.createHide": "Créer et masquer",
-  "vault.unlockHint":
-    "Saisir le mot de passe, s'il existe déjà, ou en créer un nouveau en masquant le premier livre.",
+  "vault.unlockHint": "Saisir le mot de passe ou en créer un nouveau.",
   "rs.spread": "Vue sur deux pages",
   "rs.spreadDesc": "En mode paysage ou sur ordinateur",
   "reader.zoomIn": "Agrandir",
@@ -762,4 +776,5 @@ export const fr: Record<string, string> = {
   "vault.bioAndroid": "le déverrouillage biométrique (empreinte ou visage)",
   "vault.bioUnavailableAndroid":
     "Le déverrouillage biométrique (empreinte ou visage) n'est pas disponible sur cet appareil : le configurer d'abord dans les réglages d'Android.",
+  "vault.guide": "Guide des livres cachés",
 };

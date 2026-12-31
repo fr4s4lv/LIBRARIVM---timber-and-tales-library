@@ -368,7 +368,8 @@ export const sv: Record<string, string> = {
   "vault.emptyHint": "För att dölja en bok, håll den intryckt i biblioteket och välj ”Dölj”.",
   "vault.enter": "Öppna",
   "vault.faceIdReason": "Öppna de dolda böckerna",
-  "vault.forgot": "Glömt lösenordet? Använd återställningsnyckeln",
+  "vault.forgot":
+    "Glömt lösenordet? Om det finns ett dolt avsnitt och du har återställningsnyckeln, ange den nu",
   "vault.hidden": "”{title}” är dold",
   "vault.hide": "Dölj",
   "vault.hideFailed": "Det gick inte",
@@ -388,7 +389,21 @@ export const sv: Record<string, string> = {
   "vault.reset": "Nollställ dolda böcker",
   "vault.resetConfirm": "Nollställ",
   "vault.resetDesc":
-    "Eventuella dolda böcker och deras lösenord raderas för gott. Det går inte att ångra.",
+    "Eventuella dolda böcker på den här enheten och deras lösenord raderas efter 7 dagar. Fram till dess förblir de orörda; att öppna avsnittet med rätt lösenord avbryter återställningen. Kopiorna i den delade mappen och på andra enheter påverkas inte. Enheten måste låsas upp för att fortsätta.",
+  "vault.resetPendingTitle": "Återställning planerad",
+  "vault.resetPendingDesc":
+    "Eventuella dolda böcker på den här enheten raderas den {date}. Att öppna avsnittet med rätt lösenord avbryter återställningen.",
+  "vault.resetScheduled": "Återställning planerad till den {date}",
+  "vault.resetCancel": "Avbryt återställningen",
+  "vault.resetCancelled": "Återställningen av dolda böcker avbröts",
+  "vault.resetOwnerReason": "Bekräfta din identitet för att återställa de dolda böckerna",
+  "vault.resetOwnerFailed": "Identiteten bekräftades inte: ingen återställning",
+  "vault.confirmNewDesc":
+    "Ange lösenordet igen för att skapa ett nytt avsnitt med det. Om det skrevs fel, avbryt.",
+  "vault.createConfirm": "Skapa",
+  "vault.recoveryWrong": "Fel eller obefintlig återställningsnyckel",
+  "vault.hideNotice":
+    "Om det inte har skapats än, skapa lösenordet nu under Alternativ → Dolda böcker, innan någon annan gör det.",
   "vault.resetDone": "Klart",
   "vault.resetTitle": "Nollställa de dolda böckerna?",
   "vault.save": "Spara",
@@ -478,7 +493,7 @@ export const sv: Record<string, string> = {
   "vault.sectionLinkDesc":
     "Skriv lösenordet till den här delen för att länka den: därefter hanterar du den härifrån.",
   "vault.sectionLinked": "Delen länkad",
-  "vault.sectionWrong": "Fel lösenord",
+  "vault.sectionWrong": "Fel eller obefintligt lösenord",
   "vault.sectionDelete": "Radera del",
   "vault.sectionDeleteConfirm": "Radera den här delen och dess böcker från enheten?",
   "vault.makeMain": "Ange som huvudavsnitt",
@@ -493,8 +508,7 @@ export const sv: Record<string, string> = {
   "vault.createDesc":
     "Med det döljer du böcker och hittar dem igen. Du får också en återställningsnyckel att spara.",
   "vault.createHide": "Skapa och dölj",
-  "vault.unlockHint":
-    "Ange lösenordet om det redan finns, eller skapa ett nytt genom att dölja den första boken.",
+  "vault.unlockHint": "Ange lösenordet eller skapa ett nytt.",
   "rs.spread": "Tvåsidesvy",
   "rs.spreadDesc": "I liggande läge eller på dator",
   "reader.zoomIn": "Zooma in",
@@ -742,4 +756,5 @@ export const sv: Record<string, string> = {
   "vault.bioAndroid": "biometrisk upplåsning (fingeravtryck eller ansikte)",
   "vault.bioUnavailableAndroid":
     "Biometrisk upplåsning (fingeravtryck eller ansikte) är inte tillgänglig på den här enheten: ställ in den först i Androids inställningar.",
+  "vault.guide": "Guide till dolda böcker",
 };

@@ -196,6 +196,8 @@ export const sv: Record<string, string> = {
   "cat.style.moderno.d": "Rena linjer och enfärgade toner",
   "cat.variant.ionico": "Joniskt",
   "cat.variant.ionico.d": "Arkitrav, fris och tandsnitt",
+  "cat.variant.dorico": "Doriskt",
+  "cat.variant.dorico.d": "Bredare kolonner, platta kannelurer och enkla kapitäl",
   "cat.variant.dorato": "Förgylld",
   "cat.variant.dorato.d": "Vridna kolonner och förgyllda snirklar",
   "cat.variant.rinascimentale": "Renässans",

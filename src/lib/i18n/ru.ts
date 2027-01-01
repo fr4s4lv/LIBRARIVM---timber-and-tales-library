@@ -200,6 +200,8 @@ export const ru: Record<string, string> = {
   "cat.style.moderno.d": "Чистые линии и однотонные цвета",
   "cat.variant.ionico": "Ионический",
   "cat.variant.ionico.d": "Архитрав, фриз и зубчатый карниз",
+  "cat.variant.dorico": "Дорический",
+  "cat.variant.dorico.d": "Более широкие колонны, плоские каннелюры и простые капители",
   "cat.variant.dorato": "Золочёный",
   "cat.variant.dorato.d": "Витые колонны и золочёные завитки",
   "cat.variant.rinascimentale": "Ренессанс",

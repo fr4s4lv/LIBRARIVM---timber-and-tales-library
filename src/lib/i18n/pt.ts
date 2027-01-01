@@ -197,6 +197,8 @@ export const pt: Record<string, string> = {
   "cat.style.moderno.d": "Linhas limpas e cores lisas",
   "cat.variant.ionico": "Jónico",
   "cat.variant.ionico.d": "Arquitrave, friso e cornija de dentículos",
+  "cat.variant.dorico": "Dórico",
+  "cat.variant.dorico.d": "Colunas mais largas, caneluras planas e capitéis simples",
   "cat.variant.dorato": "Dourado",
   "cat.variant.dorato.d": "Colunas torsas e enrolamentos dourados",
   "cat.variant.rinascimentale": "Renascentista",

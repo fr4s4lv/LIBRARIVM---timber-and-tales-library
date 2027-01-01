@@ -198,6 +198,8 @@ export const ro: Record<string, string> = {
   "cat.style.moderno.d": "Linii curate și culori uniforme",
   "cat.variant.ionico": "Ionic",
   "cat.variant.ionico.d": "Arhitravă, friză și cornișă cu dinți",
+  "cat.variant.dorico": "Doric",
+  "cat.variant.dorico.d": "Coloane mai late, caneluri plate și capiteluri simple",
   "cat.variant.dorato": "Aurit",
   "cat.variant.dorato.d": "Coloane răsucite și volute aurite",
   "cat.variant.rinascimentale": "Renascentist",

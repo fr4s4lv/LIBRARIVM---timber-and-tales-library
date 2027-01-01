@@ -11,6 +11,7 @@ import type { Finish, ShelfStyle, Variant } from "@/lib/bookcase/catalog";
 import { finishCssVars } from "@/lib/bookcase/catalog";
 import { GothicArcade, traceryKind } from "./GothicTracery";
 import { IonicCapital } from "./IonicCapital";
+import { DoricCapital } from "./DoricCapital";
 import { Inscription } from "./Inscription";
 import {
   AntiqueExtraCrown,
@@ -77,12 +78,24 @@ function ClassicCrown({ variant, title }: { variant: Variant; title: string }) {
   );
 }
 
-function ClassicColumn({ texture, gilded = false }: { texture?: string | undefined; gilded?: boolean }) {
+function ClassicColumn({
+  texture,
+  gilded = false,
+  doric = false,
+}: {
+  texture?: string | undefined;
+  gilded?: boolean;
+  doric?: boolean;
+}) {
   return (
     <div className="col">
-      <IonicCapital texture={texture} gilded={gilded} />
+      {doric ? (
+        <DoricCapital texture={texture} />
+      ) : (
+        <IonicCapital texture={texture} gilded={gilded} />
+      )}
       <div className="col-ring -mt-[2px] h-[4px] w-[84%] sm:h-[6px]" />
-      <div className="col-classic-shaft" />
+      <div className={doric ? "col-classic-shaft col-doric-shaft" : "col-classic-shaft"} />
       <div className="col-ring h-[5px] w-[86%] sm:h-[8px]" />
       <div className="col-block h-[3px] w-[78%] sm:h-[4px]" />
       <div className="col-ring h-[7px] w-full sm:h-[11px]" />
@@ -156,6 +169,7 @@ function AntiqueBase() {
 /** the variants drawn as classical orders (once the "Classico" style) */
 const CLASSICAL = new Set([
   "ionico",
+  "dorico",
   "ionico-dorato",
   "corinzio",
   "barocco",
@@ -601,8 +615,20 @@ export const Bookcase = forwardRef<HTMLDivElement, Props>(function Bookcase(
     base = <ClassicBase />;
   } else if (classical) {
     crown = <ClassicCrown variant={variant} title={title} />;
-    left = <ClassicColumn texture={finish.texV} gilded={variant.id === "ionico-dorato"} />;
-    right = <ClassicColumn texture={finish.texV} gilded={variant.id === "ionico-dorato"} />;
+    left = (
+      <ClassicColumn
+        texture={finish.texV}
+        gilded={variant.id === "ionico-dorato"}
+        doric={variant.id === "dorico"}
+      />
+    );
+    right = (
+      <ClassicColumn
+        texture={finish.texV}
+        gilded={variant.id === "ionico-dorato"}
+        doric={variant.id === "dorico"}
+      />
+    );
     base = <ClassicBase />;
   } else if (style === "antico" && isAntiqueExtra(variant.id)) {
     crown = <AntiqueExtraCrown kind={variant.id} title={title} />;

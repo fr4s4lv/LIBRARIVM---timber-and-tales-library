@@ -199,6 +199,8 @@ export const nl: Record<string, string> = {
   "cat.style.moderno.d": "Strakke lijnen en effen kleuren",
   "cat.variant.ionico": "Ionisch",
   "cat.variant.ionico.d": "Architraaf, fries en tandlijst",
+  "cat.variant.dorico": "Dorisch",
+  "cat.variant.dorico.d": "Bredere zuilen, platte cannelures en eenvoudige kapitelen",
   "cat.variant.dorato": "Verguld",
   "cat.variant.dorato.d": "Gedraaide zuilen en vergulde krullen",
   "cat.variant.rinascimentale": "Renaissance",

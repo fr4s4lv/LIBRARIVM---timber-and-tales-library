@@ -212,6 +212,15 @@
     --tex: 380px;
   }
 }
+/* Dorico: stesso ordine dello Ionico, ma fusto e spallette un po' più larghi. */
+.bookcase[data-variant="dorico"] {
+  --col-w: 36px;
+}
+@media (min-width: 640px) {
+  .bookcase[data-variant="dorico"] {
+    --col-w: 68px;
+  }
+}
 .bookcase[data-gilt="true"] {
   --trim: var(--gilt-deep);
   --trim-light: var(--gilt);
@@ -5002,6 +5011,34 @@ html.reorder-dragging * {
       oklch(1 0 0 / 0.06) calc(var(--flute) * 0.58),
       oklch(0.05 0.02 50 / 0.3) calc(var(--flute) * 0.86),
       oklch(0.05 0.02 50 / 0.58) var(--flute)
+    ),
+    var(--wood-v);
+}
+/* Cannelure doriche poco profonde: il fondo resta piatto, senza il rilievo tondeggiante
+   dello Ionico; la luce sui bordi conserva la lettura della scanalatura nel legno. */
+.bookcase[data-style="antico"] .col-doric-shaft {
+  --flute: calc(var(--col-w) * 0.84 / 8);
+  width: 84%;
+  background-image:
+    linear-gradient(
+      90deg,
+      oklch(0.05 0.02 50 / 0.64),
+      oklch(0.05 0.02 50 / 0.12) 18%,
+      oklch(1 0 0 / 0.2) 43%,
+      oklch(1 0 0 / 0.06) 58%,
+      oklch(0.05 0.02 50 / 0.26) 82%,
+      oklch(0.05 0.02 50 / 0.68)
+    ),
+    repeating-linear-gradient(
+      90deg,
+      oklch(0.05 0.02 50 / 0.48) 0,
+      oklch(0.05 0.02 50 / 0.34) calc(var(--flute) * 0.09),
+      oklch(0.05 0.02 50 / 0.22) calc(var(--flute) * 0.15),
+      oklch(0.05 0.02 50 / 0.22) calc(var(--flute) * 0.63),
+      oklch(1 0 0 / 0.16) calc(var(--flute) * 0.69),
+      oklch(1 0 0 / 0.08) calc(var(--flute) * 0.77),
+      oklch(0.05 0.02 50 / 0.3) calc(var(--flute) * 0.86),
+      oklch(0.05 0.02 50 / 0.48) var(--flute)
     ),
     var(--wood-v);
 }

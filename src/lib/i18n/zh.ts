@@ -189,6 +189,8 @@ export const zh: Record<string, string> = {
   "cat.style.moderno.d": "线条简洁，纯色",
   "cat.variant.ionico": "爱奥尼式",
   "cat.variant.ionico.d": "楣梁、饰带和齿状檐口",
+  "cat.variant.dorico": "多立克式",
+  "cat.variant.dorico.d": "更宽的立柱、平直凹槽和简洁柱头",
   "cat.variant.dorato": "鎏金",
   "cat.variant.dorato.d": "螺旋柱和鎏金卷草",
   "cat.variant.rinascimentale": "文艺复兴式",

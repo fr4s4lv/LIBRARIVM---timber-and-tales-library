@@ -199,6 +199,8 @@ export const it = {
   "cat.style.moderno.d": "Linee pulite e tinte unite",
   "cat.variant.ionico": "Ionico",
   "cat.variant.ionico.d": "Architrave, fregio e cornice a dentelli",
+  "cat.variant.dorico": "Dorico",
+  "cat.variant.dorico.d": "Colonne più larghe, scanalature piatte e capitelli semplici",
   "cat.variant.dorato": "Dorato",
   "cat.variant.dorato.d": "Colonne tortili e girali dorati",
   "cat.variant.rinascimentale": "Rinascimentale",

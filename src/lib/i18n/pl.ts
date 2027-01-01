@@ -201,6 +201,8 @@ export const pl: Record<string, string> = {
   "cat.style.moderno.d": "Czyste linie i jednolite barwy",
   "cat.variant.ionico": "Joński",
   "cat.variant.ionico.d": "Architraw, fryz i gzyms z zębnikami",
+  "cat.variant.dorico": "Dorycki",
+  "cat.variant.dorico.d": "Szersze kolumny, płaskie kanelury i proste kapitele",
   "cat.variant.dorato": "Złocony",
   "cat.variant.dorato.d": "Kolumny skręcane i złocone woluty",
   "cat.variant.rinascimentale": "Renesansowy",

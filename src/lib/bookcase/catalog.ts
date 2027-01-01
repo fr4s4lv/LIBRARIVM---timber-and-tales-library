@@ -279,6 +279,11 @@ export const STYLES: StyleDef[] = [
     variants: [
       { id: "ionico", label: "Ionico", description: "Architrave, fregio e cornice a dentelli" },
       {
+        id: "dorico",
+        label: "Dorico",
+        description: "Colonne più larghe, scanalature piatte e capitelli semplici",
+      },
+      {
         id: "ionico-dorato",
         label: "Ionico dorato",
         description: "Volute e modanature in foglia d'oro",

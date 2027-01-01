@@ -200,6 +200,8 @@ export const el: Record<string, string> = {
   "cat.style.moderno.d": "Καθαρές γραμμές και ενιαία χρώματα",
   "cat.variant.ionico": "Ιωνικό",
   "cat.variant.ionico.d": "Επιστύλιο, ζωφόρος και γείσο με οδοντωτό κόσμημα",
+  "cat.variant.dorico": "Δωρικό",
+  "cat.variant.dorico.d": "Φαρδύτερες κολώνες, επίπεδες αυλακώσεις και απλά κιονόκρανα",
   "cat.variant.dorato": "Επίχρυσο",
   "cat.variant.dorato.d": "Συστρεφόμενες κολώνες και επίχρυσες έλικες",
   "cat.variant.rinascimentale": "Αναγεννησιακό",

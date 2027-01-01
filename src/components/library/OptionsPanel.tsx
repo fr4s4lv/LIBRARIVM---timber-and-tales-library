@@ -200,10 +200,25 @@ export function OptionsPanel({ open, onOpenChange, onOpenStyle, onOpenInfo }: Pr
       >
         <SheetHeader className="border-b px-5 pb-4 pt-[calc(env(safe-area-inset-top)+1.25rem)] text-left">
           <SheetTitle className="pr-10 font-display text-2xl">{t("opt.title")}</SheetTitle>
-          <SheetDescription>{t("opt.subtitle")}</SheetDescription>
+          <SheetDescription className="sr-only">{t("opt.subtitle")}</SheetDescription>
         </SheetHeader>
 
         <div className="space-y-7 px-5 pt-5 pb-[calc(env(safe-area-inset-bottom)+1.25rem)]">
+          <section>
+            <SectionTitle>{t("about.title")}</SectionTitle>
+            <button
+              type="button"
+              onClick={onOpenInfo}
+              className="flex w-full items-center gap-3 rounded-lg border px-3 py-3 text-left transition hover:bg-muted"
+            >
+              <Info className="size-4 flex-none text-muted-foreground" />
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold">{t("about.title")}</span>
+                <span className="block text-xs text-muted-foreground">{t("about.entryHint")}</span>
+              </span>
+              <ChevronRight className="size-4 flex-none text-muted-foreground" />
+            </button>
+          </section>
           <section>
             <SectionTitle>{t("opt.style")}</SectionTitle>
             <button
@@ -366,22 +381,6 @@ export function OptionsPanel({ open, onOpenChange, onOpenStyle, onOpenInfo }: Pr
             >
               <Trash2 className="size-4 flex-none" />
               <span>{t("vault.reset")}</span>
-            </button>
-          </section>
-
-          <section>
-            <SectionTitle>{t("about.title")}</SectionTitle>
-            <button
-              type="button"
-              onClick={onOpenInfo}
-              className="flex w-full items-center gap-3 rounded-lg border px-3 py-3 text-left transition hover:bg-muted"
-            >
-              <Info className="size-4 flex-none text-muted-foreground" />
-              <span className="min-w-0 flex-1">
-                <span className="block font-semibold">{t("about.title")}</span>
-                <span className="block text-xs text-muted-foreground">{t("about.entryHint")}</span>
-              </span>
-              <ChevronRight className="size-4 flex-none text-muted-foreground" />
             </button>
           </section>
         </div>

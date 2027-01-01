@@ -1,7 +1,9 @@
 // The guides (of the app and of the hidden books): sections that open one at a time, with
 // bullets, sub-points, numbered steps and **bold** words.
 import { Fragment, useState, type ReactNode } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Instagram, Mail } from "lucide-react";
+import { CONTACT_EMAIL, INSTAGRAM_URL, INSTAGRAM_USER } from "@/lib/app-info";
+import { useT } from "@/lib/i18n";
 import type { GuideItem, GuideSection } from "@/lib/guide-content";
 import { cn } from "@/lib/utils";
 
@@ -13,11 +15,39 @@ function rich(s: string): ReactNode {
   );
 }
 
+/** the developer's email and Instagram: the same links as in the Information panel */
+function Contacts() {
+  const { t } = useT();
+  const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t("about.mailSubject"))}`;
+  const row = "flex items-center gap-3 rounded-lg border px-3 py-2.5 transition hover:bg-muted";
+  return (
+    <div className="space-y-2 pl-5">
+      <a href={mailto} className={row}>
+        <Mail className="size-4 flex-none text-muted-foreground" />
+        <span className="min-w-0 flex-1">
+          <span className="block font-semibold">Email</span>
+          <span className="block text-xs text-muted-foreground">{CONTACT_EMAIL}</span>
+        </span>
+      </a>
+      <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={row}>
+        <Instagram className="size-4 flex-none text-muted-foreground" />
+        <span className="min-w-0 flex-1">
+          <span className="block font-semibold">Instagram</span>
+          <span className="block text-xs text-muted-foreground">@{INSTAGRAM_USER}</span>
+        </span>
+      </a>
+    </div>
+  );
+}
+
 function Items({ items, ordered }: { items: GuideItem[]; ordered?: boolean | undefined }) {
-  // consecutive points form one list; a paragraph stands on its own
-  const groups: Array<{ list: Extract<GuideItem, { text: string }>[] } | { p: string }> = [];
+  // consecutive points form one list; a paragraph (or the contacts) stands on its own
+  const groups: Array<
+    { list: Extract<GuideItem, { text: string }>[] } | { p: string } | { contacts: true }
+  > = [];
   for (const it of items) {
-    if ("p" in it) groups.push({ p: it.p });
+    if ("contacts" in it) groups.push(it);
+    else if ("p" in it) groups.push({ p: it.p });
     else {
       const last = groups[groups.length - 1];
       if (last && "list" in last) last.list.push(it);
@@ -28,7 +58,9 @@ function Items({ items, ordered }: { items: GuideItem[]; ordered?: boolean | und
   return (
     <>
       {groups.map((g, gi) =>
-        "p" in g ? (
+        "contacts" in g ? (
+          <Contacts key={gi} />
+        ) : "p" in g ? (
           <p key={gi}>{rich(g.p)}</p>
         ) : (
           <List key={gi} className={cn("space-y-1.5 pl-5", ordered ? "list-decimal" : "list-disc")}>

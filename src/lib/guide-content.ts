@@ -4,7 +4,11 @@
 import type { Lang } from "@/lib/i18n";
 
 /** a point of the guide: a bullet (with sub-points, numbered if `ordered`) or a paragraph */
-export type GuideItem = { text: string; sub?: string[]; ordered?: boolean } | { p: string };
+export type GuideItem =
+  | { text: string; sub?: string[]; ordered?: boolean }
+  | { p: string }
+  /** the developer's email and Instagram, as links */
+  | { contacts: true };
 export interface GuideSection {
   title: string;
   items: GuideItem[];
@@ -255,8 +259,9 @@ const it: Guides = {
           text: "Il pannello **Informazioni**, oltre alla presente guida, contiene l'informativa sulla privacy e le note legali.",
         },
         {
-          text: "Per segnalare un problema, proporre miglioramenti o contribuire alle traduzioni è gradito il contatto via email o account Instagram.",
+          text: "Per segnalare un problema, proporre miglioramenti o contribuire alle traduzioni è gradito il contatto:",
         },
+        { contacts: true },
       ],
     },
   ],
@@ -661,8 +666,9 @@ const en: Guides = {
           text: "Besides this guide, the **Information** panel contains the privacy policy and the legal notes.",
         },
         {
-          text: "To report a problem, suggest improvements or help with the translations, get in touch by email or on Instagram.",
+          text: "To report a problem, suggest improvements or help with the translations, get in touch:",
         },
+        { contacts: true },
       ],
     },
   ],

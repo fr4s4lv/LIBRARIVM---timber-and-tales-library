@@ -271,6 +271,10 @@ const MODERN_FINISHES: Finish[] = [
   },
 ];
 
+/** photographed models no longer offered (their files are kept): Corinzio, replaced by Corinzio 2 */
+const RETIRED = new Set(["corinzio"]);
+const RETIRED_TO: Record<string, string> = { "corinzio-foto": "corinzio2-foto" };
+
 export const STYLES: StyleDef[] = [
   {
     id: "antico",
@@ -365,29 +369,35 @@ export const STYLES: StyleDef[] = [
     variants: [
       {
         id: "ionico-semplice-foto",
-        label: "Ionico semplice",
-        description: "Le prime fotografie dell'Ionico",
+        label: "Ionico",
+        description: "Colonne su zoccolo continuo, linee sobrie",
         finishes: PHOTO_WOODS_SIMPLE,
       },
       {
         id: "ionico-foto",
-        label: "Ionico",
-        description: "Intagliato, dalle fotografie di un vero mobile",
+        label: "Monumentale",
+        description: "Colonne su piedistalli, noce venato",
       },
       // the others in historical order of their style
       ...PHOTO_MODELS.flatMap((m) => [
-        {
-          id: `${m.id}-foto`,
-          label: m.label,
-          description: "Dalla fotografia di un vero mobile",
-          finishes: [m.finish],
-        },
-        // the new Corinzio, next to the first one until one of the two is chosen
+        // the first Corinzio is set aside (too squat): its pictures and measures stay, to bring
+        // it back remove it from RETIRED; a saved choice of it opens the new one (getVariant)
+        ...(RETIRED.has(m.id)
+          ? []
+          : [
+              {
+                id: `${m.id}-foto`,
+                label: m.label,
+                description: "Dalla fotografia di un vero mobile",
+                finishes: [m.finish],
+              },
+            ]),
+        // the new Corinzio, in the place of the first one
         ...(m.id === "corinzio"
           ? [
               {
                 id: "corinzio2-foto",
-                label: "Corinzio 2",
+                label: "Corinzio",
                 description: "Dalla fotografia di un vero mobile, in tre legni",
                 finishes: CORINZIO2_WOODS,
               },
@@ -420,6 +430,7 @@ export function getStyle(id: ShelfStyle): StyleDef {
 
 export function getVariant(style: ShelfStyle, variantId: string | undefined): Variant {
   const s = getStyle(style);
+  if (variantId && RETIRED_TO[variantId]) variantId = RETIRED_TO[variantId];
   return s.variants.find((v) => v.id === variantId) ?? s.variants[0]!;
 }
 

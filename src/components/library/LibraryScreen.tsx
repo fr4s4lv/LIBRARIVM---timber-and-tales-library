@@ -95,13 +95,17 @@ type Sort = LibrarySort;
 /** a window clearly wider than tall (computers): room for two bookcases side by side */
 function useWideWindow() {
   const [wide, setWide] = useState(false);
+  const [w, setW] = useState(0);
   useEffect(() => {
-    const update = () => setWide(window.innerWidth > window.innerHeight * 1.3);
+    const update = () => {
+      setWide(window.innerWidth > window.innerHeight * 1.3);
+      setW(window.innerWidth);
+    };
     update();
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
   }, []);
-  return wide;
+  return { wide, w };
 }
 
 /** the bar light or dark: as chosen, or as the device's theme (and following it when it changes) */
@@ -159,7 +163,7 @@ export function LibraryScreen() {
   const inVault = vault.view !== "closed";
   const libBooks = useMemo(() => books.filter((b) => !b.hidden), [books]);
   const device = useDeviceClass();
-  const wide = useWideWindow();
+  const { wide, w: windowW } = useWideWindow();
   const shape = useWindowShape();
   // two bays: on by default on iPhone and iPad (in landscape), a choice on computers
   const allowDouble = settings.doubleBay ?? desktop() === null;
@@ -205,7 +209,12 @@ export function LibraryScreen() {
   // than its compartment (see --book-max-w)
   // (never so many that the covers get tiny: a narrow bay of a bookcase built to fill the window)
   const perBay = Math.min(booksPerShelfFor(settings, device), band?.cap ?? 99);
-  const bays = whole ? (band?.bays ?? 1) : twin ? 2 : 1;
+  // no photo of two bays but the middle pieces (Ionic): as many bays as the window takes
+  const midBays =
+    twin && !finish.photo?.twin && finish.photo?.mid
+      ? Math.max(2, Math.min(4, Math.round(windowW / 560)))
+      : 0;
+  const bays = whole ? (band?.bays ?? 1) : midBays || (twin ? 2 : 1);
   const perShelf = perBay * bays;
   // the spines on the photo's shelves: as tall as the books of a compartment; with two bays, a
   // run of books on each side of the middle column
@@ -944,6 +953,7 @@ export function LibraryScreen() {
         revealStrip={barHidden}
         double={twin}
         perBay={perBay}
+        bays={midBays || undefined}
         allowDouble={allowDouble}
         fit={fitScreen}
       >

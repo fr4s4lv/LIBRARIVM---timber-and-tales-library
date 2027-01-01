@@ -4158,6 +4158,53 @@ html.reorder-dragging * {
   background-position: bottom;
 }
 
+/* Ionico a campate: le colonne di mezzo (fusto allungato, piede come in foto) con il loro
+   capitello dentro la cornice */
+.ph-mid-n {
+  position: absolute;
+  /* above the cornice (z 8): the capital is set into it */
+  z-index: 9;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--mid-w) * var(--u));
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+.ph-mid-n-cap {
+  position: absolute;
+  left: 50%;
+  top: calc(-1 * var(--mid-ch) * var(--u));
+  width: calc(var(--mid-cw) * var(--u));
+  height: calc(var(--mid-ch) * var(--u));
+  transform: translateX(-50%);
+  background: var(--mid-capital) center / 100% 100% no-repeat;
+  z-index: 7;
+}
+.ph-mid-n-shaft {
+  flex: 1;
+  background-image: var(--mid-column);
+  background-repeat: no-repeat;
+  background-size: 100% calc(100% * var(--mid-h) / (var(--mid-h) - 6 - var(--ph-cb)));
+  background-position: 0 calc(100% * 6 / (6 + var(--ph-cb)));
+}
+.ph-mid-n-foot {
+  flex: none;
+  height: calc(var(--ph-cb) * var(--u));
+  background-image: var(--mid-column);
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  background-position: bottom;
+}
+
+/* con un numero pari di campate al centro c'è una colonna: l'iscrizione sta sulla prima campata */
+.bookcase[data-bays-n="2"] .ph-title.crown-frieze {
+  inset-inline: 0 50%;
+}
+.bookcase[data-bays-n="4"] .ph-title.crown-frieze {
+  inset-inline: 0 75%;
+}
+
 /* colonne tortili: il pezzo della foto in basso, e sopra la spirale che continua giro dopo giro
    (nessun allungamento; il taglio dell'ultimo giro resta nascosto sotto il capitello) */
 .bookcase[data-spiral] .ph-col {
@@ -5158,6 +5205,10 @@ html.reorder-dragging * {
 }
 .bookcase[data-style="antico"][data-variant="barocco"] {
   --col-inset: calc(var(--col-w) * 0.3);
+}
+/* Dorico: la spalletta larga quanto la base della colonna, la colonna al centro */
+.bookcase[data-style="antico"][data-variant="dorico"] {
+  --col-inset: 0px;
 }
 .bookcase[data-style="antico"]:is(
     [data-variant="impero"],

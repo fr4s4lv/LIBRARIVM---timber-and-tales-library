@@ -15,7 +15,13 @@ function spiralPath(cx: number, cy: number, r0: number, turns: number, mirror: b
   return pts.join(" ");
 }
 
-export function IonicCapital({ texture, gilded = false }: { texture?: string | undefined; gilded?: boolean }) {
+export function IonicCapital({
+  texture,
+  gilded = false,
+}: {
+  texture?: string | undefined;
+  gilded?: boolean;
+}) {
   const raw = useId();
   const id = raw.replace(/[^a-zA-Z0-9_-]/g, "");
   const tex = `tex${id}`;
@@ -38,12 +44,14 @@ export function IonicCapital({ texture, gilded = false }: { texture?: string | u
             <stop offset="0.56" style={{ stopColor: "var(--gilt)" }} />
             <stop offset="1" style={{ stopColor: "var(--gilt-deep)" }} />
           </linearGradient>
-        ) : <pattern id={tex} patternUnits="userSpaceOnUse" width="150" height="150">
-          <rect width="150" height="150" style={{ fill: "var(--wood-color)" }} />
-          {texture ? (
-            <image href={texture} width="150" height="150" preserveAspectRatio="xMidYMid slice" />
-          ) : null}
-        </pattern>}
+        ) : (
+          <pattern id={tex} patternUnits="userSpaceOnUse" width="150" height="150">
+            <rect width="150" height="150" style={{ fill: "var(--wood-color)" }} />
+            {texture ? (
+              <image href={texture} width="150" height="150" preserveAspectRatio="xMidYMid slice" />
+            ) : null}
+          </pattern>
+        )}
         <linearGradient id={shadeV} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" style={{ stopColor: "var(--light)", stopOpacity: 0.32 }} />
           <stop offset="0.45" style={{ stopColor: "var(--light)", stopOpacity: 0.04 }} />

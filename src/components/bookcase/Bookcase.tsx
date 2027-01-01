@@ -37,6 +37,8 @@ interface Props {
   double?: boolean;
   /** books per row of each bookcase, when double */
   perBay?: number;
+  /** with double and no photo of two bays (Ionic): how many bays */
+  bays?: number | undefined;
   /** Realistico photographed whole: the two-bay photo may be used (computers: the option) */
   allowDouble?: boolean;
   /** the photographed bookcase stretched a little to fill the window (at most 12% on one side) */
@@ -511,6 +513,16 @@ ${sel}[data-span] .bc-row::after {
   );
 });
 
+/** the books of a bookcase of n bays (Ionic): perBay in each, a middle column between each two */
+function baysGrid(n: number, colW: number, perBay: number) {
+  const col = `repeat(${perBay}, minmax(0, 1fr))`;
+  const between = `calc(${colW} * var(--u) + 2 * var(--row-pad, 14px) - 2 * var(--book-gap, 14px))`;
+  let css = `.bookcase[data-bays-n] .bc-books { grid-template-columns: ${Array.from({ length: n }, () => col).join(` ${between} `)}; }`;
+  for (let k = 1; k < n; k++)
+    css += `\n.bookcase[data-bays-n] .bc-books > :nth-child(${k * perBay + 1}) { grid-column-start: ${k * (perBay + 1) + 1}; }`;
+  return css;
+}
+
 /** the books of a joined bookcase: half in each bay, the middle column in between */
 function twinGrid(p: PhotoSet, tw: NonNullable<PhotoSet["twin"]>, perBay: number) {
   const g = p.geometry;
@@ -534,10 +546,16 @@ export const Bookcase = forwardRef<HTMLDivElement, Props>(function Bookcase(
     perBay,
     allowDouble = true,
     fit: fitScreen,
+    bays: baysN,
   },
   interiorRef,
 ) {
   const tw = double && style === "fotorealistico" ? finish.photo?.twin : undefined;
+  // no photo of two bays, but the middle pieces (Ionic): as many bays as asked, the bookcase as
+  // wide as before, a middle column (with its capital in the cornice) between each two
+  const mid =
+    double && !tw && style === "fotorealistico" && (baysN ?? 0) > 1 ? finish.photo?.mid : undefined;
+  const nMid = mid ? baysN! : 0;
   const twin = !!tw;
   const fit = usePhotoFit(style === "fotorealistico" ? finish.photo : undefined, tw?.w);
   // a model photographed only with two bays is used whole only where two bays fit (a landscape
@@ -681,6 +699,7 @@ export const Bookcase = forwardRef<HTMLDivElement, Props>(function Bookcase(
       data-gilt={gilt}
       data-fit={finish.photo?.fitWidth !== undefined || undefined}
       data-double={twin || undefined}
+      data-bays-n={nMid || undefined}
       data-wide={(style === "fotorealistico" && fit.wide) || undefined}
       data-wide-crown={
         (style === "fotorealistico" && fit.wide && !!finish.photo?.wide?.crown) || undefined
@@ -697,6 +716,7 @@ export const Bookcase = forwardRef<HTMLDivElement, Props>(function Bookcase(
       style={vars}
     >
       {tw && perBay && finish.photo ? <style>{twinGrid(finish.photo, tw, perBay)}</style> : null}
+      {mid && perBay ? <style>{baysGrid(nMid, mid.colW, perBay)}</style> : null}
       {onCrownTap ? (
         <>
           <div style={{ display: "contents" }} onClick={onCrownTap}>
@@ -722,6 +742,30 @@ export const Bookcase = forwardRef<HTMLDivElement, Props>(function Bookcase(
             {children}
           </div>
           <div className="bc-interior-shadow" />
+          {mid
+            ? Array.from({ length: nMid - 1 }, (_, i) => (
+                <div
+                  key={i}
+                  className="ph-mid-n"
+                  aria-hidden
+                  style={
+                    {
+                      "--mid-column": `url(${mid.column})`,
+                      "--mid-capital": `url(${mid.capital})`,
+                      "--mid-w": mid.colW,
+                      "--mid-cw": mid.capW,
+                      "--mid-ch": mid.capH,
+                      "--mid-h": mid.colH,
+                      left: `calc((100% - ${(nMid - 1) * mid.colW} * var(--u)) * ${(i + 1) / nMid} + ${i * mid.colW} * var(--u))`,
+                    } as CSSProperties
+                  }
+                >
+                  <div className="ph-mid-n-cap" />
+                  <div className="ph-mid-n-shaft" />
+                  <div className="ph-mid-n-foot" />
+                </div>
+              ))
+            : null}
           {twin ? (
             <div className="ph-col-mid" aria-hidden>
               <div className="ph-mid-shaft" />

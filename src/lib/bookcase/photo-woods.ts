@@ -46,6 +46,11 @@ export interface PhotoSet {
   twin?:
     | { crown: string; base: string; column: string; w: number; cx: number; cw: number; ch: number }
     | undefined;
+  /** more bays side by side (Ionic): a middle column (shaft and foot, both sides clean) and its
+   *  capital, set into the cornice (widths and heights in photo pixels) */
+  mid?:
+    | { column: string; capital: string; capW: number; capH: number; colW: number; colH: number }
+    | undefined;
   /** photographed whole, in the format of each screen: see photo-whole */
   whole?: WholeFormat[] | undefined;
   /** widened to the whole row (Ionic, Corinthian): the interior bands split in sides and a
@@ -262,6 +267,31 @@ const LIST: {
 ];
 
 /** the woods as first photographed ("Ionico semplice") */
+/** the middle column of each wood: capital width and height, column width and height (photo pixels) */
+const MID: Record<string, [number, number, number, number]> = {
+  "noce-nazionale": [160, 80, 136, 878],
+  "noce-americano": [166, 79, 138, 879],
+  "radica-noce": [156, 79, 128, 875],
+  "ciliegio-europeo": [158, 80, 136, 876],
+  "ciliegio-americano": [158, 80, 132, 876],
+  "castagno-toscano": [162, 78, 136, 882],
+  "rovere-slavonia": [154, 79, 130, 878],
+  "rovere-sbiancato": [160, 90, 132, 863],
+  "rovere-affumicato": [164, 80, 136, 878],
+  "faggio-evaporato": [162, 84, 132, 868],
+  "frassino-olivato": [160, 88, 128, 867],
+  "betulla-fiammata": [162, 81, 134, 871],
+  "pino-cembro": [160, 81, 134, 871],
+  "ulivo-toscano": [156, 84, 128, 867],
+  doussie: [160, 81, 132, 871],
+  "mogano-honduras": [164, 82, 132, 868],
+  "mogano-rosso": [162, 82, 134, 943],
+  "palissandro-santos": [164, 80, 136, 879],
+  wenge: [160, 79, 134, 874],
+  "wenge-satinato": [160, 80, 134, 875],
+  "ebano-macassar": [168, 80, 134, 876],
+};
+
 export const PHOTO_WOODS_SIMPLE: (Finish & { photo: PhotoSet })[] = LIST.map((w) => ({
   id: w.id,
   label: w.label,
@@ -278,6 +308,16 @@ export const PHOTO_WOODS_SIMPLE: (Finish & { photo: PhotoSet })[] = LIST.map((w)
     shelf: pic(w.id, "ripiano"),
     geometry: w.g,
     ink: w.ink,
+    ...(MID[w.id] && {
+      mid: {
+        column: pic(w.id, "colonna-mezzo"),
+        capital: pic(w.id, "capitello-mezzo"),
+        capW: MID[w.id]![0],
+        capH: MID[w.id]![1],
+        colW: MID[w.id]![2],
+        colH: MID[w.id]![3],
+      },
+    }),
   },
 }));
 

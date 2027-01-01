@@ -80,7 +80,7 @@ export const it = {
   "style.wood": "Essenza del legno",
   "style.bays": "Campate",
   "style.bays.one": "Una",
-  "style.bays.two": "Due affiancate",
+  "style.bays.two": "A campate",
   "style.bays.d": "Attivabile in orizzontale",
   "style.fit": "Adatta allo schermo",
   "style.view": "Vista dei libri",
@@ -410,7 +410,7 @@ export const it = {
   "vault.createConfirm": "Creare",
   "vault.recoveryWrong": "Chiave di recupero errata o inesistente",
   "vault.hideNotice":
-    "Se non è ancora stata creata, creare subito la password da Opzioni → Libri nascosti, prima che lo faccia qualcun altro.",
+    "Se non è ancora stata creata, creare subito la password da Opzioni → Libri nascosti, per evitare che sia creata da altri utenti.",
   "vault.resetDone": "Fatto",
   "vault.resetTitle": "Azzerare i libri nascosti?",
   "vault.save": "Salva",
@@ -725,11 +725,11 @@ export const it = {
   "opt.barTheme.auto": "Automatico",
   "opt.barTheme.light": "Chiaro",
   "opt.barTheme.dark": "Scuro",
-  "opt.barThemeHint": "Automatico segue il tema chiaro o scuro del dispositivo.",
+  "opt.barThemeHint": "Automatico: adattato al tema chiaro o scuro del dispositivo.",
   "opt.wall": "Sfondo",
   "opt.wall.wood": "Legno",
   "opt.wall.solid": "Tinta unita",
-  "opt.wallHint": "La tinta unita è beige di giorno e scura di sera, come la barra.",
+  "opt.wallHint": "Tinta unita: chiara o scura in base al tema del dispositivo.",
   "reader.errRemote":
     "Questo libro è nella cartella condivisa ma non è ancora scaricato su questo dispositivo. Collegarsi a Internet (e alla cartella condivisa) e riprovare.",
   "reader.downloading": "Scaricamento dalla cartella condivisa…",
@@ -757,7 +757,7 @@ export const it = {
   "dl.modeHint.all":
     "Ogni libro della cartella viene scaricato subito su questo dispositivo. I libri alleggeriti a mano (Rimuovere download) restano nella cartella finché non si aprono.",
   "dl.modeHint.demand":
-    "Arrivano solo dettagli e copertine; il libro si scarica quando lo si apre. Impostazione di questo dispositivo, non sincronizzata.",
+    "Solo su richiesta: sono visibili anteprime e dettagli; download all'apertura del libro. Impostazione valida solo per questo dispositivo.",
   "dl.evict": "Eliminare i download dopo",
   "dl.evict.1d": "1 giorno",
   "dl.evict.3d": "3 giorni",
@@ -765,8 +765,8 @@ export const it = {
   "dl.evict.1m": "1 mese",
   "dl.evict.never": "Mai",
   "dl.evictHint":
-    "Tempo dall'ultima apertura. I libri in lettura, quelli tenuti sempre sul dispositivo e i PDF modificati qui non vengono mai rimossi; il libro resta nella libreria e si riscarica quando lo si apre.",
-  "dl.count": "Ora solo nella cartella: {n}",
+    "Il tempo decorre dall'ultima apertura. Non si applica ai libri in lettura, ai PDF modificati e ai testi per cui è attiva l'opzione «Tenere sempre sul dispositivo».",
+  "dl.count": "Libri sul dispositivo: {n}",
   "vault.bioAndroid": "lo sblocco biometrico (impronta o volto)",
   "vault.bioUnavailableAndroid":
     "Lo sblocco biometrico (impronta o volto) non è disponibile su questo dispositivo: va prima configurato nelle impostazioni di Android.",

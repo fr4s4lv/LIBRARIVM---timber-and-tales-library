@@ -1,5 +1,5 @@
 import { Switch } from "@/components/ui/switch";
-import { Check, Columns2, LibraryBig, Smartphone, BookImage, Square, Tablet } from "lucide-react";
+import { Check, Columns3, LibraryBig, Smartphone, BookImage, Square, Tablet } from "lucide-react";
 import type { CSSProperties } from "react";
 import {
   Sheet,
@@ -149,7 +149,7 @@ export function StylePanel({ open, onOpenChange, device }: Props) {
                 {(
                   [
                     [false, t("style.bays.one"), Square],
-                    [true, t("style.bays.two"), Columns2],
+                    [true, t("style.bays.two"), Columns3],
                   ] as const
                 ).map(([two, label, Icon]) => (
                   <button

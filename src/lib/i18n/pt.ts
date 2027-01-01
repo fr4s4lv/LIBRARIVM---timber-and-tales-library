@@ -79,7 +79,7 @@ export const pt: Record<string, string> = {
   "style.wood": "Tipo de madeira",
   "style.bays": "Módulos",
   "style.bays.one": "Um",
-  "style.bays.two": "Dois lado a lado",
+  "style.bays.two": "Em módulos",
   "style.bays.d": "Disponível na horizontal",
   "style.fit": "Ajustar ao ecrã",
   "style.view": "Vista dos livros",
@@ -407,7 +407,7 @@ export const pt: Record<string, string> = {
   "vault.createConfirm": "Criar",
   "vault.recoveryWrong": "Chave de recuperação errada ou inexistente",
   "vault.hideNotice":
-    "Se ainda não foi criada, criar já a palavra-passe em Opções → Livros ocultos, antes que outra pessoa o faça.",
+    "Se ainda não foi criada, criar já a palavra-passe em Opções → Livros ocultos, para evitar que seja criada por outros utilizadores.",
   "vault.resetDone": "Feito",
   "vault.resetTitle": "Repor os livros ocultos?",
   "vault.save": "Guardar",
@@ -718,11 +718,11 @@ export const pt: Record<string, string> = {
   "opt.barTheme.auto": "Automático",
   "opt.barTheme.light": "Claro",
   "opt.barTheme.dark": "Escuro",
-  "opt.barThemeHint": "Automático segue o tema claro ou escuro do dispositivo.",
+  "opt.barThemeHint": "Automático: adaptado ao tema claro ou escuro do dispositivo.",
   "opt.wall": "Fundo",
   "opt.wall.wood": "Madeira",
   "opt.wall.solid": "Cor lisa",
-  "opt.wallHint": "A cor lisa é bege de dia e escura à noite, como a barra.",
+  "opt.wallHint": "Cor lisa: clara ou escura conforme o tema do dispositivo.",
   "reader.errRemote":
     "Este livro está na pasta partilhada mas ainda não foi transferido para este dispositivo. Ligar à Internet (e à pasta partilhada) e tentar de novo.",
   "reader.downloading": "A transferir da pasta partilhada…",
@@ -750,7 +750,7 @@ export const pt: Record<string, string> = {
   "dl.modeHint.all":
     "Cada livro da pasta é transferido logo para este dispositivo. Os livros aliviados à mão (Remover transferência) ficam na pasta até serem abertos.",
   "dl.modeHint.demand":
-    "Chegam só os dados e as capas; o livro é transferido quando é aberto. Definição deste dispositivo, não sincronizada.",
+    "Só a pedido: veem-se capas e detalhes; transferência ao abrir o livro. Definição válida só para este dispositivo.",
   "dl.evict": "Remover transferências após",
   "dl.evict.1d": "1 dia",
   "dl.evict.3d": "3 dias",
@@ -758,8 +758,8 @@ export const pt: Record<string, string> = {
   "dl.evict.1m": "1 mês",
   "dl.evict.never": "Nunca",
   "dl.evictHint":
-    "Tempo desde a última abertura. Os livros em leitura, os mantidos sempre no dispositivo e os PDF alterados aqui nunca são removidos; o livro fica na biblioteca e volta a ser transferido quando é aberto.",
-  "dl.count": "Agora só na pasta: {n}",
+    "O tempo conta a partir da última abertura. Não se aplica aos livros em leitura, aos PDF modificados nem aos textos com a opção «Manter sempre no dispositivo».",
+  "dl.count": "Livros no dispositivo: {n}",
   "vault.bioAndroid": "o desbloqueio biométrico (impressão digital ou rosto)",
   "vault.bioUnavailableAndroid":
     "O desbloqueio biométrico (impressão digital ou rosto) não está disponível neste dispositivo: configurá-lo primeiro nas definições do Android.",

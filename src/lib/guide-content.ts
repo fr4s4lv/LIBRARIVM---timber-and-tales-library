@@ -313,7 +313,7 @@ const it: Guides = {
           text: "Il libro nascosto dalla libreria va nella **sezione principale** o, se non è stata impostata, nell'ultima sezione aperta sul dispositivo. Per spostarlo in un'altra sezione: «Mostra nella libreria», poi entrare nell'altra sezione e usare «Aggiungi libri».",
         },
         {
-          text: "Se non è stata ancora creata alcuna password, i libri nascosti restano in attesa sul dispositivo ed entrano nella prima sezione creata. Per questo, dopo ogni «Nascondi», compare l'avviso di creare subito la password, prima che lo faccia qualcun altro.",
+          text: "Se non è stata ancora creata alcuna password, i libri nascosti restano in attesa sul dispositivo ed entrano nella prima sezione creata. Per questo, dopo ogni «Nascondi», compare l'avviso di creare subito la password, per evitare che sia creata da altri utenti.",
         },
         {
           text: "**Mostrare:** «Mostra nella libreria» riporta il libro tra gli scaffali.",
@@ -719,7 +719,7 @@ const en: Guides = {
           text: "A book hidden from the library goes into the **main section** or, if none has been set, into the section opened last on the device. To move it to another section: “Show in the library”, then enter the other section and use “Add books”.",
         },
         {
-          text: "If no password has been created yet, hidden books wait on the device and go into the first section created. For this reason, after every “Hide” a notice suggests creating the password at once, before someone else does.",
+          text: "If no password has been created yet, hidden books wait on the device and go into the first section created. For this reason, after every “Hide” a notice suggests creating the password at once, to prevent it from being created by other users.",
         },
         {
           text: "**Show:** “Show in the library” puts the book back on the shelves.",

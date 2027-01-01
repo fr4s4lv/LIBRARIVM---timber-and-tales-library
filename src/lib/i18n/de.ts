@@ -79,7 +79,7 @@ export const de: Record<string, string> = {
   "style.wood": "Holzart",
   "style.bays": "Felder",
   "style.bays.one": "Eins",
-  "style.bays.two": "Zwei nebeneinander",
+  "style.bays.two": "In Feldern",
   "style.bays.d": "Im Querformat verfügbar",
   "style.fit": "An Bildschirm anpassen",
   "style.view": "Buchansicht",
@@ -414,7 +414,7 @@ export const de: Record<string, string> = {
   "vault.createConfirm": "Erstellen",
   "vault.recoveryWrong": "Falscher oder nicht vorhandener Wiederherstellungsschlüssel",
   "vault.hideNotice":
-    "Falls noch nicht geschehen, jetzt unter Optionen → Versteckte Bücher das Passwort erstellen, bevor es jemand anderes tut.",
+    "Falls noch nicht geschehen, jetzt unter Optionen → Versteckte Bücher das Passwort erstellen, damit es nicht von anderen Nutzern erstellt wird.",
   "vault.resetDone": "Erledigt",
   "vault.resetTitle": "Versteckte Bücher zurücksetzen?",
   "vault.save": "Speichern",
@@ -731,11 +731,11 @@ export const de: Record<string, string> = {
   "opt.barTheme.auto": "Automatisch",
   "opt.barTheme.light": "Hell",
   "opt.barTheme.dark": "Dunkel",
-  "opt.barThemeHint": "Automatisch folgt dem hellen oder dunklen Design des Geräts.",
+  "opt.barThemeHint": "Automatisch: an das helle oder dunkle Design des Geräts angepasst.",
   "opt.wall": "Hintergrund",
   "opt.wall.wood": "Holz",
   "opt.wall.solid": "Einfarbig",
-  "opt.wallHint": "Einfarbig ist tagsüber beige und abends dunkel, wie die Leiste.",
+  "opt.wallHint": "Einfarbig: hell oder dunkel je nach Design des Geräts.",
   "reader.errRemote":
     "Dieses Buch liegt im freigegebenen Ordner, ist aber noch nicht auf dieses Gerät geladen. Mit dem Internet (und dem freigegebenen Ordner) verbinden und erneut versuchen.",
   "reader.downloading": "Wird aus dem freigegebenen Ordner geladen…",
@@ -763,7 +763,7 @@ export const de: Record<string, string> = {
   "dl.modeHint.all":
     "Jedes Buch des Ordners wird sofort auf dieses Gerät geladen. Von Hand entlastete Bücher (Download entfernen) bleiben im Ordner, bis sie geöffnet werden.",
   "dl.modeHint.demand":
-    "Nur Angaben und Cover kommen an; ein Buch wird beim Öffnen geladen. Einstellung dieses Geräts, nicht synchronisiert.",
+    "Nur auf Anfrage: Vorschauen und Details sind sichtbar; das Buch wird beim Öffnen geladen. Einstellung gilt nur für dieses Gerät.",
   "dl.evict": "Downloads entfernen nach",
   "dl.evict.1d": "1 Tag",
   "dl.evict.3d": "3 Tagen",
@@ -771,8 +771,8 @@ export const de: Record<string, string> = {
   "dl.evict.1m": "1 Monat",
   "dl.evict.never": "Nie",
   "dl.evictHint":
-    "Zeit seit dem letzten Öffnen. Bücher, die gerade gelesen werden, immer behaltene Bücher und hier geänderte PDFs werden nie entfernt; das Buch bleibt in der Bibliothek und wird beim Öffnen erneut geladen.",
-  "dl.count": "Jetzt nur im Ordner: {n}",
+    "Die Zeit läuft ab dem letzten Öffnen. Gilt nicht für Bücher in Lektüre, geänderte PDFs und Texte, für die „Immer auf dem Gerät behalten“ aktiv ist.",
+  "dl.count": "Bücher auf dem Gerät: {n}",
   "vault.bioAndroid": "die biometrische Entsperrung (Fingerabdruck oder Gesicht)",
   "vault.bioUnavailableAndroid":
     "Die biometrische Entsperrung (Fingerabdruck oder Gesicht) ist auf diesem Gerät nicht verfügbar: zuerst in den Android-Einstellungen einrichten.",

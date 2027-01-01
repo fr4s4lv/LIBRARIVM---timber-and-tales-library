@@ -83,7 +83,7 @@ export const pl: Record<string, string> = {
   "style.wood": "Gatunek drewna",
   "style.bays": "Segmenty",
   "style.bays.one": "Jeden",
-  "style.bays.two": "Dwa obok siebie",
+  "style.bays.two": "W przęsłach",
   "style.bays.d": "Dostępne w poziomie",
   "style.fit": "Dopasuj do ekranu",
   "style.view": "Widok książek",
@@ -410,7 +410,7 @@ export const pl: Record<string, string> = {
   "vault.createConfirm": "Utwórz",
   "vault.recoveryWrong": "Błędny lub nieistniejący klucz odzyskiwania",
   "vault.hideNotice":
-    "Jeśli hasło nie zostało jeszcze utworzone, utwórz je teraz w Opcje → Ukryte książki, zanim zrobi to ktoś inny.",
+    "Jeśli hasło nie zostało jeszcze utworzone, utwórz je teraz w Opcje → Ukryte książki, aby nie utworzyli go inni użytkownicy.",
   "vault.resetDone": "Gotowe",
   "vault.resetTitle": "Wyzerować ukryte książki?",
   "vault.save": "Zapisz",
@@ -719,11 +719,11 @@ export const pl: Record<string, string> = {
   "opt.barTheme.auto": "Automatycznie",
   "opt.barTheme.light": "Jasny",
   "opt.barTheme.dark": "Ciemny",
-  "opt.barThemeHint": "Automatycznie: zgodnie z jasnym lub ciemnym motywem urządzenia.",
+  "opt.barThemeHint": "Automatycznie: dopasowane do jasnego lub ciemnego motywu urządzenia.",
   "opt.wall": "Tło",
   "opt.wall.wood": "Drewno",
   "opt.wall.solid": "Jednolity kolor",
-  "opt.wallHint": "Jednolity kolor jest beżowy w dzień i ciemny wieczorem, jak pasek.",
+  "opt.wallHint": "Jednolity kolor: jasny lub ciemny zależnie od motywu urządzenia.",
   "reader.errRemote":
     "Ta książka jest w folderze udostępnionym, ale nie została jeszcze pobrana na to urządzenie. Połączyć się z internetem (i folderem udostępnionym) i spróbować ponownie.",
   "reader.downloading": "Pobieranie z folderu udostępnionego…",
@@ -751,7 +751,7 @@ export const pl: Record<string, string> = {
   "dl.modeHint.all":
     "Każda książka z folderu jest od razu pobierana na to urządzenie. Książki odciążone ręcznie (Usuń pobrany plik) zostają w folderze, dopóki nie zostaną otwarte.",
   "dl.modeHint.demand":
-    "Przychodzą tylko dane i okładki; książka pobiera się przy otwarciu. Ustawienie tego urządzenia, niesynchronizowane.",
+    "Tylko na żądanie: widoczne są podglądy i szczegóły; pobieranie przy otwarciu książki. Ustawienie dotyczy tylko tego urządzenia.",
   "dl.evict": "Usuwaj pobrane po",
   "dl.evict.1d": "1 dniu",
   "dl.evict.3d": "3 dniach",
@@ -759,8 +759,8 @@ export const pl: Record<string, string> = {
   "dl.evict.1m": "1 miesiącu",
   "dl.evict.never": "Nigdy",
   "dl.evictHint":
-    "Czas od ostatniego otwarcia. Książki w trakcie czytania, zawsze trzymane na urządzeniu i zmienione tutaj PDF-y nigdy nie są usuwane; książka zostaje w bibliotece i pobiera się ponownie przy otwarciu.",
-  "dl.count": "Teraz tylko w folderze: {n}",
+    "Czas liczy się od ostatniego otwarcia. Nie dotyczy książek w trakcie czytania, zmienionych plików PDF ani tekstów z włączoną opcją „Zawsze trzymaj na urządzeniu”.",
+  "dl.count": "Książki na urządzeniu: {n}",
   "vault.bioAndroid": "odblokowanie biometryczne (odcisk palca lub twarz)",
   "vault.bioUnavailableAndroid":
     "Odblokowanie biometryczne (odcisk palca lub twarz) nie jest dostępne na tym urządzeniu: najpierw skonfigurować je w ustawieniach Androida.",

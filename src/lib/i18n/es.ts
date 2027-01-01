@@ -80,7 +80,7 @@ export const es: Record<string, string> = {
   "style.wood": "Tipo de madera",
   "style.bays": "Cuerpos",
   "style.bays.one": "Uno",
-  "style.bays.two": "Dos lado a lado",
+  "style.bays.two": "Por cuerpos",
   "style.bays.d": "Disponible en horizontal",
   "style.fit": "Ajustar a la pantalla",
   "style.view": "Vista de los libros",
@@ -410,7 +410,7 @@ export const es: Record<string, string> = {
   "vault.createConfirm": "Crear",
   "vault.recoveryWrong": "Clave de recuperación incorrecta o inexistente",
   "vault.hideNotice":
-    "Si aún no se ha creado, crear ahora la contraseña desde Opciones → Libros ocultos, antes de que lo haga otra persona.",
+    "Si aún no se ha creado, crear ahora la contraseña desde Opciones → Libros ocultos, para evitar que la creen otros usuarios.",
   "vault.resetDone": "Hecho",
   "vault.resetTitle": "¿Restablecer los libros ocultos?",
   "vault.save": "Guardar",
@@ -723,11 +723,11 @@ export const es: Record<string, string> = {
   "opt.barTheme.auto": "Automático",
   "opt.barTheme.light": "Claro",
   "opt.barTheme.dark": "Oscuro",
-  "opt.barThemeHint": "Automático sigue el tema claro u oscuro del dispositivo.",
+  "opt.barThemeHint": "Automático: adaptado al tema claro u oscuro del dispositivo.",
   "opt.wall": "Fondo",
   "opt.wall.wood": "Madera",
   "opt.wall.solid": "Color liso",
-  "opt.wallHint": "El color liso es beige de día y oscuro de noche, como la barra.",
+  "opt.wallHint": "Color liso: claro u oscuro según el tema del dispositivo.",
   "reader.errRemote":
     "Este libro está en la carpeta compartida pero aún no se ha descargado en este dispositivo. Conectarse a Internet (y a la carpeta compartida) y volver a intentarlo.",
   "reader.downloading": "Descargando de la carpeta compartida…",
@@ -755,7 +755,7 @@ export const es: Record<string, string> = {
   "dl.modeHint.all":
     "Cada libro de la carpeta se descarga enseguida en este dispositivo. Los libros aligerados a mano (Quitar descarga) se quedan en la carpeta hasta que se abren.",
   "dl.modeHint.demand":
-    "Solo llegan los datos y las portadas; el libro se descarga al abrirlo. Ajuste de este dispositivo, no sincronizado.",
+    "Solo a petición: se ven portadas y detalles; el libro se descarga al abrirlo. Ajuste válido solo para este dispositivo.",
   "dl.evict": "Quitar las descargas después de",
   "dl.evict.1d": "1 día",
   "dl.evict.3d": "3 días",
@@ -763,8 +763,8 @@ export const es: Record<string, string> = {
   "dl.evict.1m": "1 mes",
   "dl.evict.never": "Nunca",
   "dl.evictHint":
-    "Tiempo desde la última apertura. Los libros en lectura, los que se mantienen siempre en el dispositivo y los PDF modificados aquí nunca se quitan; el libro sigue en la biblioteca y se vuelve a descargar al abrirlo.",
-  "dl.count": "Ahora solo en la carpeta: {n}",
+    "El tiempo cuenta desde la última apertura. No se aplica a los libros en lectura, a los PDF modificados ni a los textos con la opción «Mantener siempre en el dispositivo».",
+  "dl.count": "Libros en el dispositivo: {n}",
   "vault.bioAndroid": "el desbloqueo biométrico (huella o rostro)",
   "vault.bioUnavailableAndroid":
     "El desbloqueo biométrico (huella o rostro) no está disponible en este dispositivo: configurarlo primero en los ajustes de Android.",

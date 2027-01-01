@@ -79,7 +79,7 @@ export const sv: Record<string, string> = {
   "style.wood": "Träslag",
   "style.bays": "Sektioner",
   "style.bays.one": "En",
-  "style.bays.two": "Två bredvid varandra",
+  "style.bays.two": "I sektioner",
   "style.bays.d": "Kan användas i liggande läge",
   "style.fit": "Anpassa till skärmen",
   "style.view": "Bokvy",
@@ -403,7 +403,7 @@ export const sv: Record<string, string> = {
   "vault.createConfirm": "Skapa",
   "vault.recoveryWrong": "Fel eller obefintlig återställningsnyckel",
   "vault.hideNotice":
-    "Om det inte har skapats än, skapa lösenordet nu under Alternativ → Dolda böcker, innan någon annan gör det.",
+    "Om det inte har skapats än, skapa lösenordet nu under Alternativ → Dolda böcker, så att det inte skapas av andra användare.",
   "vault.resetDone": "Klart",
   "vault.resetTitle": "Nollställa de dolda böckerna?",
   "vault.save": "Spara",
@@ -712,11 +712,11 @@ export const sv: Record<string, string> = {
   "opt.barTheme.auto": "Automatiskt",
   "opt.barTheme.light": "Ljust",
   "opt.barTheme.dark": "Mörkt",
-  "opt.barThemeHint": "Automatiskt följer enhetens ljusa eller mörka tema.",
+  "opt.barThemeHint": "Automatiskt: anpassat efter enhetens ljusa eller mörka tema.",
   "opt.wall": "Bakgrund",
   "opt.wall.wood": "Trä",
   "opt.wall.solid": "Enfärgad",
-  "opt.wallHint": "Enfärgad är beige på dagen och mörk på kvällen, som fältet.",
+  "opt.wallHint": "Enfärgad: ljus eller mörk efter enhetens tema.",
   "reader.errRemote":
     "Den här boken finns i den delade mappen men är ännu inte nedladdad till den här enheten. Anslut till internet (och den delade mappen) och försök igen.",
   "reader.downloading": "Laddar ned från den delade mappen…",
@@ -743,7 +743,7 @@ export const sv: Record<string, string> = {
   "dl.modeHint.all":
     "Varje bok i mappen laddas ned direkt till den här enheten. Böcker som lättats för hand (Ta bort nedladdning) stannar i mappen tills de öppnas.",
   "dl.modeHint.demand":
-    "Bara uppgifter och omslag kommer; en bok laddas ned när den öppnas. Inställning för den här enheten, synkroniseras inte.",
+    "Endast på begäran: förhandsvisningar och detaljer syns; boken hämtas när den öppnas. Inställningen gäller bara den här enheten.",
   "dl.evict": "Ta bort nedladdningar efter",
   "dl.evict.1d": "1 dag",
   "dl.evict.3d": "3 dagar",
@@ -751,8 +751,8 @@ export const sv: Record<string, string> = {
   "dl.evict.1m": "1 månad",
   "dl.evict.never": "Aldrig",
   "dl.evictHint":
-    "Tid sedan boken senast öppnades. Böcker som läses, böcker som alltid behålls och PDF:er som ändrats här tas aldrig bort; boken stannar i biblioteket och laddas ned igen när den öppnas.",
-  "dl.count": "Nu bara i mappen: {n}",
+    "Tiden räknas från senaste öppningen. Gäller inte böcker som läses, ändrade PDF:er och texter där ”Behåll alltid på enheten” är på.",
+  "dl.count": "Böcker på enheten: {n}",
   "vault.bioAndroid": "biometrisk upplåsning (fingeravtryck eller ansikte)",
   "vault.bioUnavailableAndroid":
     "Biometrisk upplåsning (fingeravtryck eller ansikte) är inte tillgänglig på den här enheten: ställ in den först i Androids inställningar.",

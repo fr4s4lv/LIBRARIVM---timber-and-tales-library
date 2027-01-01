@@ -81,7 +81,7 @@ export const ro: Record<string, string> = {
   "style.wood": "Esență de lemn",
   "style.bays": "Corpuri",
   "style.bays.one": "Unul",
-  "style.bays.two": "Două alăturate",
+  "style.bays.two": "Pe travee",
   "style.bays.d": "Disponibil în modul peisaj",
   "style.fit": "Potrivire pe ecran",
   "style.view": "Afișarea cărților",
@@ -407,7 +407,7 @@ export const ro: Record<string, string> = {
   "vault.createConfirm": "Creare",
   "vault.recoveryWrong": "Cheie de recuperare greșită sau inexistentă",
   "vault.hideNotice":
-    "Dacă nu a fost creată încă, creați acum parola din Opțiuni → Cărți ascunse, înainte să o facă altcineva.",
+    "Dacă nu a fost creată încă, creați acum parola din Opțiuni → Cărți ascunse, pentru a evita să fie creată de alți utilizatori.",
   "vault.resetDone": "Gata",
   "vault.resetTitle": "Resetezi cărțile ascunse?",
   "vault.save": "Salvează",
@@ -716,11 +716,11 @@ export const ro: Record<string, string> = {
   "opt.barTheme.auto": "Automat",
   "opt.barTheme.light": "Luminos",
   "opt.barTheme.dark": "Întunecat",
-  "opt.barThemeHint": "Automat urmează tema luminoasă sau întunecată a dispozitivului.",
+  "opt.barThemeHint": "Automat: adaptat temei luminoase sau întunecate a dispozitivului.",
   "opt.wall": "Fundal",
   "opt.wall.wood": "Lemn",
   "opt.wall.solid": "Culoare uniformă",
-  "opt.wallHint": "Culoarea uniformă este bej ziua și închisă seara, ca bara.",
+  "opt.wallHint": "Culoare uniformă: deschisă sau închisă după tema dispozitivului.",
   "reader.errRemote":
     "Această carte este în dosarul partajat, dar nu a fost încă descărcată pe acest dispozitiv. Conectați-vă la internet (și la dosarul partajat) și reîncercați.",
   "reader.downloading": "Se descarcă din dosarul partajat…",
@@ -747,7 +747,7 @@ export const ro: Record<string, string> = {
   "dl.modeHint.all":
     "Fiecare carte din dosar este descărcată imediat pe acest dispozitiv. Cărțile ușurate manual (Eliminare descărcare) rămân în dosar până la deschidere.",
   "dl.modeHint.demand":
-    "Sosesc doar detaliile și copertele; cartea se descarcă la deschidere. Setare a acestui dispozitiv, nesincronizată.",
+    "Doar la cerere: sunt vizibile previzualizări și detalii; descărcare la deschiderea cărții. Setare valabilă doar pentru acest dispozitiv.",
   "dl.evict": "Eliminare descărcări după",
   "dl.evict.1d": "1 zi",
   "dl.evict.3d": "3 zile",
@@ -755,8 +755,8 @@ export const ro: Record<string, string> = {
   "dl.evict.1m": "1 lună",
   "dl.evict.never": "Niciodată",
   "dl.evictHint":
-    "Timpul de la ultima deschidere. Cărțile în curs de citire, cele păstrate permanent și PDF-urile modificate aici nu sunt eliminate niciodată; cartea rămâne în bibliotecă și se descarcă din nou la deschidere.",
-  "dl.count": "Acum doar în dosar: {n}",
+    "Timpul curge de la ultima deschidere. Nu se aplică cărților în curs de citire, PDF-urilor modificate și textelor pentru care este activă opțiunea „Păstrare permanentă pe dispozitiv”.",
+  "dl.count": "Cărți pe dispozitiv: {n}",
   "vault.bioAndroid": "deblocarea biometrică (amprentă sau chip)",
   "vault.bioUnavailableAndroid":
     "Deblocarea biometrică (amprentă sau chip) nu este disponibilă pe acest dispozitiv: configurați-o mai întâi în setările Android.",

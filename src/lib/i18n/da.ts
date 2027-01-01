@@ -78,7 +78,7 @@ export const da: Record<string, string> = {
   "style.wood": "Træsort",
   "style.bays": "Fag",
   "style.bays.one": "Ét",
-  "style.bays.two": "To side om side",
+  "style.bays.two": "I fag",
   "style.bays.d": "Kan bruges i vandret format",
   "style.fit": "Tilpas til skærmen",
   "style.view": "Bogvisning",
@@ -404,7 +404,7 @@ export const da: Record<string, string> = {
   "vault.createConfirm": "Opret",
   "vault.recoveryWrong": "Forkert eller ikke-eksisterende gendannelsesnøgle",
   "vault.hideNotice":
-    "Hvis den ikke er oprettet endnu, opret adgangskoden nu under Valgmuligheder → Skjulte bøger, før en anden gør det.",
+    "Hvis den ikke er oprettet endnu, opret adgangskoden nu under Valgmuligheder → Skjulte bøger, så den ikke oprettes af andre brugere.",
   "vault.resetDone": "Færdig",
   "vault.resetTitle": "Nulstil de skjulte bøger?",
   "vault.save": "Gem",
@@ -712,11 +712,11 @@ export const da: Record<string, string> = {
   "opt.barTheme.auto": "Automatisk",
   "opt.barTheme.light": "Lys",
   "opt.barTheme.dark": "Mørk",
-  "opt.barThemeHint": "Automatisk følger enhedens lyse eller mørke tema.",
+  "opt.barThemeHint": "Automatisk: tilpasset enhedens lyse eller mørke tema.",
   "opt.wall": "Baggrund",
   "opt.wall.wood": "Træ",
   "opt.wall.solid": "Ensfarvet",
-  "opt.wallHint": "Ensfarvet er beige om dagen og mørk om aftenen, som bjælken.",
+  "opt.wallHint": "Ensfarvet: lys eller mørk efter enhedens tema.",
   "reader.errRemote":
     "Denne bog ligger i den delte mappe, men er endnu ikke downloadet til denne enhed. Opret forbindelse til internettet (og den delte mappe) og prøv igen.",
   "reader.downloading": "Downloader fra den delte mappe…",
@@ -743,7 +743,7 @@ export const da: Record<string, string> = {
   "dl.modeHint.all":
     "Hver bog i mappen downloades straks til denne enhed. Bøger, der er lettet manuelt (Fjern download), bliver i mappen, indtil de åbnes.",
   "dl.modeHint.demand":
-    "Kun oplysninger og omslag kommer; en bog downloades, når den åbnes. Indstilling for denne enhed, synkroniseres ikke.",
+    "Kun efter behov: forsider og detaljer er synlige; bogen hentes, når den åbnes. Indstillingen gælder kun for denne enhed.",
   "dl.evict": "Fjern downloads efter",
   "dl.evict.1d": "1 dag",
   "dl.evict.3d": "3 dage",
@@ -751,8 +751,8 @@ export const da: Record<string, string> = {
   "dl.evict.1m": "1 måned",
   "dl.evict.never": "Aldrig",
   "dl.evictHint":
-    "Tid siden bogen sidst blev åbnet. Bøger under læsning, bøger der altid beholdes, og PDF'er ændret her fjernes aldrig; bogen bliver i biblioteket og downloades igen, når den åbnes.",
-  "dl.count": "Nu kun i mappen: {n}",
+    "Tiden regnes fra seneste åbning. Gælder ikke bøger, der læses, ændrede PDF'er og tekster, hvor «Behold altid på enheden» er slået til.",
+  "dl.count": "Bøger på enheden: {n}",
   "vault.bioAndroid": "biometrisk oplåsning (fingeraftryk eller ansigt)",
   "vault.bioUnavailableAndroid":
     "Biometrisk oplåsning (fingeraftryk eller ansigt) er ikke tilgængelig på denne enhed: konfigurér den først i Androids indstillinger.",

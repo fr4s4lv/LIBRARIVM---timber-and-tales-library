@@ -79,7 +79,7 @@ export const en: Record<string, string> = {
   "style.wood": "Wood",
   "style.bays": "Bays",
   "style.bays.one": "One",
-  "style.bays.two": "Two side by side",
+  "style.bays.two": "In bays",
   "style.bays.d": "Available in landscape",
   "style.fit": "Fit to screen",
   "style.view": "Book view",
@@ -406,7 +406,7 @@ export const en: Record<string, string> = {
   "vault.createConfirm": "Create",
   "vault.recoveryWrong": "Wrong or non-existent recovery key",
   "vault.hideNotice":
-    "If it has not been created yet, create the password now from Options → Hidden books, before someone else does.",
+    "If it has not been created yet, create the password now from Options → Hidden books, to prevent it from being created by other users.",
   "vault.resetDone": "Done",
   "vault.resetTitle": "Reset the hidden books?",
   "vault.save": "Save",
@@ -715,11 +715,11 @@ export const en: Record<string, string> = {
   "opt.barTheme.auto": "Automatic",
   "opt.barTheme.light": "Light",
   "opt.barTheme.dark": "Dark",
-  "opt.barThemeHint": "Automatic follows the device's light or dark theme.",
+  "opt.barThemeHint": "Automatic: adapted to the device's light or dark theme.",
   "opt.wall": "Background",
   "opt.wall.wood": "Wood",
   "opt.wall.solid": "Plain colour",
-  "opt.wallHint": "The plain colour is beige by day and dark at night, like the bar.",
+  "opt.wallHint": "Solid colour: light or dark according to the device's theme.",
   "reader.errRemote":
     "This book is in the shared folder but not downloaded to this device yet. Connect to the internet (and the shared folder) and try again.",
   "reader.downloading": "Downloading from the shared folder…",
@@ -746,7 +746,7 @@ export const en: Record<string, string> = {
   "dl.modeHint.all":
     "Every book in the folder is downloaded to this device right away. Books lightened by hand (Remove download) stay in the folder until they are opened.",
   "dl.modeHint.demand":
-    "Only details and covers arrive; a book is downloaded when it is opened. A setting of this device, not synchronised.",
+    "On request only: covers and details are visible; the book is downloaded when opened. Setting valid for this device only.",
   "dl.evict": "Remove downloads after",
   "dl.evict.1d": "1 day",
   "dl.evict.3d": "3 days",
@@ -754,8 +754,8 @@ export const en: Record<string, string> = {
   "dl.evict.1m": "1 month",
   "dl.evict.never": "Never",
   "dl.evictHint":
-    "Time since the book was last opened. Books being read, books always kept on the device and PDFs changed here are never removed; the book stays in the library and downloads again when opened.",
-  "dl.count": "Now only in the folder: {n}",
+    "The time runs from the last opening. It does not apply to books being read, to modified PDFs and to texts for which “Always keep on device” is on.",
+  "dl.count": "Books on the device: {n}",
   "vault.bioAndroid": "biometric unlock (fingerprint or face)",
   "vault.bioUnavailableAndroid":
     "Biometric unlock (fingerprint or face) is not available on this device: set it up first in Android settings.",

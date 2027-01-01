@@ -80,7 +80,7 @@ export const nl: Record<string, string> = {
   "style.wood": "Houtsoort",
   "style.bays": "Vakken",
   "style.bays.one": "Eén",
-  "style.bays.two": "Twee naast elkaar",
+  "style.bays.two": "In vakken",
   "style.bays.d": "Beschikbaar in liggende stand",
   "style.fit": "Aan scherm aanpassen",
   "style.view": "Boekweergave",
@@ -411,7 +411,7 @@ export const nl: Record<string, string> = {
   "vault.createConfirm": "Aanmaken",
   "vault.recoveryWrong": "Onjuiste of niet-bestaande herstelsleutel",
   "vault.hideNotice":
-    "Als het nog niet is aangemaakt, maak het wachtwoord nu aan via Opties → Verborgen boeken, voordat iemand anders dat doet.",
+    "Als het nog niet is aangemaakt, maak het wachtwoord nu aan via Opties → Verborgen boeken, om te voorkomen dat andere gebruikers het aanmaken.",
   "vault.resetDone": "Klaar",
   "vault.resetTitle": "Verborgen boeken wissen?",
   "vault.save": "Bewaar",
@@ -723,11 +723,11 @@ export const nl: Record<string, string> = {
   "opt.barTheme.auto": "Automatisch",
   "opt.barTheme.light": "Licht",
   "opt.barTheme.dark": "Donker",
-  "opt.barThemeHint": "Automatisch volgt het lichte of donkere thema van het apparaat.",
+  "opt.barThemeHint": "Automatisch: aangepast aan het lichte of donkere thema van het apparaat.",
   "opt.wall": "Achtergrond",
   "opt.wall.wood": "Hout",
   "opt.wall.solid": "Effen kleur",
-  "opt.wallHint": "De effen kleur is overdag beige en 's avonds donker, zoals de balk.",
+  "opt.wallHint": "Effen kleur: licht of donker volgens het thema van het apparaat.",
   "reader.errRemote":
     "Dit boek staat in de gedeelde map maar is nog niet op dit apparaat gedownload. Verbinding maken met internet (en de gedeelde map) en opnieuw proberen.",
   "reader.downloading": "Downloaden uit de gedeelde map…",
@@ -755,7 +755,7 @@ export const nl: Record<string, string> = {
   "dl.modeHint.all":
     "Elk boek uit de map wordt meteen naar dit apparaat gedownload. Met de hand ontlaste boeken (Download verwijderen) blijven in de map tot ze worden geopend.",
   "dl.modeHint.demand":
-    "Alleen gegevens en omslagen komen binnen; een boek wordt gedownload bij het openen. Instelling van dit apparaat, niet gesynchroniseerd.",
+    "Alleen op verzoek: voorbeelden en details zijn zichtbaar; downloaden bij het openen van het boek. Instelling geldt alleen voor dit apparaat.",
   "dl.evict": "Downloads verwijderen na",
   "dl.evict.1d": "1 dag",
   "dl.evict.3d": "3 dagen",
@@ -763,8 +763,8 @@ export const nl: Record<string, string> = {
   "dl.evict.1m": "1 maand",
   "dl.evict.never": "Nooit",
   "dl.evictHint":
-    "Tijd sinds het boek voor het laatst is geopend. Boeken die gelezen worden, boeken die altijd bewaard blijven en hier gewijzigde pdf's worden nooit verwijderd; het boek blijft in de bibliotheek en wordt bij het openen opnieuw gedownload.",
-  "dl.count": "Nu alleen in de map: {n}",
+    "De tijd loopt vanaf de laatste keer openen. Geldt niet voor boeken die worden gelezen, gewijzigde PDF's en teksten waarvoor „Altijd op apparaat bewaren” aan staat.",
+  "dl.count": "Boeken op het apparaat: {n}",
   "vault.bioAndroid": "biometrisch ontgrendelen (vingerafdruk of gezicht)",
   "vault.bioUnavailableAndroid":
     "Biometrisch ontgrendelen (vingerafdruk of gezicht) is niet beschikbaar op dit apparaat: eerst instellen in de Android-instellingen.",

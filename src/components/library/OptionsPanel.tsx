@@ -10,6 +10,7 @@ import {
   Unlink,
 } from "lucide-react";
 import { PaperPicker } from "@/components/PaperPicker";
+import { useLibrary } from "@/lib/library/store";
 import {
   Sheet,
   SheetContent,
@@ -53,6 +54,9 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 function OnDemandChoices() {
   const { t } = useT();
   const od = useOnDemand();
+  const { books } = useLibrary();
+  const remote = new Set(od.remote);
+  const onDevice = books.filter((b) => !remote.has(b.id)).length;
   const choice = (active: boolean) =>
     cn(
       "rounded-lg border py-2 text-sm font-semibold transition",
@@ -76,9 +80,9 @@ function OnDemandChoices() {
           </button>
         ))}
       </div>
-      <p className="mt-2 text-xs text-muted-foreground">
-        {t(od.mode === "demand" ? "dl.modeHint.demand" : "dl.modeHint.all")}
-      </p>
+      {od.mode === "demand" ? (
+        <p className="mt-2 text-xs text-muted-foreground">{t("dl.modeHint.demand")}</p>
+      ) : null}
       {od.mode === "demand" ? (
         <>
           <p className="mt-3 text-sm font-semibold">{t("dl.evict")}</p>
@@ -98,11 +102,7 @@ function OnDemandChoices() {
             ))}
           </div>
           <p className="mt-2 text-xs text-muted-foreground">{t("dl.evictHint")}</p>
-          {od.remote.length ? (
-            <p className="mt-1 text-xs text-muted-foreground">
-              {t("dl.count", { n: od.remote.length })}
-            </p>
-          ) : null}
+          <p className="mt-1 text-xs text-muted-foreground">{t("dl.count", { n: onDevice })}</p>
         </>
       ) : null}
     </div>

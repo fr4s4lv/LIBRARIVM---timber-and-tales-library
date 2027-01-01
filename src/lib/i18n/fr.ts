@@ -81,7 +81,7 @@ export const fr: Record<string, string> = {
   "style.wood": "Essence de bois",
   "style.bays": "Travées",
   "style.bays.one": "Une",
-  "style.bays.two": "Deux côte à côte",
+  "style.bays.two": "En travées",
   "style.bays.d": "Disponible en paysage",
   "style.fit": "Adapter à l'écran",
   "style.view": "Affichage des livres",
@@ -416,7 +416,7 @@ export const fr: Record<string, string> = {
   "vault.createConfirm": "Créer",
   "vault.recoveryWrong": "Clé de récupération erronée ou inexistante",
   "vault.hideNotice":
-    "S'il n'a pas encore été créé, créer dès maintenant le mot de passe depuis Options → Livres masqués, avant que quelqu'un d'autre ne le fasse.",
+    "S'il n'a pas encore été créé, créer dès maintenant le mot de passe depuis Options → Livres masqués, pour éviter qu'il soit créé par d'autres utilisateurs.",
   "vault.resetDone": "Terminé",
   "vault.resetTitle": "Réinitialiser les livres masqués ?",
   "vault.save": "Enregistrer",
@@ -731,11 +731,11 @@ export const fr: Record<string, string> = {
   "opt.barTheme.auto": "Automatique",
   "opt.barTheme.light": "Clair",
   "opt.barTheme.dark": "Sombre",
-  "opt.barThemeHint": "Automatique suit le thème clair ou sombre de l'appareil.",
+  "opt.barThemeHint": "Automatique : adapté au thème clair ou sombre de l'appareil.",
   "opt.wall": "Fond",
   "opt.wall.wood": "Bois",
   "opt.wall.solid": "Couleur unie",
-  "opt.wallHint": "La couleur unie est beige le jour et sombre le soir, comme la barre.",
+  "opt.wallHint": "Uni : clair ou sombre selon le thème de l'appareil.",
   "reader.errRemote":
     "Ce livre est dans le dossier partagé mais n'est pas encore téléchargé sur cet appareil. Se connecter à Internet (et au dossier partagé) puis réessayer.",
   "reader.downloading": "Téléchargement depuis le dossier partagé…",
@@ -763,7 +763,7 @@ export const fr: Record<string, string> = {
   "dl.modeHint.all":
     "Chaque livre du dossier est téléchargé tout de suite sur cet appareil. Les livres allégés à la main (Supprimer le téléchargement) restent dans le dossier jusqu'à leur ouverture.",
   "dl.modeHint.demand":
-    "Seuls les détails et les couvertures arrivent ; le livre se télécharge à l'ouverture. Réglage de cet appareil, non synchronisé.",
+    "À la demande : aperçus et détails visibles ; téléchargement à l'ouverture du livre. Réglage valable uniquement pour cet appareil.",
   "dl.evict": "Supprimer les téléchargements après",
   "dl.evict.1d": "1 jour",
   "dl.evict.3d": "3 jours",
@@ -771,8 +771,8 @@ export const fr: Record<string, string> = {
   "dl.evict.1m": "1 mois",
   "dl.evict.never": "Jamais",
   "dl.evictHint":
-    "Temps écoulé depuis la dernière ouverture. Les livres en cours de lecture, ceux toujours gardés sur l'appareil et les PDF modifiés ici ne sont jamais supprimés ; le livre reste dans la bibliothèque et se télécharge de nouveau à l'ouverture.",
-  "dl.count": "Maintenant uniquement dans le dossier : {n}",
+    "Le délai court depuis la dernière ouverture. Ne s'applique pas aux livres en cours de lecture, aux PDF modifiés et aux textes pour lesquels « Toujours garder sur l'appareil » est activé.",
+  "dl.count": "Livres sur l'appareil : {n}",
   "vault.bioAndroid": "le déverrouillage biométrique (empreinte ou visage)",
   "vault.bioUnavailableAndroid":
     "Le déverrouillage biométrique (empreinte ou visage) n'est pas disponible sur cet appareil : le configurer d'abord dans les réglages d'Android.",
